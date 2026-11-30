@@ -1,0 +1,11 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/Cableador.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/CortadoraLlano.gd" id="logic"]
+[node name="CortadoraLlano" instance=ExtResource("base")]
+script = ExtResource("logic")
+hit_points = 3
+detection_range = 189.0
+patrol_speed = 73.0
+patrol_limit = 92.0
+settle_on_terrain = true
+terrain_support_mask = 9

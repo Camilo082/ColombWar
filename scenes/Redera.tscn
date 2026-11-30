@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/AmbientNPC.tscn" id="base"]
+[ext_resource type="SpriteFrames" path="res://assets/campaign/actores_8d/Redera.tres" id="art"]
+
+[node name="Redera" instance=ExtResource("base")]
+z_index = -1
+settle_on_terrain = true
+routine = 1
+patrol_speed = 30.0
+patrol_limit = 36.0
+turn_pause = 0.55
+
+[node name="AnimatedSprite2D" parent="." index="1"]
+position = Vector2(0, -12)
+sprite_frames = ExtResource("art")
+animation = &"idle"

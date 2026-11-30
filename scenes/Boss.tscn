@@ -1,0 +1,57 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Enemy.tscn" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/Boss.gd" id="2_boss"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_boss"]
+size = Vector2(84, 92)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_contact"]
+size = Vector2(92, 100)
+
+[node name="Boss" instance=ExtResource("1_enemy")]
+script = ExtResource("2_boss")
+hit_points = 20
+
+[node name="CollisionShape2D" parent="." index="0"]
+shape = SubResource("RectangleShape2D_boss")
+
+[node name="Sprite" parent="." index="1"]
+position = Vector2(0, 7)
+scale = Vector2(3, 3)
+modulate = Color(1, 0.86, 0.65, 1)
+
+[node name="Armor" type="Polygon2D" parent="Sprite"]
+color = Color(0.30, 0.39, 0.40, 1)
+polygon = PackedVector2Array(-13, -4, -9, -8, 9, -8, 13, -4, 13, 4, 8, 7, -8, 7, -13, 4)
+
+[node name="Plating" type="Polygon2D" parent="Sprite/Armor"]
+color = Color(0.60, 0.69, 0.61, 1)
+polygon = PackedVector2Array(-10, -3, 10, -3, 10, 0, 6, 4, -6, 4, -10, 0)
+
+[node name="Core" type="Polygon2D" parent="Sprite/Armor"]
+color = Color(1, 0.60, 0.30, 1)
+polygon = PackedVector2Array(-3, -3, 3, -3, 3, 2, -3, 2)
+
+[node name="HealthBar" type="Node2D" parent="."]
+position = Vector2(-46, -65)
+z_index = 2
+
+[node name="Track" type="Polygon2D" parent="HealthBar"]
+color = Color(0.13, 0.17, 0.21, 1)
+polygon = PackedVector2Array(-2, -2, 94, -2, 94, 10, -2, 10)
+
+[node name="Fill" type="Polygon2D" parent="HealthBar"]
+color = Color(0.96, 0.29, 0.31, 1)
+polygon = PackedVector2Array(0, 0, 92, 0, 92, 8, 0, 8)
+
+[node name="Warning" type="Polygon2D" parent="."]
+visible = false
+position = Vector2(-51, 12)
+color = Color(1, 0.8, 0.35, 1)
+polygon = PackedVector2Array(0, -7, 7, 0, 0, 7, -7, 0)
+
+[node name="CollisionShape2D" parent="Contact" index="0"]
+shape = SubResource("RectangleShape2D_contact")
+
+[editable path="Contact"]

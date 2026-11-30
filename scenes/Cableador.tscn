@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Guardagujas.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/Cableador.gd" id="logic"]
+[ext_resource type="SpriteFrames" path="res://assets/campaign/actores_8c/Cableador.tres" id="art"]
+
+[node name="Cableador" instance=ExtResource("base")]
+script = ExtResource("logic")
+charge_attack = true
+hit_points = 4
+detection_range = 187.0
+attack_range = 38.0
+patrol_speed = 96.0
+patrol_limit = 168.0
+chase_speed_scale = 0.68
+
+[node name="AnimatedSprite2D" parent="." index="4"]
+sprite_frames = ExtResource("art")

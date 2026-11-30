@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/AmbientNPC.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/BogothamCivil.gd" id="logic"]
+
+[node name="BogothamCivil" instance=ExtResource("base")]
+script = ExtResource("logic")

@@ -1,0 +1,151 @@
+[gd_resource type="SpriteFrames" load_steps=17 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/enemy/enemy_poses.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="patrol_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="patrol_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(32, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="patrol_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(64, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="patrol_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(96, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="alert_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(128, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="alert_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="chase_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(32, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="chase_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(64, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="chase_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(96, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="chase_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(128, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 64, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(32, 64, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(64, 64, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hurt_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(96, 64, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hurt_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(128, 64, 32, 32)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("patrol_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("patrol_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("patrol_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("patrol_3")
+}],
+"loop": true,
+"name": &"patrol",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("alert_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("alert_1")
+}],
+"loop": true,
+"name": &"alert",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("chase_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("chase_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("chase_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("chase_3")
+}],
+"loop": true,
+"name": &"chase",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("attack_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_2")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hurt_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("hurt_1")
+}],
+"loop": true,
+"name": &"hurt",
+"speed": 8.0
+}]

@@ -1,0 +1,182 @@
+[
+  {
+    "pose": 1,
+    "familia": "corta",
+    "accion": "reposo",
+    "celda": [
+      256,
+      256
+    ],
+    "pivote": [
+      128,
+      224
+    ],
+    "escala_cuerpo": 0.383,
+    "arma": "secundarias/pistola.png",
+    "anclaje_mano": [
+      178,
+      147
+    ],
+    "origen_arma": [
+      165,
+      119
+    ],
+    "escala_arma": 0.40215,
+    "capas": [
+      "cuerpo",
+      "arma",
+      "manos"
+    ],
+    "estado": "prueba_estatica"
+  },
+  {
+    "pose": 2,
+    "familia": "corta",
+    "accion": "carrera",
+    "celda": [
+      256,
+      256
+    ],
+    "pivote": [
+      128,
+      224
+    ],
+    "escala_cuerpo": 0.383,
+    "arma": "secundarias/pistola.png",
+    "anclaje_mano": [
+      180,
+      134
+    ],
+    "origen_arma": [
+      167,
+      106
+    ],
+    "escala_arma": 0.40215,
+    "capas": [
+      "cuerpo",
+      "arma",
+      "manos"
+    ],
+    "estado": "prueba_estatica"
+  },
+  {
+    "pose": 3,
+    "familia": "corta",
+    "accion": "agachado",
+    "celda": [
+      256,
+      256
+    ],
+    "pivote": [
+      128,
+      224
+    ],
+    "escala_cuerpo": 0.383,
+    "arma": "secundarias/pistola.png",
+    "anclaje_mano": [
+      172,
+      144
+    ],
+    "origen_arma": [
+      159,
+      116
+    ],
+    "escala_arma": 0.40215,
+    "capas": [
+      "cuerpo",
+      "arma",
+      "manos"
+    ],
+    "estado": "prueba_estatica"
+  },
+  {
+    "pose": 4,
+    "familia": "larga",
+    "accion": "reposo",
+    "celda": [
+      256,
+      256
+    ],
+    "pivote": [
+      128,
+      224
+    ],
+    "escala_cuerpo": 0.383,
+    "arma": "principales/rifle_dorado.png",
+    "anclaje_mano": [
+      128,
+      132
+    ],
+    "origen_arma": [
+      87,
+      97
+    ],
+    "escala_arma": 0.39449,
+    "capas": [
+      "cuerpo",
+      "arma",
+      "manos"
+    ],
+    "estado": "prueba_estatica"
+  },
+  {
+    "pose": 5,
+    "familia": "larga",
+    "accion": "carrera",
+    "celda": [
+      256,
+      256
+    ],
+    "pivote": [
+      128,
+      224
+    ],
+    "escala_cuerpo": 0.383,
+    "arma": "principales/rifle_dorado.png",
+    "anclaje_mano": [
+      120,
+      128
+    ],
+    "origen_arma": [
+      79,
+      93
+    ],
+    "escala_arma": 0.39449,
+    "capas": [
+      "cuerpo",
+      "arma",
+      "manos"
+    ],
+    "estado": "prueba_estatica"
+  },
+  {
+    "pose": 6,
+    "familia": "larga",
+    "accion": "agachado",
+    "celda": [
+      256,
+      256
+    ],
+    "pivote": [
+      128,
+      224
+    ],
+    "escala_cuerpo": 0.383,
+    "arma": "principales/rifle_dorado.png",
+    "anclaje_mano": [
+      123,
+      151
+    ],
+    "origen_arma": [
+      82,
+      116
+    ],
+    "escala_arma": 0.39449,
+    "capas": [
+      "cuerpo",
+      "arma",
+      "manos"
+    ],
+    "estado": "prueba_estatica"
+  }
+]

@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Boss.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/SenadorReloj.gd" id="logic"]
+[ext_resource type="SpriteFrames" path="res://assets/bosses/SenadorReloj.tres" id="art"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/senador_reloj.png" id="sheet"]
+[sub_resource type="AtlasTexture" id="clock"]
+atlas = ExtResource("sheet")
+region = Rect2(108, 69, 22, 22)
+filter_clip = true
+
+[node name="SenadorEterno" instance=ExtResource("base")]
+script = ExtResource("logic")
+character = 2
+display_name = "Senador Eterno"
+encounter_title = "Guardián de los Faroles"
+max_health = 30
+hit_points = 30
+preferred_distance = 245.0
+recovery_seconds = 1.45
+party_health_bonus = 0
+patrol_radius = 155.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -22)
+scale = Vector2(1.12, 1.12)
+texture_filter = 1
+sprite_frames = ExtResource("art")
+animation = &"idle"
+
+[node name="HealthBar" parent="." index="4"]
+position = Vector2(-46, -112)
+
+[node name="Clockwork" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(15, -18)
+z_index = 1
+texture_filter = 1
+texture = SubResource("clock")

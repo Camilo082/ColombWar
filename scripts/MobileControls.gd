@@ -1,0 +1,134 @@
+extends Control
+
+const ZONE := 86.0
+const DEAD_ZONE := 16.0
+const ACTIONS := [&"shoot", &"melee", &"jump", &"ability", &"dodge", &"slide", &"grenade", &"weapon_cycle", &"pause"]
+const LABELS := ["DISP", "GOLPE", "SALTO", "HAB", "ESQ", "DEF", "GRAN", "ARMA", "II"]
+var competitive := false
+var fingers: Dictionary = {}
+var held: Dictionary = {}
+var stick_id := -1
+var stick_offset := Vector2.ZERO
+
+
+static func attach(stage: Node) -> void:
+	if not OS.has_feature("android"):
+		return
+	var layer := CanvasLayer.new()
+	layer.layer = 9
+	stage.add_child(layer)
+	var mobile = load("res://scripts/MobileControls.gd").new()
+	mobile.competitive = stage.has_method("cpu_input")
+	layer.add_child(mobile)
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	resized.connect(queue_redraw)
+
+
+func _stick_center() -> Vector2:
+	return Vector2(106.0, size.y - 113.0)
+
+
+func _button_center(index: int) -> Vector2:
+	if index == 8:
+		return Vector2(size.x - 34, 105)
+	return Vector2(size.x - 48 - (index % 4) * 59, size.y - 44 - floorf(index / 4.0) * 57)
+
+
+func _draw() -> void:
+	var font := ThemeDB.fallback_font
+	draw_circle(_stick_center(), ZONE * 0.75, Color(0.12, 0.13, 0.20, 0.64))
+	draw_circle(_stick_center() + stick_offset.limit_length(37.0), 23, Color(0.81, 0.66, 0.44, 0.76))
+	for index in ACTIONS.size():
+		var point := _button_center(index)
+		var tint := Color("#9d704a") if held.has(ACTIONS[index]) else Color(0.18, 0.15, 0.23, 0.73)
+		draw_circle(point, 24, tint)
+		draw_circle(point, 24, Color(0.86, 0.71, 0.48, 0.8), false, 2.0)
+		var caption: String = "SALIR" if index == 8 and LanSession.playing else LABELS[index]
+		if competitive:
+			caption = ["ATQ", "CER", "SALTO", "HAB", "ESQ", "DESL", "DEF", "ARMA", "II"][index] if index != 8 else caption
+		var width := font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+		draw_string(font, point + Vector2(-width * 0.5, 4), caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#ffe2b9"))
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		if not event.pressed or event.canceled:
+			if event.index not in fingers:
+				return
+			fingers.erase(event.index)
+			if stick_id == event.index:
+				stick_id = -1
+				stick_offset = Vector2.ZERO
+		else:
+			for index in ACTIONS.size():
+				if event.position.distance_to(_button_center(index)) <= 25.0 and (not get_tree().paused or index == 8):
+					fingers[event.index] = [ACTIONS[index]]
+					if index == 5:
+						fingers[event.index].append(&"aim_down")
+					break
+			if not get_tree().paused and stick_id < 0 and event.position.distance_to(_stick_center()) < ZONE:
+				stick_id = event.index
+				_move_stick(event.position)
+			if event.index not in fingers:
+				return
+	elif event is InputEventScreenDrag and event.index == stick_id:
+		_move_stick(event.position)
+	else:
+		return
+	_sync_actions()
+	queue_redraw()
+	get_viewport().set_input_as_handled()
+
+
+func _move_stick(at: Vector2) -> void:
+	stick_offset = at - _stick_center()
+	var actions: Array[StringName] = []
+	if absf(stick_offset.x) > DEAD_ZONE:
+		actions.append(&"move_right" if stick_offset.x > 0 else &"move_left")
+	if absf(stick_offset.y) > DEAD_ZONE:
+		actions.append(&"aim_down" if stick_offset.y > 0 else &"aim_up")
+	fingers[stick_id] = actions
+
+
+func _sync_actions() -> void:
+	var next: Dictionary = {}
+	for actions in fingers.values():
+		for action in actions:
+			next[action] = true
+	for action in held:
+		if action not in next:
+			_send(action, false)
+	for action in next:
+		if action not in held:
+			_send(action, true)
+	held = next
+
+
+func _send(action: StringName, pressed: bool) -> void:
+	if action == &"pause":
+		if LanSession.playing:
+			if pressed:
+				LanSession.leave.call_deferred()
+			return
+		var event := InputEventAction.new()
+		event.action = action
+		event.pressed = pressed
+		Input.parse_input_event(event)
+	elif pressed:
+		Input.action_press(action)
+	else:
+		Input.action_release(action)
+
+
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_EXIT_TREE]:
+		fingers.clear()
+		stick_id = -1
+		stick_offset = Vector2.ZERO
+		_sync_actions()
+		queue_redraw()

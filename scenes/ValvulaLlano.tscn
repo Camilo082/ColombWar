@@ -1,0 +1,12 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/Farolero.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/ValvulaLlano.gd" id="logic"]
+[node name="ValvulaLlano" instance=ExtResource("base")]
+script = ExtResource("logic")
+hit_points = 4
+paired_shots = true
+aim_time = 0.82
+attack_cooldown = 2.74
+patrol_limit = 62.0
+settle_on_terrain = true
+terrain_support_mask = 9

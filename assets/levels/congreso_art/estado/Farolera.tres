@@ -1,0 +1,23 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/levels/congreso_art/estado/Farolera.png" id="tex"]
+
+[sub_resource type="AtlasTexture" id="F0"]
+atlas = ExtResource("tex")
+region = Rect2(0, 0, 352, 136)
+
+[sub_resource type="AtlasTexture" id="F1"]
+atlas = ExtResource("tex")
+region = Rect2(352, 0, 352, 136)
+
+[sub_resource type="AtlasTexture" id="F2"]
+atlas = ExtResource("tex")
+region = Rect2(704, 0, 352, 136)
+
+[sub_resource type="AtlasTexture" id="F3"]
+atlas = ExtResource("tex")
+region = Rect2(1056, 0, 352, 136)
+
+[resource]
+animations = [{"name": &"idle", "speed": 1.4, "loop": true, "frames": [{"duration": 1.0, "texture": SubResource("F0")}, {"duration": 1.0, "texture": SubResource("F0")}, {"duration": 1.0, "texture": SubResource("F3")}, {"duration": 1.0, "texture": SubResource("F0")}]},
+{"name": &"walk", "speed": 6, "loop": true, "frames": [{"duration": 1.0, "texture": SubResource("F0")}, {"duration": 1.0, "texture": SubResource("F1")}, {"duration": 1.0, "texture": SubResource("F0")}, {"duration": 1.0, "texture": SubResource("F2")}]}]

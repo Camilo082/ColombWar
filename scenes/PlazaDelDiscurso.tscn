@@ -1,0 +1,56 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/PlazaDelDiscurso.gd" id="arena"]
+
+[sub_resource type="RectangleShape2D" id="floor"]
+size = Vector2(1200,100)
+
+[sub_resource type="RectangleShape2D" id="shelf"]
+size = Vector2(148,16)
+
+[sub_resource type="RectangleShape2D" id="wall"]
+size = Vector2(26,560)
+
+[node name="PlazaDelDiscurso" type="Node2D"]
+script = ExtResource("arena")
+z_index = -3
+
+[node name="Paisaje" type="Node2D" parent="."]
+z_index = -2
+
+[node name="Piso" type="StaticBody2D" parent="."]
+position = Vector2(600,494)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Piso"]
+shape = SubResource("floor")
+
+[node name="BalconIzquierdo" type="StaticBody2D" parent="."]
+position = Vector2(315,335)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BalconIzquierdo"]
+shape = SubResource("shelf")
+one_way_collision = true
+
+[node name="BalconDerecho" type="StaticBody2D" parent="."]
+position = Vector2(995,306)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BalconDerecho"]
+shape = SubResource("shelf")
+one_way_collision = true
+
+[node name="GateLeft" type="StaticBody2D" parent="."]
+position = Vector2(13,164)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GateLeft"]
+shape = SubResource("wall")
+disabled = true
+
+[node name="GateRight" type="StaticBody2D" parent="."]
+position = Vector2(1187,164)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GateRight"]
+shape = SubResource("wall")

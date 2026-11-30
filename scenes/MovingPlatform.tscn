@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/MovingPlatform.gd" id="1_platform"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(132, 16)
+
+[node name="MovingPlatform" type="AnimatableBody2D"]
+collision_mask = 0
+script = ExtResource("1_platform")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Base" type="Polygon2D" parent="."]
+color = Color(0.25, 0.44, 0.50, 1)
+polygon = PackedVector2Array(-66, -8, 66, -8, 66, 8, -66, 8)
+
+[node name="Edge" type="Polygon2D" parent="."]
+color = Color(0.64, 0.80, 0.78, 1)
+polygon = PackedVector2Array(-66, -8, 66, -8, 66, -3, -66, -3)
+
+[node name="Marker" type="Polygon2D" parent="."]
+color = Color(0.88, 0.66, 0.34, 1)
+polygon = PackedVector2Array(-8, 1, 8, 1, 8, 5, -8, 5)
+
+[node name="Tread" type="Polygon2D" parent="."]
+color = Color(0.42, 0.59, 0.64, 1)
+polygon = PackedVector2Array(-60, -3, -16, -3, -16, 0, -60, 0)
+
+[node name="TreadRight" type="Polygon2D" parent="."]
+color = Color(0.42, 0.59, 0.64, 1)
+polygon = PackedVector2Array(16, -3, 60, -3, 60, 0, 16, 0)

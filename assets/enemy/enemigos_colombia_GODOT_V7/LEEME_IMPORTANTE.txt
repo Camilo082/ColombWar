@@ -1,0 +1,9 @@
+VIDEOJUEGO COLOMBIA - PAQUETE FINAL REVISADO (GODOT 4.7)
+
+Instalar carpeta enemigos_colombia_godot_FINAL en res://assets/enemy/
+Cada personaje contiene 5 animaciones PNG RGBA y EnemyFrames.tres.
+Inspeccion automatica: 87 PNG, resolucion uniforme por personaje, transparencia y rutas de recursos.
+Se retiraron fragmentos aislados de fotogramas contiguos cuando fue posible.
+LIMITACION: Los fotogramas provienen de una ilustracion generada; algunos recortes o movimientos pueden ser imperfectos.
+NO se ha probado visualmente dentro de Godot ni se incluyen escenas de IA.
+No sustituir los enemigos actuales sin probar una escena individual.

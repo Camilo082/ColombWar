@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/Grenade.gd" id="1_grenade"]
+
+[node name="Grenade" type="Node2D"]
+script = ExtResource("1_grenade")
+
+[node name="Shell" type="Polygon2D" parent="."]
+color = Color(0.70, 0.84, 0.43, 1)
+polygon = PackedVector2Array(-6, -3, -3, -6, 3, -6, 6, -3, 6, 3, 3, 6, -3, 6, -6, 3)
+
+[node name="Fuse" type="Polygon2D" parent="Shell"]
+color = Color(1, 0.86, 0.44, 1)
+polygon = PackedVector2Array(-2, -8, 2, -8, 2, -4, -2, -4)

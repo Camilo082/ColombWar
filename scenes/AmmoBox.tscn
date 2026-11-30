@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/AmmoBox.gd" id="1_ammo_box"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ammo_box"]
+size = Vector2(40, 30)
+
+[node name="AmmoBox" type="Area2D"]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_ammo_box")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_ammo_box")
+
+[node name="Case" type="Polygon2D" parent="."]
+color = Color(0.25, 0.61, 0.51, 1)
+polygon = PackedVector2Array(-20, -10, -15, -15, 15, -15, 20, -10, 20, 15, -20, 15)
+
+[node name="Lid" type="Polygon2D" parent="Case"]
+color = Color(0.62, 0.94, 0.76, 1)
+polygon = PackedVector2Array(-20, -10, 20, -10, 20, -6, -20, -6)
+
+[node name="Latch" type="Polygon2D" parent="Case"]
+color = Color(0.91, 0.99, 0.75, 1)
+polygon = PackedVector2Array(-4, -7, 4, -7, 4, 3, -4, 3)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

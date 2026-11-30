@@ -1,0 +1,16 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/Boss.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/TrapicheMecanico.gd" id="logic"]
+[sub_resource type="RectangleShape2D" id="MachineBody"]
+size = Vector2(116, 88)
+[node name="TrapicheMecanico" instance=ExtResource("base")]
+script = ExtResource("logic")
+phase_count = 2
+second_phase_health = 0.53
+preferred_distance = 190.0
+recovery_seconds = 1.85
+activation_range = 410.0
+patrol_radius = 135.0
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(0, 2)
+shape = SubResource("MachineBody")

@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Enemy.tscn" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/TacticalEnemy.gd" id="2_tactical"]
+
+[node name="TacticalEnemy" instance=ExtResource("1_enemy")]
+script = ExtResource("2_tactical")
+patrol_speed = 100.0
+
+[node name="Sprite" parent="." index="1"]
+modulate = Color(0.67, 0.92, 1, 1)
+
+[node name="Badge" type="Polygon2D" parent="Sprite"]
+color = Color(0.42, 0.80, 0.84, 1)
+polygon = PackedVector2Array(-4, -5, 4, -5, 4, -2, -4, -2)

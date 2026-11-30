@@ -1,0 +1,48 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/Pickup.gd" id="1_pickup"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pickup"]
+size = Vector2(28, 24)
+
+[node name="Pickup" type="Area2D"]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_pickup")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_pickup")
+
+[node name="Medal" type="Node2D" parent="."]
+
+[node name="Rim" type="Polygon2D" parent="Medal"]
+color = Color(0.91, 0.57, 0.26, 1)
+polygon = PackedVector2Array(-7, -11, 7, -11, 11, -7, 11, 7, 7, 11, -7, 11, -11, 7, -11, -7)
+
+[node name="Face" type="Polygon2D" parent="Medal"]
+color = Color(1, 0.82, 0.42, 1)
+polygon = PackedVector2Array(-5, -8, 5, -8, 8, -5, 8, 5, 5, 8, -5, 8, -8, 5, -8, -5)
+
+[node name="Medkit" type="Node2D" parent="."]
+visible = false
+
+[node name="Case" type="Polygon2D" parent="Medkit"]
+color = Color(0.90, 0.91, 0.83, 1)
+polygon = PackedVector2Array(-14, -8, -10, -12, 10, -12, 14, -8, 14, 12, -14, 12)
+
+[node name="Cross" type="Polygon2D" parent="Medkit"]
+color = Color(0.82, 0.25, 0.29, 1)
+polygon = PackedVector2Array(-2, -7, 2, -7, 2, -2, 7, -2, 7, 2, 2, 2, 2, 7, -2, 7, -2, 2, -7, 2, -7, -2, -2, -2)
+
+[node name="Grenades" type="Node2D" parent="."]
+visible = false
+
+[node name="Case" type="Polygon2D" parent="Grenades"]
+color = Color(0.37, 0.50, 0.28, 1)
+polygon = PackedVector2Array(-14, -10, 14, -10, 14, 12, -14, 12)
+
+[node name="Mark" type="Polygon2D" parent="Grenades"]
+color = Color(0.84, 0.91, 0.57, 1)
+polygon = PackedVector2Array(-4, -4, -2, -7, 2, -7, 4, -4, 6, 4, 3, 7, -3, 7, -6, 4)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

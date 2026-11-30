@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/AmbientNPC.tscn" id="base"]
+[ext_resource type="SpriteFrames" path="res://assets/levels/congreso_art/estado/Farolera.tres" id="art"]
+
+[node name="Farolera" instance=ExtResource("base")]
+settle_on_terrain = true
+terrain_support_mask = 1
+routine = 1
+patrol_limit = 34.0
+turn_pause = 1.2
+patrol_speed = 32.0
+
+[node name="AnimatedSprite2D" parent="." index="1"]
+position = Vector2(0, -8)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("art")
+animation = &"idle"

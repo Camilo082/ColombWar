@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ShooterEnemy.tscn" id="1"]
+
+[ext_resource type="Texture2D" path="res://assets/levels/congreso_art/pieces/guard_poses.png" id="pose"]
+
+[node name="CongressGuard" instance=ExtResource("1")]
+hit_points = 2
+visual_sheet = ExtResource("pose")
+patrol_speed = 64.0
+retreat_distance = 86.0

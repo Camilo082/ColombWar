@@ -1,0 +1,3 @@
+V6: 87 fotogramas con lienzos ampliados y márgenes transparentes.
+No se han escalado ni recortado personajes. Los SpriteFrames conservan rutas relativas.
+AVISO: esto evita cortes por los bordes del PNG, pero NO reconstruye partes que ya estuvieran ausentes de los dibujos originales. Se requiere inspección visual de cada animación en Godot antes de considerarlo definitivo.

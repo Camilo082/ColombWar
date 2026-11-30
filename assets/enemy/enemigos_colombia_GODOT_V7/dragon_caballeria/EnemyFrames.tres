@@ -1,0 +1,57 @@
+[gd_resource type="SpriteFrames" load_steps=22 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/enemy/enemigos_colombia_GODOT_V7/dragon_caballeria/idle/idle_00.png" id="idle_00"]
+[ext_resource type="Texture2D" path="res://assets/enemy/enemigos_colombia_GODOT_V7/dragon_caballeria/idle/idle_01.png" id="idle_01"]
+[ext_resource type="Texture2D" path="res://assets/enemy/enemigos_colombia_GODOT_V7/dragon_caballeria/idle/idle_02.png" id="idle_02"]
+[ext_resource type="Texture2D" path="res://assets/enemy/enemigos_colombia_GODOT_V7/dragon_caballeria/idle/idle_03.png" id="idle_03"]
+[ext_resource type="Texture2D" path="res://assets/enemy/enemigos_colombia_GODOT_V7/dragon_caballeria/walk/walk_00.png" id="walk_00"]
+[ext_resource type="Texture2D" path="res://assets/enemy/enemigos_colombia_GODOT_V7/dragon_caballeria/walk/walk_01.png" id="walk_01"]
+[ext_resource type="Texture2D" path="res://assets/enemy/enemigos_colombia_GODOT_V7/dragon_caballeria/walk/walk_02.png" id="walk_02"]
+[ext_resource type="Texture2D" path="res://assets/enemy/enemigos_colombia_GODOT_V7/dragon_caballeria/walk/walk_03.png" id="walk_03"]
+[ext_resource type="Texture2D" path="res://assets/enemy/enemigos_colombia_GODOT_V7/dragon_caballeria/attack/attack_00.png" id="attack_00"]
+[ext_resource type="Texture2D" path="res://assets/enemy/enemigos_colombia_GODOT_V7/dragon_caballeria/attack/attack_01.png" id="attack_01"]
+[ext_resource type="Texture2D" path="res://assets/enemy/enemigos_colombia_GODOT_V7/dragon_caballeria/attack/attack_02.png" id="attack_02"]
+[ext_resource type="Texture2D" path="res://assets/enemy/enemigos_colombia_GODOT_V7/dragon_caballeria/attack/attack_03.png" id="attack_03"]
+[ext_resource type="Texture2D" path="res://assets/enemy/enemigos_colombia_GODOT_V7/dragon_caballeria/attack/attack_04.png" id="attack_04"]
+[ext_resource type="Texture2D" path="res://assets/enemy/enemigos_colombia_GODOT_V7/dragon_caballeria/hit/hit_00.png" id="hit_00"]
+[ext_resource type="Texture2D" path="res://assets/enemy/enemigos_colombia_GODOT_V7/dragon_caballeria/hit/hit_01.png" id="hit_01"]
+[ext_resource type="Texture2D" path="res://assets/enemy/enemigos_colombia_GODOT_V7/dragon_caballeria/hit/hit_02.png" id="hit_02"]
+[ext_resource type="Texture2D" path="res://assets/enemy/enemigos_colombia_GODOT_V7/dragon_caballeria/hit/hit_03.png" id="hit_03"]
+[ext_resource type="Texture2D" path="res://assets/enemy/enemigos_colombia_GODOT_V7/dragon_caballeria/die/die_00.png" id="die_00"]
+[ext_resource type="Texture2D" path="res://assets/enemy/enemigos_colombia_GODOT_V7/dragon_caballeria/die/die_01.png" id="die_01"]
+[ext_resource type="Texture2D" path="res://assets/enemy/enemigos_colombia_GODOT_V7/dragon_caballeria/die/die_02.png" id="die_02"]
+[ext_resource type="Texture2D" path="res://assets/enemy/enemigos_colombia_GODOT_V7/dragon_caballeria/die/die_03.png" id="die_03"]
+
+[resource]
+animations = [
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("idle_00")}, {"duration": 1.0, "texture": ExtResource("idle_01")}, {"duration": 1.0, "texture": ExtResource("idle_02")}, {"duration": 1.0, "texture": ExtResource("idle_03")}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("walk_00")}, {"duration": 1.0, "texture": ExtResource("walk_01")}, {"duration": 1.0, "texture": ExtResource("walk_02")}, {"duration": 1.0, "texture": ExtResource("walk_03")}],
+"loop": true,
+"name": &"walk",
+"speed": 9.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("attack_00")}, {"duration": 1.0, "texture": ExtResource("attack_01")}, {"duration": 1.0, "texture": ExtResource("attack_02")}, {"duration": 1.0, "texture": ExtResource("attack_03")}, {"duration": 1.0, "texture": ExtResource("attack_04")}],
+"loop": false,
+"name": &"attack",
+"speed": 9.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("hit_00")}, {"duration": 1.0, "texture": ExtResource("hit_01")}, {"duration": 1.0, "texture": ExtResource("hit_02")}, {"duration": 1.0, "texture": ExtResource("hit_03")}],
+"loop": false,
+"name": &"hit",
+"speed": 7.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("die_00")}, {"duration": 1.0, "texture": ExtResource("die_01")}, {"duration": 1.0, "texture": ExtResource("die_02")}, {"duration": 1.0, "texture": ExtResource("die_03")}],
+"loop": false,
+"name": &"die",
+"speed": 7.0
+},
+]

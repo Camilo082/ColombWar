@@ -1,0 +1,13 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/TrapicheMecanico.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/ColosoLlano.gd" id="logic"]
+[sub_resource type="RectangleShape2D" id="MachineBody"]
+size = Vector2(137, 98)
+[node name="ColosoLlano" instance=ExtResource("base")]
+script = ExtResource("logic")
+second_phase_health = 0.55
+preferred_distance = 187.0
+recovery_seconds = 2.02
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(0, -3)
+shape = SubResource("MachineBody")

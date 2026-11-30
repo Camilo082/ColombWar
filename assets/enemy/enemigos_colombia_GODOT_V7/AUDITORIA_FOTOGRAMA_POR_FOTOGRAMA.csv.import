@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://s7qlvnm73sja"
+
+[deps]
+
+files=["res://assets/enemy/enemigos_colombia_GODOT_V7/AUDITORIA_FOTOGRAMA_POR_FOTOGRAMA.animacion.translation", "res://assets/enemy/enemigos_colombia_GODOT_V7/AUDITORIA_FOTOGRAMA_POR_FOTOGRAMA.fotograma.translation", "res://assets/enemy/enemigos_colombia_GODOT_V7/AUDITORIA_FOTOGRAMA_POR_FOTOGRAMA.ancho.translation", "res://assets/enemy/enemigos_colombia_GODOT_V7/AUDITORIA_FOTOGRAMA_POR_FOTOGRAMA.alto.translation", "res://assets/enemy/enemigos_colombia_GODOT_V7/AUDITORIA_FOTOGRAMA_POR_FOTOGRAMA.alpha.translation", "res://assets/enemy/enemigos_colombia_GODOT_V7/AUDITORIA_FOTOGRAMA_POR_FOTOGRAMA.borde.translation", "res://assets/enemy/enemigos_colombia_GODOT_V7/AUDITORIA_FOTOGRAMA_POR_FOTOGRAMA.estado.translation"]
+
+source_file="res://assets/enemy/enemigos_colombia_GODOT_V7/AUDITORIA_FOTOGRAMA_POR_FOTOGRAMA.csv"
+dest_files=["res://assets/enemy/enemigos_colombia_GODOT_V7/AUDITORIA_FOTOGRAMA_POR_FOTOGRAMA.animacion.translation", "res://assets/enemy/enemigos_colombia_GODOT_V7/AUDITORIA_FOTOGRAMA_POR_FOTOGRAMA.fotograma.translation", "res://assets/enemy/enemigos_colombia_GODOT_V7/AUDITORIA_FOTOGRAMA_POR_FOTOGRAMA.ancho.translation", "res://assets/enemy/enemigos_colombia_GODOT_V7/AUDITORIA_FOTOGRAMA_POR_FOTOGRAMA.alto.translation", "res://assets/enemy/enemigos_colombia_GODOT_V7/AUDITORIA_FOTOGRAMA_POR_FOTOGRAMA.alpha.translation", "res://assets/enemy/enemigos_colombia_GODOT_V7/AUDITORIA_FOTOGRAMA_POR_FOTOGRAMA.borde.translation", "res://assets/enemy/enemigos_colombia_GODOT_V7/AUDITORIA_FOTOGRAMA_POR_FOTOGRAMA.estado.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

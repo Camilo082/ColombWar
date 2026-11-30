@@ -1,0 +1,56 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Enemy.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/EspecialRealista.gd" id="logic"]
+[ext_resource type="SpriteFrames" path="res://assets/enemy/enemigos_colombia_GODOT_V7/fusilero_elite/EnemyFrames.tres" id="frames"]
+
+[sub_resource type="RectangleShape2D" id="Body"]
+size = Vector2(36, 54)
+
+[sub_resource type="RectangleShape2D" id="Contact"]
+size = Vector2(50, 56)
+
+[sub_resource type="LabelSettings" id="Cue"]
+font_size = 13
+font_color = Color(1, 0.8, 0.42, 1)
+outline_size = 6
+outline_color = Color(0.11, 0.08, 0.10, 1)
+
+[node name="FusileroElite" instance=ExtResource("base")]
+script = ExtResource("logic")
+role = 1
+hit_points = 3
+patrol_speed = 63.0
+patrol_limit = 42.0
+muzzle_offset = Vector2(29, -12.5)
+
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(0, -3.0)
+shape = SubResource("Body")
+
+[node name="Sprite" parent="." index="1"]
+visible = false
+
+[node name="CollisionShape2D" parent="Contact" index="0"]
+position = Vector2(0, -3.0)
+shape = SubResource("Contact")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="4"]
+texture_filter = 1
+position = Vector2(0, 24)
+scale = Vector2(0.85, 0.85)
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+
+[node name="MuzzlePoint" type="Marker2D" parent="." index="5"]
+
+[node name="Warning" type="Label" parent="." index="6"]
+visible = false
+offset_left = -72
+offset_right = 72
+offset_top = -77
+horizontal_alignment = 1
+mouse_filter = 2
+label_settings = SubResource("Cue")
+
+[editable path="Contact"]

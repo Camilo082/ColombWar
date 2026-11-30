@@ -1,0 +1,1 @@
+Caballeria: reemplazados los 21 fotogramas por recortes de una nueva lamina con espacio suficiente para caballo y jinete. Los otros tres personajes proceden de la version anterior y pueden necesitar revision visual. No se ha ejecutado Godot.

@@ -1,0 +1,35 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/Boss.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/CapatazMecanico.gd" id="logic"]
+[ext_resource type="Texture2D" path="res://assets/bosses/capataz_mecanico.png" id="art"]
+
+[node name="CapatazMecanico" instance=ExtResource("base")]
+script = ExtResource("logic")
+hit_points = 20
+max_health = 20
+phase_count = 2
+second_phase_health = 0.5
+recovery_seconds = 1.6
+
+[node name="Sprite" parent="." index="1"]
+position = Vector2(0, 0)
+texture = ExtResource("art")
+texture_filter = 1
+hframes = 6
+scale = Vector2(1.08,1.08)
+modulate = Color(1,1,1,1)
+
+[node name="Armor" parent="Sprite" index="0"]
+visible = false
+
+[node name="RuptureMark" type="Polygon2D" parent="."]
+visible = false
+z_index = 8
+color = Color(1, 0.48, 0.16, 0.96)
+polygon = PackedVector2Array(-57, 0, -57, -8, -51, -13, -45, -8, 45, -8, 51, -13, 57, -8, 57, 0)
+
+[node name="Contrast" type="Line2D" parent="RuptureMark"]
+points = PackedVector2Array(-57, 0, -57, -8, -51, -13, -45, -8, 45, -8, 51, -13, 57, -8, 57, 0)
+closed = true
+width = 2.0
+default_color = Color(0.17, 0.04, 0.025, 1)

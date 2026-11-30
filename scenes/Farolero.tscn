@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/SoldadoDetallado.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/Farolero.gd" id="logic"]
+[ext_resource type="SpriteFrames" path="res://assets/campaign/actores_8c/Farolero.tres" id="art"]
+
+[sub_resource type="RectangleShape2D" id="Body"]
+size = Vector2(31, 54)
+
+[node name="Farolero" instance=ExtResource("base")]
+script = ExtResource("logic")
+show_aim_cue = true
+aim_time = 0.71
+attack_cooldown = 2.5
+patrol_speed = 54.0
+patrol_limit = 98.0
+firing_height = 28.0
+
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(0, -3)
+shape = SubResource("Body")
+
+[node name="AnimatedSprite2D" parent="." index="4"]
+position = Vector2(0, -12)
+scale = Vector2(1, 1)
+sprite_frames = ExtResource("art")
+animation = &"idle"
+
+[node name="MuzzlePoint" parent="." index="5"]
+position = Vector2(33, -17)

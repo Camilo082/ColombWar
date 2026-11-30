@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/AmbientNPC.tscn" id="base"]
+[ext_resource type="SpriteFrames" path="res://assets/campaign/actores_c2/Silletera.tres" id="art"]
+
+[node name="Silletera" instance=ExtResource("base")]
+settle_on_terrain = true
+terrain_support_mask = 1
+routine = 1
+patrol_speed = 32.0
+
+[node name="AnimatedSprite2D" parent="." index="1"]
+position = Vector2(0, -8)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("art")
+animation = &"idle"

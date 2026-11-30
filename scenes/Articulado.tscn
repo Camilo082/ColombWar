@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Boss.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/Articulado.gd" id="logic"]
+
+[sub_resource type="RectangleShape2D" id="Body"]
+size = Vector2(153, 76)
+
+[sub_resource type="RectangleShape2D" id="Contact"]
+size = Vector2(157, 82)
+
+[node name="Articulado" instance=ExtResource("base")]
+script = ExtResource("logic")
+max_health = 17
+hit_points = 17
+phase_count = 2
+second_phase_health = 0.53
+activation_range = 410.0
+recovery_seconds = 1.95
+recovery_bonus = 2
+patrol_radius = 95.0
+
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(0, 8)
+shape = SubResource("Body")
+
+[node name="CollisionShape2D" parent="Contact" index="0"]
+position = Vector2(0, 5)
+shape = SubResource("Contact")
+
+[editable path="Contact"]

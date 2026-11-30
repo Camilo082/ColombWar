@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/WeaponDefinition.gd" id="definition"]
+[ext_resource type="Texture2D" path="res://assets/player/weapons/hd/cryo.png" id="art"]
+
+[resource]
+script = ExtResource("definition")
+id = &"cryo"
+title = "Cañón criogénico"
+texture = ExtResource("art")
+shot_cue = &"cryo"
+cooldown = 0.60
+automatic = false

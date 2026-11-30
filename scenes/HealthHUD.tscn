@@ -1,0 +1,29 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/HealthHUD.gd" id="1_health_hud"]
+
+[node name="HealthHUD" type="CanvasLayer"]
+script = ExtResource("1_health_hud")
+
+[node name="Hearts" type="Node2D" parent="."]
+position = Vector2(24, 24)
+
+[node name="Heart1" type="Polygon2D" parent="Hearts"]
+color = Color(1, 0.36, 0.43, 1)
+polygon = PackedVector2Array(14, 4, 10, 0, 4, 0, 0, 4, 0, 10, 4, 15, 14, 24, 24, 15, 28, 10, 28, 4, 24, 0, 18, 0)
+
+[node name="Heart2" type="Polygon2D" parent="Hearts"]
+position = Vector2(36, 0)
+color = Color(1, 0.36, 0.43, 1)
+polygon = PackedVector2Array(14, 4, 10, 0, 4, 0, 0, 4, 0, 10, 4, 15, 14, 24, 24, 15, 28, 10, 28, 4, 24, 0, 18, 0)
+
+[node name="Heart3" type="Polygon2D" parent="Hearts"]
+position = Vector2(72, 0)
+color = Color(1, 0.36, 0.43, 1)
+polygon = PackedVector2Array(14, 4, 10, 0, 4, 0, 0, 4, 0, 10, 4, 15, 14, 24, 24, 15, 28, 10, 28, 4, 24, 0, 18, 0)
+
+[node name="Heart4" type="Polygon2D" parent="Hearts"]
+visible = false
+position = Vector2(108, 0)
+color = Color(1, 0.36, 0.43, 1)
+polygon = PackedVector2Array(14, 4, 10, 0, 4, 0, 0, 4, 0, 10, 4, 15, 14, 24, 24, 15, 28, 10, 28, 4, 24, 0, 18, 0)

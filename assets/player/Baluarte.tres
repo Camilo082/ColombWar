@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/CharacterProfile.gd" id="1_profile"]
+[ext_resource type="SpriteFrames" path="res://assets/player/BaluarteFrames.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_profile")
+title = "Baluarte"
+ability_name = "Escudo"
+accent = Color(0.95, 0.69, 0.39, 1)
+frames = ExtResource("2_frames")
+run_speed = 239.0
+jump_speed = 466.0
+max_health = 4
+power = 1
+primary = 1
+ability = 1
+cooldown = 8.0

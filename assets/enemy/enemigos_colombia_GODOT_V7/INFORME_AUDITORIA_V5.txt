@@ -1,0 +1,24 @@
+VIDEOJUEGO COLOMBIA — PAQUETE AUDITADO V5
+
+Se inspeccionaron 87 PNG: oficial 22, fusilero 22, granadero 22, caballería 21.
+Se revisaron tamaños, canal alfa, límites de píxeles visibles, integridad de PNG, existencia de referencias .tres y cantidad de animaciones.
+
+CORRECCIONES
+- Caballería: lienzo uniforme ampliado de 240x205 a 288x237, con margen de 24 px a izquierda y derecha y 32 px inferior. No se escala ni se corta ningún píxel original.
+- Se corrigieron todas las rutas de los cuatro EnemyFrames.tres a la carpeta de esta versión.
+- Las animaciones attack se configuraron sin bucle para facilitar sincronización por código.
+- Se generó una auditoría individual en CSV para los 87 fotogramas.
+
+RESULTADOS AUTOMÁTICOS: 0 incidencias pendientes.
+Sin referencias rotas ni bordes alfa tocados.
+
+LIMITACIONES IMPORTANTES
+- Los recortes ya presentes DENTRO de un fotograma no pueden reconstruirse ampliando el lienzo.
+- No se ha comprobado la continuidad anatómica o de animación en movimiento dentro de Godot.
+- No se han creado escenas de enemigos ni IA: este paquete contiene recursos visuales y SpriteFrames.
+- No reemplazar enemigos actuales sin probar primero estas animaciones en el editor.
+
+INSTALACIÓN
+Copiar enemigos_colombia_godot_AUDITADO_v5 dentro de res://assets/enemy/
+Abrir Godot y asignar el EnemyFrames.tres de cada personaje a un AnimatedSprite2D de prueba.
+No cambiar el nombre de la carpeta, pues las rutas internas dependen de él.

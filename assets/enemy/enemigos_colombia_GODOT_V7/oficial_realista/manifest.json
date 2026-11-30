@@ -1,0 +1,34 @@
+{
+  "name": "oficial_realista",
+  "frame_size": [
+    112,
+    104
+  ],
+  "animations": {
+    "idle": {
+      "frames": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "frames": 5,
+      "fps": 9,
+      "loop": true
+    },
+    "attack": {
+      "frames": 5,
+      "fps": 9,
+      "loop": true
+    },
+    "hit": {
+      "frames": 4,
+      "fps": 7,
+      "loop": false
+    },
+    "die": {
+      "frames": 4,
+      "fps": 7,
+      "loop": false
+    }
+  }
+}

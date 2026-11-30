@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/CongressGate.gd" id="gate"]
+[ext_resource type="Texture2D" path="res://assets/levels/congreso_art/archivo/reja.png" id="grille"]
+
+[sub_resource type="RectangleShape2D" id="Wall"]
+size = Vector2(94, 564)
+
+[sub_resource type="StyleBoxFlat" id="Plaque"]
+bg_color = Color(0.14, 0.094, 0.073, 0.94)
+border_width_bottom = 1
+border_color = Color(0.63, 0.43, 0.24, 1)
+
+[node name="CongressGate" type="Node2D"]
+script = ExtResource("gate")
+
+[node name="Grille" type="Sprite2D" parent="."]
+z_index = 1
+texture_filter = 1
+texture = ExtResource("grille")
+centered = false
+region_enabled = true
+region_filter_clip_enabled = true
+
+[node name="Barrier" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barrier"]
+position = Vector2(0, 162)
+shape = SubResource("Wall")
+
+[node name="Caption" type="Label" parent="."]
+visible = false
+z_index = 2
+offset_left = -102.0
+offset_top = 266.0
+offset_right = 102.0
+offset_bottom = 291.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.94, 0.81, 0.59, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("Plaque")
+horizontal_alignment = 1
+vertical_alignment = 1

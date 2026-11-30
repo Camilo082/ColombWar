@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+[ext_resource type="Script" path="res://scripts/CharacterProfile.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/duque/arcade/CrewFrames.tres" id="2"]
+[resource]
+script = ExtResource("1")
+title = "Duque"
+ability_name = "Escudo naranja"
+accent = Color(0.94, 0.62, 0.31, 1)
+frames = ExtResource("2")
+run_speed = 280.0
+jump_speed = 450.0
+max_health = 4
+power = 1
+primary = 7
+ability = 5
+cooldown = 9.0
+visual_theme = &"duque"

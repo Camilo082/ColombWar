@@ -1,0 +1,88 @@
+﻿personaje,animacion,fotograma,ancho,alto,alpha_bbox,borde_tocado,estado
+oficial_realista,attack,attack_00.png,112,104,"(23, 20, 89, 99)",False,Revisar continuidad visual en Godot
+oficial_realista,attack,attack_01.png,112,104,"(20, 20, 92, 99)",False,Revisar continuidad visual en Godot
+oficial_realista,attack,attack_02.png,112,104,"(32, 20, 92, 98)",False,Revisar continuidad visual en Godot
+oficial_realista,attack,attack_03.png,112,104,"(18, 23, 93, 99)",False,Revisar continuidad visual en Godot
+oficial_realista,attack,attack_04.png,112,104,"(21, 24, 99, 98)",False,Revisar continuidad visual en Godot
+oficial_realista,die,die_00.png,112,104,"(42, 21, 92, 99)",False,Revisar continuidad visual en Godot
+oficial_realista,die,die_01.png,112,104,"(30, 37, 90, 99)",False,Revisar continuidad visual en Godot
+oficial_realista,die,die_02.png,112,104,"(30, 43, 87, 99)",False,Revisar continuidad visual en Godot
+oficial_realista,die,die_03.png,112,104,"(13, 67, 98, 99)",False,Revisar continuidad visual en Godot
+oficial_realista,hit,hit_00.png,112,104,"(26, 20, 86, 99)",False,Revisar continuidad visual en Godot
+oficial_realista,hit,hit_01.png,112,104,"(27, 20, 85, 99)",False,Revisar continuidad visual en Godot
+oficial_realista,hit,hit_02.png,112,104,"(33, 21, 88, 99)",False,Revisar continuidad visual en Godot
+oficial_realista,hit,hit_03.png,112,104,"(16, 21, 70, 98)",False,Revisar continuidad visual en Godot
+oficial_realista,idle,idle_00.png,112,104,"(23, 25, 89, 99)",False,Revisar continuidad visual en Godot
+oficial_realista,idle,idle_01.png,112,104,"(42, 25, 92, 99)",False,Revisar continuidad visual en Godot
+oficial_realista,idle,idle_02.png,112,104,"(42, 25, 91, 99)",False,Revisar continuidad visual en Godot
+oficial_realista,idle,idle_03.png,112,104,"(35, 25, 78, 99)",False,Revisar continuidad visual en Godot
+oficial_realista,walk,walk_00.png,112,104,"(31, 25, 80, 99)",False,Revisar continuidad visual en Godot
+oficial_realista,walk,walk_01.png,112,104,"(31, 25, 80, 99)",False,Revisar continuidad visual en Godot
+oficial_realista,walk,walk_02.png,112,104,"(24, 26, 80, 99)",False,Revisar continuidad visual en Godot
+oficial_realista,walk,walk_03.png,112,104,"(23, 28, 64, 99)",False,Revisar continuidad visual en Godot
+oficial_realista,walk,walk_04.png,112,104,"(16, 25, 56, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,attack,attack_00.png,112,104,"(29, 23, 83, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,attack,attack_01.png,112,104,"(40, 23, 91, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,attack,attack_02.png,112,104,"(20, 23, 91, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,attack,attack_03.png,112,104,"(22, 23, 90, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,attack,attack_04.png,112,104,"(15, 23, 96, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,die,die_00.png,112,104,"(26, 23, 72, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,die,die_01.png,112,104,"(23, 39, 72, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,die,die_02.png,112,104,"(19, 44, 73, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,die,die_03.png,112,104,"(12, 66, 70, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,hit,hit_00.png,112,104,"(38, 23, 92, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,hit,hit_01.png,112,104,"(30, 23, 77, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,hit,hit_02.png,112,104,"(24, 23, 66, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,hit,hit_03.png,112,104,"(16, 23, 55, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,idle,idle_00.png,112,104,"(35, 23, 92, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,idle,idle_01.png,112,104,"(40, 23, 93, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,idle,idle_02.png,112,104,"(41, 23, 93, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,idle,idle_03.png,112,104,"(42, 23, 93, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,walk,walk_00.png,112,104,"(43, 23, 89, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,walk,walk_01.png,112,104,"(28, 23, 83, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,walk,walk_02.png,112,104,"(23, 23, 76, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,walk,walk_03.png,112,104,"(20, 23, 72, 99)",False,Revisar continuidad visual en Godot
+fusilero_elite,walk,walk_04.png,112,104,"(22, 23, 89, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,attack,attack_00.png,112,104,"(26, 24, 86, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,attack,attack_01.png,112,104,"(25, 24, 86, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,attack,attack_02.png,112,104,"(25, 24, 77, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,attack,attack_03.png,112,104,"(23, 25, 80, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,attack,attack_04.png,112,104,"(21, 25, 91, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,die,die_00.png,112,104,"(31, 38, 80, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,die,die_01.png,112,104,"(30, 53, 82, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,die,die_02.png,112,104,"(20, 62, 79, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,die,die_03.png,112,104,"(12, 81, 74, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,hit,hit_00.png,112,104,"(24, 34, 87, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,hit,hit_01.png,112,104,"(23, 39, 76, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,hit,hit_02.png,112,104,"(24, 33, 70, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,hit,hit_03.png,112,104,"(16, 30, 52, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,idle,idle_00.png,112,104,"(28, 24, 92, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,idle,idle_01.png,112,104,"(31, 24, 92, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,idle,idle_02.png,112,104,"(30, 24, 92, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,idle,idle_03.png,112,104,"(28, 24, 83, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,walk,walk_00.png,112,104,"(36, 24, 87, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,walk,walk_01.png,112,104,"(22, 24, 76, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,walk,walk_02.png,112,104,"(22, 24, 74, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,walk,walk_03.png,112,104,"(22, 24, 71, 99)",False,Revisar continuidad visual en Godot
+granadero_realista,walk,walk_04.png,112,104,"(15, 24, 65, 99)",False,Revisar continuidad visual en Godot
+dragon_caballeria,attack,attack_00.png,288,237,"(68, 45, 219, 205)",False,Lienzo ampliado; contenido original sin reconstrucción
+dragon_caballeria,attack,attack_01.png,288,237,"(69, 45, 218, 205)",False,Lienzo ampliado; contenido original sin reconstrucción
+dragon_caballeria,attack,attack_02.png,288,237,"(65, 46, 222, 205)",False,Lienzo ampliado; contenido original sin reconstrucción
+dragon_caballeria,attack,attack_03.png,288,237,"(62, 47, 225, 205)",False,Lienzo ampliado; contenido original sin reconstrucción
+dragon_caballeria,attack,attack_04.png,288,237,"(62, 53, 226, 205)",False,Lienzo ampliado; contenido original sin reconstrucción
+dragon_caballeria,die,die_00.png,288,237,"(66, 67, 222, 205)",False,Lienzo ampliado; contenido original sin reconstrucción
+dragon_caballeria,die,die_01.png,288,237,"(46, 78, 241, 205)",False,Lienzo ampliado; contenido original sin reconstrucción
+dragon_caballeria,die,die_02.png,288,237,"(46, 114, 241, 205)",False,Lienzo ampliado; contenido original sin reconstrucción
+dragon_caballeria,die,die_03.png,288,237,"(24, 152, 264, 205)",False,Lienzo ampliado; contenido original sin reconstrucción
+dragon_caballeria,hit,hit_00.png,288,237,"(67, 50, 221, 205)",False,Lienzo ampliado; contenido original sin reconstrucción
+dragon_caballeria,hit,hit_01.png,288,237,"(65, 52, 223, 205)",False,Lienzo ampliado; contenido original sin reconstrucción
+dragon_caballeria,hit,hit_02.png,288,237,"(68, 62, 220, 205)",False,Lienzo ampliado; contenido original sin reconstrucción
+dragon_caballeria,hit,hit_03.png,288,237,"(66, 67, 222, 205)",False,Lienzo ampliado; contenido original sin reconstrucción
+dragon_caballeria,idle,idle_00.png,288,237,"(68, 51, 219, 205)",False,Lienzo ampliado; contenido original sin reconstrucción
+dragon_caballeria,idle,idle_01.png,288,237,"(69, 51, 219, 205)",False,Lienzo ampliado; contenido original sin reconstrucción
+dragon_caballeria,idle,idle_02.png,288,237,"(71, 51, 217, 205)",False,Lienzo ampliado; contenido original sin reconstrucción
+dragon_caballeria,idle,idle_03.png,288,237,"(73, 51, 215, 205)",False,Lienzo ampliado; contenido original sin reconstrucción
+dragon_caballeria,walk,walk_00.png,288,237,"(68, 57, 219, 205)",False,Lienzo ampliado; contenido original sin reconstrucción
+dragon_caballeria,walk,walk_01.png,288,237,"(67, 57, 221, 205)",False,Lienzo ampliado; contenido original sin reconstrucción
+dragon_caballeria,walk,walk_02.png,288,237,"(66, 58, 221, 205)",False,Lienzo ampliado; contenido original sin reconstrucción
+dragon_caballeria,walk,walk_03.png,288,237,"(65, 57, 222, 205)",False,Lienzo ampliado; contenido original sin reconstrucción

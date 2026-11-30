@@ -1,0 +1,10 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/Farolero.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/CaribeArtillero.gd" id="logic"]
+
+[node name="Artillero de la Aduana" instance=ExtResource("base")]
+script = ExtResource("logic")
+hit_points = 4
+paired_shots = true
+aim_time = 0.80
+patrol_limit = 68.0

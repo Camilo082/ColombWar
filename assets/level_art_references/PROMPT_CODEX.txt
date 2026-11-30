@@ -1,0 +1,15 @@
+VIDEOJUEGO COLOMBIA — ACTUALIZACIÓN MULTINIVEL Y CORRECCIÓN INTEGRAL
+
+Inspecciona el proyecto Godot 4.7 antes de cambiarlo. No supongas que hay 5 u 8 niveles: detecta escenas, rutas y progreso reales. Usa las imágenes de res://assets/level_art_references/ solo como REFERENCIAS VISUALES, no como spritesheets ni como prueba de que las escenas existen. Conserva la composición artística ya aprobada para El Congreso.
+
+1. Crea un respaldo verificable (commit si hay Git) antes de modificar archivos.
+2. Haz un inventario de escenas, sprites, enemigos, controles, HUD, multijugador, checkpoints y errores.
+3. Repara primero El Congreso: arma/sombra duplicada al disparar; escala variable de Abelardo al saltar; alineación de fotogramas; habilidad «¡Firmes por la patria!» con globo de diálogo; textos flotantes; colisiones, cámara, checkpoints y transiciones. No modifiques las colisiones para ocultar fallos de sprites.
+4. Revisa TODOS los niveles existentes: errores de scripts y recursos, colisiones, plataformas, enemigos, salidas, puntos de reaparición, cámara, HUD y rendimiento.
+5. Mejora el arte de cada nivel con identidad propia y coherencia de pixel art: arquitectura, fondos parallax, plataformas, objetos y enemigos independientes. No uses las imágenes de referencia completas como fondo ni dibujes formas básicas afirmando que equivalen al arte detallado. Si faltan PNG de calidad, enumera los assets exactos necesarios y deja el sistema preparado para integrarlos sin romper el juego.
+6. Para cada nivel real, documenta ambientación actual, objetivo visual, cambios implementados y recursos pendientes. No inventes nombres ni cambies el orden de los niveles sin confirmación.
+7. Mantén funcionamiento de menús, selección de personajes, vida, monedas, munición, habilidades, jefes, guardado y multijugador.
+8. Ejecuta validaciones disponibles (importación, análisis de errores y pruebas jugables si el entorno lo permite). Nunca afirmes pruebas visuales no realizadas.
+9. Entrega tabla de resultados POR NIVEL con escena, correcciones, recursos usados, pendientes y pasos de prueba manual.
+
+Prioriza estabilidad y calidad real antes que volumen de cambios. Continúa por fases independientes cuando falten recursos; no borres funcionalidades existentes.

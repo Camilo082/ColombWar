@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+[ext_resource type="Script" path="res://scripts/CharacterProfile.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/cepeda/arcade/CrewFrames.tres" id="2"]
+[resource]
+script = ExtResource("1")
+title = "Cepeda"
+ability_name = "Réplica coral"
+accent = Color(0.34, 0.78, 0.69, 1)
+frames = ExtResource("2")
+run_speed = 248.0
+jump_speed = 511.0
+max_health = 3
+power = 1
+primary = 7
+ability = 6
+cooldown = 7.0
+visual_theme = &"cepeda"

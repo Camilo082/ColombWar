@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Boss.tscn" id="1_boss"]
+[ext_resource type="Script" path="res://scripts/NightBoss.gd" id="2_night"]
+
+[node name="NightBoss" instance=ExtResource("1_boss")]
+script = ExtResource("2_night")
+max_health = 30
+hit_points = 30
+preferred_distance = 245.0
+recovery_seconds = 1.45
+
+[node name="Sprite" parent="." index="1"]
+modulate = Color(0.72, 0.94, 1.0, 1)
+
+[node name="NightHelmet" type="Polygon2D" parent="Sprite"]
+color = Color(0.13, 0.27, 0.36, 1)
+polygon = PackedVector2Array(-11, -10, -8, -16, 8, -16, 11, -10, 9, -5, -9, -5)
+
+[node name="Visor" type="Polygon2D" parent="Sprite/NightHelmet"]
+color = Color(0.52, 0.95, 0.93, 1)
+polygon = PackedVector2Array(-7, -12, 7, -12, 7, -9, -7, -9)
+
+[node name="Crest" type="Polygon2D" parent="Sprite/NightHelmet"]
+color = Color(0.78, 0.64, 0.38, 1)
+polygon = PackedVector2Array(-2, -17, 2, -17, 2, -13, -2, -13)

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/SoldadoDetallado.tscn" id="base"]
+[ext_resource type="SpriteFrames" path="res://assets/levels/congreso_art/archivo/Fedatario.tres" id="art"]
+
+[ext_resource type="Script" path="res://scripts/RegionalShooter.gd" id="pattern"]
+
+[node name="Fedatario" instance=ExtResource("base")]
+script = ExtResource("pattern")
+show_aim_cue = true
+paired_shots = true
+aim_time = 0.62
+attack_cooldown = 2.0
+
+[node name="AnimatedSprite2D" parent="." index="4"]
+position = Vector2(0, -8)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("art")
+animation = &"idle"
+
+[node name="MuzzlePoint" parent="." index="5"]
+position = Vector2(52, -15)
+

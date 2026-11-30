@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ShooterEnemy.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/SoldadoDetallado.gd" id="logic"]
+[ext_resource type="SpriteFrames" path="res://assets/enemy/soldado_realista_detallado/SoldadoFrames.tres" id="frames"]
+
+[sub_resource type="RectangleShape2D" id="Body"]
+size = Vector2(39, 61)
+
+[node name="SoldadoDetallado" instance=ExtResource("base")]
+script = ExtResource("logic")
+hit_points = 3
+patrol_speed = 63.0
+
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(0, -6.5)
+shape = SubResource("Body")
+
+[node name="Sprite" parent="." index="1"]
+visible = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="4"]
+texture_filter = 1
+position = Vector2(0, -14)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+flip_h = true
+
+[node name="MuzzlePoint" type="Marker2D" parent="." index="5"]
+position = Vector2(34, -3)

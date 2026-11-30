@@ -1,0 +1,69 @@
+extends Node
+## Adaptador opt-in para R7. Nunca habilita un arma nueva por sí solo.
+## Colocar como hijo de Player y llamar configure() después de inicializar R7.
+const Renderer := preload("res://scripts/R8ModularArt.gd")
+const NAMES := {0: "abelardo", 1: "petro", 2: "uribe", 4: "duque", 5: "cepeda"}
+var actor: Node
+var sprite: AnimatedSprite2D
+var art
+var approved: Dictionary = {} # claves: personaje/arma/clip -> true, tras revisión real
+var _was_active := false
+var _previous_alpha := 1.0
+
+func configure(member: Node, approved_clips: Dictionary) -> void:
+	if is_instance_valid(art):
+		return
+	actor = member
+	sprite = member.sprite
+	approved = approved_clips.duplicate()
+	art = Renderer.new()
+	sprite.add_child(art)
+	art.z_index = 1
+	art.hide()
+
+func _restore() -> void:
+	if is_instance_valid(art):
+		art.hide()
+	if _was_active and is_instance_valid(sprite):
+		sprite.self_modulate.a = _previous_alpha
+	_was_active = false
+
+func _exit_tree() -> void:
+	_restore()
+	if is_instance_valid(art) and not art.is_queued_for_deletion():
+		art.queue_free()
+
+func _process(_delta: float) -> void:
+	if not is_instance_valid(actor) or not is_instance_valid(sprite) or not is_instance_valid(art):
+		return
+	if not actor.hybrid_combat() or actor.hybrid.mode == 0 or not NAMES.has(actor.profile_index):
+		_restore()
+		return
+	var fighter_name: String = NAMES[actor.profile_index]
+	var clip := String(sprite.animation)
+	var source_clip := clip
+	var weapon := "rifle_dorado" if actor.hybrid.mode == 1 else "pistola"
+	# Solo clips con correspondencia directa a R7, sin alias ni rellenos.
+	if actor.hybrid.mode == 3 and clip == "idle":
+		weapon = "cuchillo"
+		clip = "blanca_idle"
+	elif not ((actor.hybrid.mode == 1 and clip.begins_with("r_")) or (actor.hybrid.mode == 2 and clip.begins_with("p_"))):
+		_restore()
+		return
+	if not approved.get("%s/%s/%s" % [fighter_name, weapon, clip], false):
+		_restore()
+		return
+	var seq: Dictionary = art.catalog.get("characters", {}).get(fighter_name, {}).get("clips", {}).get(clip, {})
+	if seq.get("frames", []).size() != sprite.sprite_frames.get_frame_count(source_clip):
+		_restore()
+		return
+	if not art.show_candidate(fighter_name, clip, sprite.frame, weapon, sprite.flip_h):
+		_restore()
+		return
+	# El hijo hereda la escala del sprite R6/R7, no su flip_h ni self_modulate.
+	art.position = sprite.offset + (Vector2(0, 96) if sprite.centered else Vector2(128, 224))
+	if not _was_active:
+		_previous_alpha = sprite.self_modulate.a
+		_was_active = true
+	sprite.self_modulate.a = 0.0
+	art.show()

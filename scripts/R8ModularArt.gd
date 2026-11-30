@@ -1,0 +1,100 @@
+extends Node2D
+## Visor de candidatos R8. No cambia Player ni activa arte en partidas.
+const DATA_PATH := "res://assets/r8_modular/manifest.json"
+const PIVOT := Vector2(128, 224)
+var catalog: Dictionary = {}
+var _textures: Dictionary = {}
+var _body: Texture2D
+var _hands: Texture2D
+var _weapon: Texture2D
+var _region := Rect2()
+var _placement := Transform2D.IDENTITY
+var _grip := Vector2.ZERO
+var _source_scale := 1.0
+var _direction := 1.0
+var _visible_pose := false
+
+func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	if FileAccess.file_exists(DATA_PATH):
+		var parsed = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
+		if parsed is Dictionary:
+			catalog = parsed
+
+func _tex(path: String) -> Texture2D:
+	if not _textures.has(path):
+		_textures[path] = load("res://" + path) as Texture2D
+	return _textures[path] as Texture2D
+
+func _vec(a: Array) -> Vector2:
+	return Vector2(float(a[0]), float(a[1]))
+
+func clear_pose() -> void:
+	_visible_pose = false
+	queue_redraw()
+
+## Solo para revisión explícita. false significa que no debe reemplazarse el arte anterior.
+func show_candidate(character: String, clip: String, index: int, weapon_id: String, facing_left: bool = false) -> bool:
+	clear_pose()
+	var chars: Dictionary = catalog.get("characters", {})
+	var info: Dictionary = chars.get(character, {})
+	var seq: Dictionary = info.get("clips", {}).get(clip, {})
+	if seq.is_empty() or seq.get("status", "") != "candidata_revision":
+		return false
+	var frames: Array = seq.get("frames", [])
+	if index < 0 or index >= frames.size():
+		return false
+	var f: Dictionary = info.get("frames", {}).get(frames[index], {})
+	var w: Dictionary = catalog.get("weapons", {}).get(weapon_id, {})
+	if f.is_empty() or w.is_empty() or not w.has("grip"):
+		return false
+	var fam: String = w.get("family", "")
+	if clip.begins_with("r_") and fam not in ["larga", "pesada"]:
+		return false
+	if (clip.begins_with("p_") or clip.begins_with("corta_")) and fam != "corta":
+		return false
+	if clip.begins_with("blanca_") and fam not in ["blanca_corta", "blanca_larga", "contundente"]:
+		return false
+	# Familias pesadas, contundentes y hojas largas son vistas de compatibilidad, no poses exclusivas.
+	var p := _vec(f["primary"])
+	var g := _vec(w["grip"])
+	var s := float(w["preview_scale"])
+	var a := 0.0
+	if w.get("support") != null:
+		if f.get("secondary") == null:
+			return false
+		var delta := _vec(f["secondary"]) - p
+		var grip_delta := _vec(w["support"]) - g
+		if grip_delta.length() < 0.001:
+			return false
+		s = delta.length() / grip_delta.length()
+		a = delta.angle() - grip_delta.angle()
+		if s < 0.19 or s > 0.68:
+			return false
+	var r: Array = f["region"]
+	_region = Rect2(float(r[0]), float(r[1]), float(r[2]), float(r[3]))
+	_body = _tex(info["body_atlas"])
+	_hands = _tex(info["hands_atlas"])
+	_weapon = _tex(w["texture"])
+	if _body == null or _hands == null or _weapon == null:
+		return false
+	_grip = g
+	_placement = Transform2D(a, Vector2(s, s), 0.0, p - PIVOT)
+	_source_scale = float(info.get("source_scale", {}).get(f["source"], 1.0))
+	_direction = -1.0 if facing_left else 1.0
+	_visible_pose = true
+	queue_redraw()
+	return true
+
+func _draw() -> void:
+	if not _visible_pose:
+		return
+	var base := Transform2D(0.0, Vector2(_direction * _source_scale, _source_scale), 0.0, Vector2.ZERO)
+	var dest := Rect2(-PIVOT, Vector2(256, 256))
+	draw_set_transform_matrix(base)
+	draw_texture_rect_region(_body, dest, _region)
+	draw_set_transform_matrix(base * _placement)
+	draw_texture(_weapon, -_grip)
+	draw_set_transform_matrix(base)
+	draw_texture_rect_region(_hands, dest, _region)
+	draw_set_transform_matrix(Transform2D.IDENTITY)

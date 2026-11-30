@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Enemy.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/Guardagujas.gd" id="logic"]
+[ext_resource type="SpriteFrames" path="res://assets/campaign/guardagujas/Guardagujas.tres" id="frames"]
+
+[sub_resource type="RectangleShape2D" id="Body"]
+size = Vector2(34, 56)
+
+[sub_resource type="RectangleShape2D" id="Reach"]
+size = Vector2(86, 54)
+
+[node name="Guardagujas" instance=ExtResource("base")]
+script = ExtResource("logic")
+hit_points = 3
+detection_range = 158.0
+attack_range = 39.0
+melee_windup = 0.56
+melee_recovery = 1.05
+patrol_speed = 53.0
+patrol_limit = 112.0
+chase_speed_scale = 1.25
+
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(0, -4)
+shape = SubResource("Body")
+
+[node name="Contact" parent="." index="3"]
+
+[node name="CollisionShape2D" parent="Contact" index="0"]
+shape = SubResource("Reach")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="4"]
+texture_filter = 1
+position = Vector2(0, -12)
+sprite_frames = ExtResource("frames")
+animation = &"idle"

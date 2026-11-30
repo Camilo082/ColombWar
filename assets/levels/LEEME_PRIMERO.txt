@@ -1,0 +1,14 @@
+VIDEOJUEGO COLOMBIA - ASSETS NIVEL 2 / PLAZA Y ESTACION
+
+Este paquete contiene 12 PNG independientes con transparencia recortados de una nueva hoja de arte pixel art.
+No modifica escenas ni scripts existentes. NO reemplazar el Nivel 2 directamente.
+
+INSTALACION
+1. Copia la carpeta assets a la raiz del proyecto (junto a project.godot).
+2. En Godot verifica res://assets/levels/plaza_estacion_v1/
+3. Codex puede colocar las imagenes como Sprite2D/TextureRect en Level2 y ajustar escala, capas y posiciones.
+4. Mantener las colisiones y el HUD actuales; las imagenes son solo arte y no incluyen colisiones.
+
+ARCHIVOS: iglesia, casa_colonial, fuente, farol, arbol, estacion, locomotora, puesto_mercado, banco, caja, adoquin, muro.
+
+NOTA: Los sprites tienen resoluciones diferentes; hay que ajustar escala a la camara 960x540. Algunos bordes pueden requerir retoque manual. No es un nivel completo jugable.

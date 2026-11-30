@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/WeaponDefinition.gd" id="definition"]
+[ext_resource type="Texture2D" path="res://assets/player/weapons/hd/heavy_5c.png" id="art"]
+
+[resource]
+script = ExtResource("definition")
+id = &"heavy"
+title = "Ametralladora pesada"
+texture = ExtResource("art")
+shot_cue = &"heavy"
+cooldown = 0.24
+automatic = true

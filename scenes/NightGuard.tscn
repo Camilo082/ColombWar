@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ArmoredEnemy.tscn" id="1_armored"]
+
+[node name="NightGuard" instance=ExtResource("1_armored")]
+hit_points = 4
+patrol_speed = 58.0
+
+[node name="Sprite" parent="." index="1"]
+modulate = Color(0.87, 0.92, 1, 1)
+
+[node name="ShoulderPlate" type="Polygon2D" parent="Sprite"]
+color = Color(0.58, 0.71, 0.80, 1)
+polygon = PackedVector2Array(-9, -5, -5, -5, -4, -2, 4, -2, 5, -5, 9, -5, 8, -1, -8, -1)

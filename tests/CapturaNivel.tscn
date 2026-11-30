@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/CapturaNivel.gd" id="1_cap"]
+
+[node name="CapturaNivel" type="Node"]
+script = ExtResource("1_cap")
+escena = "res://scenes/Level2.tscn"
+prefijo = "res://.prototype-verification/nivel2"
+posiciones = Array[float]([520.0, 2200.0, 4000.0, 6100.0])

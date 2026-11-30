@@ -1,0 +1,9 @@
+VIDEOJUEGO COLOMBIA — REFERENCIAS ARTÍSTICAS Y PLAN DE CORRECCIÓN
+
+IMPORTANTE: Las imágenes son propuestas visuales y NO son spritesheets, tilesets ni niveles jugables.
+Los nombres y cantidades de niveles ilustrados son ejemplos, no una constatación del proyecto.
+No copiar estas imágenes como fondos jugables ni declarar implementadas las funciones mostradas.
+
+INSTRUCCIONES: Copia la carpeta referencias dentro de res://assets/level_art_references/ y entrega a Codex el prompt adjunto.
+
+Prioridad: (1) copia de seguridad, (2) inspección real, (3) corrección de animaciones, arma duplicada y colisiones, (4) reconstrucción visual de los niveles existentes, (5) pruebas.

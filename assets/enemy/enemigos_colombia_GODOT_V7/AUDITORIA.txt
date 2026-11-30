@@ -1,0 +1,5 @@
+AUDITORIA TECNICA
+PNG revisados: 87
+Conteo por personaje: {'dragon_caballeria': 21, 'fusilero_elite': 22, 'granadero_realista': 22, 'oficial_realista': 22}
+Errores automaticos: []
+Se depuraron componentes aislados. Algunos elementos visuales pueden seguir imperfectos; no se valida continuidad animada.

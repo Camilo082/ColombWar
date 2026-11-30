@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/CharacterProfile.gd" id="1_profile"]
+[ext_resource type="SpriteFrames" path="res://assets/player/PlayerFrames.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_profile")
+title = "Centinela"
+ability_name = "Ráfaga"
+accent = Color(0.40, 0.80, 0.68, 1)
+frames = ExtResource("2_frames")
+run_speed = 260.0
+jump_speed = 470.0
+max_health = 3
+power = 1
+primary = 0
+ability = 0
+cooldown = 5.0

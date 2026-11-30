@@ -1,0 +1,156 @@
+{
+  "version": "1.0",
+  "reference": "res://assets/levels/congreso_art/references/OBJETIVO_EXACTO_CONGRESO.png",
+  "reference_resolution": [
+    1672,
+    941
+  ],
+  "note": "Pixel coordinates describe visual composition in reference, NOT collision geometry. Rebuild in Godot with separate layers.",
+  "visual_regions": [
+    {
+      "name": "hud",
+      "rect": [
+        0,
+        0,
+        1672,
+        125
+      ],
+      "layer": "CanvasLayer",
+      "collision": false
+    },
+    {
+      "name": "upper_left_gallery",
+      "rect": [
+        0,
+        115,
+        805,
+        385
+      ],
+      "layer": "background_and_platforms"
+    },
+    {
+      "name": "upper_right_balcony",
+      "rect": [
+        800,
+        120,
+        872,
+        290
+      ],
+      "layer": "platforms_and_foreground"
+    },
+    {
+      "name": "main_combat_walkway",
+      "rect": [
+        0,
+        480,
+        1500,
+        215
+      ],
+      "layer": "platforms"
+    },
+    {
+      "name": "lower_archives",
+      "rect": [
+        0,
+        685,
+        1250,
+        256
+      ],
+      "layer": "background"
+    },
+    {
+      "name": "right_red_staircase",
+      "rect": [
+        1200,
+        560,
+        472,
+        381
+      ],
+      "layer": "platforms"
+    }
+  ],
+  "landmarks": [
+    {
+      "name": "left statue",
+      "at": [
+        92,
+        377
+      ]
+    },
+    {
+      "name": "main window",
+      "at": [
+        321,
+        309
+      ]
+    },
+    {
+      "name": "congress sign",
+      "at": [
+        641,
+        314
+      ]
+    },
+    {
+      "name": "central column",
+      "at": [
+        779,
+        350
+      ]
+    },
+    {
+      "name": "upper desk",
+      "at": [
+        1485,
+        282
+      ]
+    },
+    {
+      "name": "balcony guard",
+      "at": [
+        1083,
+        284
+      ]
+    },
+    {
+      "name": "main guard",
+      "at": [
+        700,
+        588
+      ]
+    },
+    {
+      "name": "shield enemy",
+      "at": [
+        1010,
+        590
+      ]
+    },
+    {
+      "name": "archives door",
+      "at": [
+        783,
+        853
+      ]
+    },
+    {
+      "name": "red stairs",
+      "at": [
+        1480,
+        779
+      ]
+    }
+  ],
+  "required_layers": [
+    "sky",
+    "distant_city",
+    "rear_architecture",
+    "decorations_back",
+    "solid_tiles",
+    "props",
+    "actors",
+    "foreground",
+    "HUD"
+  ],
+  "important": "Use exact reference as art direction only. Reference PNG contains characters and HUD and must not be used directly as game background."
+}

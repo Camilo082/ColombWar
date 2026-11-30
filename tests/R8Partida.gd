@@ -1,0 +1,73 @@
+extends SceneTree
+var fails := 0
+func _initialize() -> void:
+	run.call_deferred()
+
+func check(ok: bool, label: String) -> void:
+	print(("PASS " if ok else "FAIL ") + label)
+	fails += int(not ok)
+
+func tap(actor: Node, mask: int) -> void:
+	actor.controls.receive(0.0, 0.0, mask, mask)
+	await create_timer(0.07).timeout
+	actor.controls.receive(0.0, 0.0, 0, 0)
+
+func run() -> void:
+	var campaign := root.get_node("Campaign")
+	var graphical := DisplayServer.get_name() != "headless"
+	for id: int in [0,1,2,4,5]:
+		var ids: Array[int] = [id, 5 if id != 5 else 4]
+		campaign.duel_devices.assign([-1,-1])
+		campaign.start_duel(ids,120)
+		await scene_changed
+		await create_timer(1.7).timeout
+		var a = current_scene.crew[0]
+		var b = current_scene.crew[1]
+		a.controls.remote = true
+		b.controls.remote = true
+		a.position = Vector2(600,420)
+		b.position = Vector2(730,420)
+		a.facing = 1.0
+		b.facing = -1.0
+		await create_timer(0.25).timeout
+		for mode in [1,2]:
+			await tap(a,8)
+			await create_timer(0.24).timeout
+			check(a.hybrid.mode == mode, "%d cambia a %d" % [id,mode])
+			var bridge = a.get_node("R8VisualBridge")
+			check(bridge._was_active == (mode == 1 or id != 2), "%d capas / respaldo %d" % [id,mode])
+			if graphical:
+				await RenderingServer.frame_post_draw
+				root.get_texture().get_image().save_png("res://Evidencia_R8/%d-arma-%d.png" % [id,mode])
+			var before: int = a.shots_fired
+			await tap(a,2)
+			check(a.shots_fired == before+1 and not bridge._was_active,"%d disparo compuesto %d" % [id,mode])
+			await create_timer(0.55).timeout
+		await tap(a,8)
+		await create_timer(0.2).timeout
+		check(a.hybrid.mode == 3 and a.hybrid.status() == "CUCHILLO", "%d ranura blanca" % id)
+		var prior_shots: int = a.shots_fired
+		await tap(a,2)
+		check(String(a.sprite.animation).begins_with("knife_") and a.shots_fired == prior_shots,"%d corte con cuchillo" % id)
+		if graphical:
+			await RenderingServer.frame_post_draw
+			root.get_texture().get_image().save_png("res://Evidencia_R8/%d-cuchillo.png" % id)
+		await create_timer(0.7).timeout
+		a.controls.receive(0,-1,4,4)
+		await create_timer(0.07).timeout
+		a.controls.receive(0,0,0,0)
+		check(a.ability_left > 0 and a.combat_energy < 0.8,"%d especial secundario" % id)
+		await create_timer(1.0).timeout
+		a.ability_left = 0
+		a.combat_energy = 1
+		await tap(a,16 | 4)
+		check(a.combat_energy < 0.1 and a.ability_left > 0,"%d definitiva" % id)
+		await create_timer(1.2).timeout
+		print("Secuencia ",id," pulsos ",a.ultimate_pulses," estado ",current_scene.state," hp ",b.health)
+		check(a.ultimate_pulses == 0,"%d termina la secuencia de impactos" % id)
+	if OS.has_environment("R8_RECIBO"):
+		var receipt := FileAccess.open(OS.get_environment("R8_RECIBO"), FileAccess.WRITE)
+		if receipt:
+			receipt.store_line("R8_PARTIDA_FAILS %d" % fails)
+	print("R8_PARTIDA_FAILS ",fails)
+	quit(int(fails > 0))

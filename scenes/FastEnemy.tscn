@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Enemy.tscn" id="1_enemy"]
+
+[node name="FastEnemy" instance=ExtResource("1_enemy")]
+patrol_speed = 145.0
+charge_attack = true
+
+[node name="Sprite" parent="." index="1"]
+modulate = Color(0.92, 0.72, 1, 1)

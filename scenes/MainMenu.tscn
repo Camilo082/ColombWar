@@ -1,0 +1,533 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/MainMenu.gd" id="1_menu"]
+[ext_resource type="Theme" path="res://assets/ui/arcade/ArcadeTheme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://scripts/PlazaDelOcaso.gd" id="3_backdrop"]
+
+[ext_resource type="Script" path="res://scripts/LevelMap.gd" id="4_map"]
+[ext_resource type="Script" path="res://scripts/ui/ArcadeButton.gd" id="5_button"]
+[ext_resource type="PackedScene" path="res://scenes/DifficultyPanel.tscn" id="6_difficulty"]
+
+[sub_resource type="StyleBoxEmpty" id="HomePanel"]
+
+[node name="MainMenu" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_menu")
+theme = ExtResource("2_theme")
+
+[node name="Backdrop" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("3_backdrop")
+
+[node name="Shade" type="ColorRect" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.055, 0.055, 0.09, 0.56)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Home" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Home"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("HomePanel")
+
+[node name="Buttons" type="VBoxContainer" parent="Home/Panel"]
+custom_minimum_size = Vector2(310, 0)
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Versus" type="Button" parent="Home/Panel/Buttons"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "VERSUS"
+script = ExtResource("5_button")
+symbol = 11
+
+[node name="New" type="Button" parent="Home/Panel/Buttons"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "JUGAR"
+script = ExtResource("5_button")
+symbol = 1
+
+[node name="Characters" type="Button" parent="Home/Panel/Buttons"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "PERSONAJES"
+script = ExtResource("5_button")
+symbol = 3
+
+[node name="Roster" type="VBoxContainer" parent="Center"]
+visible = false
+custom_minimum_size = Vector2(310, 0)
+layout_mode = 2
+
+[node name="Characters" type="Button" parent="Center/Roster"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Seleccionar personajes"
+script = ExtResource("5_button")
+symbol = 3
+
+[node name="Abilities" type="Button" parent="Center/Roster"]
+layout_mode = 2
+text = "Ver habilidades"
+script = ExtResource("5_button")
+symbol = 1
+
+[node name="Profiles" type="Button" parent="Center/Roster"]
+layout_mode = 2
+text = "Perfiles y estadísticas"
+script = ExtResource("5_button")
+symbol = 9
+
+[node name="Back" type="Button" parent="Center/Roster"]
+layout_mode = 2
+text = "Volver"
+script = ExtResource("5_button")
+symbol = 6
+
+[node name="Options" type="Button" parent="Home/Panel/Buttons"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "OPCIONES"
+script = ExtResource("5_button")
+symbol = 4
+
+[node name="Quit" type="Button" parent="Home/Panel/Buttons"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "SALIR"
+script = ExtResource("5_button")
+symbol = 14
+
+[node name="Play" type="VBoxContainer" parent="Center"]
+visible = false
+custom_minimum_size = Vector2(310, 0)
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="History" type="Button" parent="Center/Play"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Campaña"
+script = ExtResource("5_button")
+symbol = 1
+
+[node name="Continue" type="Button" parent="Center/Play"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Continuar partida"
+script = ExtResource("5_button")
+symbol = 2
+
+[node name="Training" type="Button" parent="Center/Play"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Entrenamiento"
+script = ExtResource("5_button")
+symbol = 1
+
+[node name="Back" type="Button" parent="Center/Play"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Volver"
+script = ExtResource("5_button")
+symbol = 6
+
+[node name="History" type="VBoxContainer" parent="Center"]
+visible = false
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Title" type="Label" parent="Center/History"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Modo Historia"
+horizontal_alignment = 1
+
+[node name="New" type="Button" parent="Center/History"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Nueva partida"
+script = ExtResource("5_button")
+symbol = 1
+
+[node name="Load" type="Button" parent="Center/History"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Cargar partida"
+script = ExtResource("5_button")
+symbol = 2
+
+[node name="Difficulty" type="Button" parent="Center/History"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+script = ExtResource("5_button")
+symbol = 4
+
+[node name="Select" type="Button" parent="Center/History"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Seleccionar nivel"
+script = ExtResource("5_button")
+symbol = 5
+
+[node name="Market" type="Button" parent="Center/History"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Mercado e inventario"
+script = ExtResource("5_button")
+symbol = 7
+
+[node name="Back" type="Button" parent="Center/History"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Volver"
+script = ExtResource("5_button")
+symbol = 6
+
+[node name="Difficulty" parent="Center" instance=ExtResource("6_difficulty")]
+visible = false
+layout_mode = 2
+
+[node name="Multiplayer" type="VBoxContainer" parent="Center"]
+visible = false
+custom_minimum_size = Vector2(306, 0)
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Title" type="Label" parent="Center/Multiplayer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Versus"
+horizontal_alignment = 1
+
+[node name="Duel" type="Button" parent="Center/Multiplayer"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Combate local"
+script = ExtResource("5_button")
+symbol = 11
+
+[node name="Fair" type="Button" parent="Center/Multiplayer"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Partida rápida"
+script = ExtResource("5_button")
+symbol = 1
+
+[node name="Tournament" type="Button" parent="Center/Multiplayer"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Torneo local"
+script = ExtResource("5_button")
+symbol = 11
+
+[node name="Setup" type="Button" parent="Center/Multiplayer"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Configurar combate"
+script = ExtResource("5_button")
+symbol = 4
+
+[node name="Coop" type="Button" parent="Center/Multiplayer"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Cooperativo local"
+script = ExtResource("5_button")
+symbol = 11
+
+[node name="LAN" type="Button" parent="Center/Multiplayer"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Multijugador LAN"
+script = ExtResource("5_button")
+symbol = 11
+
+[node name="Back" type="Button" parent="Center/Multiplayer"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Volver"
+script = ExtResource("5_button")
+symbol = 6
+
+[node name="DuelSetup" type="VBoxContainer" parent="Center"]
+visible = false
+custom_minimum_size = Vector2(310, 0)
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Title" type="Label" parent="Center/DuelSetup"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Configurar combate"
+horizontal_alignment = 1
+
+[node name="Characters" type="Button" parent="Center/DuelSetup"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Seleccionar personajes"
+script = ExtResource("5_button")
+symbol = 3
+
+[node name="Arena" type="Button" parent="Center/DuelSetup"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Seleccionar arena"
+script = ExtResource("5_button")
+symbol = 5
+
+[node name="Back" type="Button" parent="Center/DuelSetup"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Volver"
+script = ExtResource("5_button")
+symbol = 6
+
+[node name="CoopSetup" type="VBoxContainer" parent="Center"]
+visible = false
+custom_minimum_size = Vector2(310, 0)
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Title" type="Label" parent="Center/CoopSetup"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Cooperativo local"
+horizontal_alignment = 1
+
+[node name="LocalPlayers" type="OptionButton" parent="Center/CoopSetup"]
+custom_minimum_size = Vector2(0, 42)
+mouse_default_cursor_shape = 2
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "2 jugadores locales"
+popup/item_1/text = "3 jugadores locales"
+popup/item_1/id = 1
+popup/item_2/text = "4 jugadores locales"
+popup/item_2/id = 2
+
+[node name="Launch" type="Button" parent="Center/CoopSetup"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Iniciar cooperativo"
+script = ExtResource("5_button")
+symbol = 11
+
+[node name="Back" type="Button" parent="Center/CoopSetup"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Volver"
+script = ExtResource("5_button")
+symbol = 6
+
+[node name="Options" type="VBoxContainer" parent="Center"]
+visible = false
+custom_minimum_size = Vector2(306, 0)
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Title" type="Label" parent="Center/Options"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Opciones"
+horizontal_alignment = 1
+
+[node name="Controls" type="Button" parent="Center/Options"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Controles"
+script = ExtResource("5_button")
+symbol = 4
+
+[node name="Display" type="Button" parent="Center/Options"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Pantalla y gráficos"
+script = ExtResource("5_button")
+symbol = 4
+
+[node name="Audio" type="Button" parent="Center/Options"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Sonido"
+script = ExtResource("5_button")
+symbol = 4
+
+[node name="Credits" type="Button" parent="Center/Options"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Créditos"
+script = ExtResource("5_button")
+
+[node name="Back" type="Button" parent="Center/Options"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Volver"
+script = ExtResource("5_button")
+symbol = 6
+
+[node name="Credits" type="VBoxContainer" parent="Center"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Title" type="Label" parent="Center/Credits"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Créditos"
+horizontal_alignment = 1
+
+[node name="Detail" type="Label" parent="Center/Credits"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "VIDEOJUEGO COLOMBIA\nObra de ficción y parodia política.\nLos diálogos y las habilidades son inventados."
+
+[node name="Back" type="Button" parent="Center/Credits"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Volver"
+script = ExtResource("5_button")
+symbol = 6
+
+[node name="Levels" type="Control" parent="Center"]
+visible = false
+custom_minimum_size = Vector2(884, 470)
+layout_mode = 2
+script = ExtResource("4_map")
+
+[node name="Controls" type="VBoxContainer" parent="Center"]
+visible = false
+custom_minimum_size = Vector2(286, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Controls"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.81, 0.51, 1)
+theme_override_font_sizes/font_size = 32
+text = "Controles"
+horizontal_alignment = 1
+
+[node name="Keys" type="Label" parent="Center/Controls"]
+layout_mode = 2
+theme_override_constants/line_spacing = 9
+theme_override_font_sizes/font_size = 18
+text = "A / D: mover · Espacio: saltar · J: disparar\nW / S: apuntar · Q: arma · K: habilidad · L: golpe · G: granada\nC: deslizar · Shift: esquivar · P / Escape: pausa\nMando: cruceta o stick · A salto · X disparo\nY habilidad · B golpe · RB arma · LB granada · L3 / R3 maniobras\nJ2 sin mando: flechas · U salto · I disparo · O habilidad\nY arma · H golpe · M granada · coma / punto maniobras"
+
+[node name="Back" type="Button" parent="Center/Controls"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Volver"
+script = ExtResource("5_button")
+symbol = 6
+
+[node name="Diagnostics" type="Button" parent="Center/Controls"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "DIAGNÓSTICO DE MANDOS"
+script = ExtResource("5_button")
+symbol = 4
+
+[node name="Bindings" type="Button" parent="Center/Controls"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Reasignar teclado y configurar asistencia"
+script = ExtResource("5_button")
+symbol = 4
+
+[node name="Audio" type="VBoxContainer" parent="Center"]
+visible = false
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_constants/separation = 13
+
+[node name="Title" type="Label" parent="Center/Audio"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Audio"
+horizontal_alignment = 1
+
+[node name="MusicLabel" type="Label" parent="Center/Audio"]
+layout_mode = 2
+text = "Música"
+
+[node name="Music" type="HSlider" parent="Center/Audio"]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+
+[node name="EffectsLabel" type="Label" parent="Center/Audio"]
+layout_mode = 2
+text = "Efectos"
+
+[node name="Effects" type="HSlider" parent="Center/Audio"]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+
+[node name="MasterLabel" type="Label" parent="Center/Audio"]
+text = "Volumen general"
+
+[node name="Master" type="HSlider" parent="Center/Audio"]
+max_value = 1.0
+step = 0.05
+
+[node name="InterfaceLabel" type="Label" parent="Center/Audio"]
+text = "Interfaz"
+
+[node name="Interface" type="HSlider" parent="Center/Audio"]
+max_value = 1.0
+step = 0.05
+
+[node name="Back" type="Button" parent="Center/Audio"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Volver"
+script = ExtResource("5_button")
+symbol = 6
+
+[connection signal="pressed" from="Center/History/New" to="." method="_on_new_pressed"]
+[connection signal="pressed" from="Center/History/Load" to="." method="_on_load_pressed"]
+[connection signal="pressed" from="Center/CoopSetup/Launch" to="." method="_on_coop_pressed"]
+[connection signal="pressed" from="Center/Multiplayer/LAN" to="." method="_on_lan_pressed"]
+[connection signal="pressed" from="Center/Multiplayer/Duel" to="." method="_on_duel_pressed"]
+[connection signal="pressed" from="Center/DuelSetup/Characters" to="." method="_on_duel_characters_pressed"]
+[connection signal="pressed" from="Center/Play/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Center/History/Select" to="." method="_on_select_pressed"]
+[connection signal="pressed" from="Center/Options/Controls" to="." method="_on_controls_pressed"]
+[connection signal="pressed" from="Center/Options/Audio" to="." method="_on_audio_pressed"]
+[connection signal="pressed" from="Home/Panel/Buttons/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Center/Controls/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Center/Controls/Bindings" to="." method="_on_bindings_pressed"]
+[connection signal="pressed" from="Center/Audio/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Center/Multiplayer/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Center/Options/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Center/Credits/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Center/Play/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Center/History/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Center/DuelSetup/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Center/CoopSetup/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Center/Roster/Back" to="." method="_on_back_pressed"]

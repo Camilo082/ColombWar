@@ -1,0 +1,26 @@
+VIDEOJUEGO COLOMBIA — INTEGRACIÓN DE 4 ENEMIGOS ESPECIALES (GODOT 4.7.2)
+
+OBJETIVO: incorporar realmente en la campaña cuatro enemigos nuevos con sprites diferenciados y mecánicas propias, sin reemplazar los soldados comunes que ya funcionan.
+
+RUTA DE ASSETS YA COPIADOS POR EL USUARIO:
+res://assets/enemy/enemigos_colombia_GODOT_V7/
+
+PERSONAJES:
+- oficial_realista: da órdenes, coordina o refuerza soldados próximos; ataque de fusil.
+- fusilero_elite: dispara a distancia, se reposiciona y usa cobertura cuando exista.
+- granadero_realista: lanza granadas con arco y aviso visual previo; explosión con daño y radio controlados.
+- dragon_caballeria: jinete que realiza cargas horizontales anunciadas, con pausa de recuperación y ataque de sable.
+
+INSTRUCCIONES DE IMPLEMENTACIÓN:
+1. Inspecciona primero las escenas, scripts, spawners y grupos existentes, así como los recursos SpriteFrames del paquete. No inventes nombres de archivos del proyecto.
+2. Comprueba las rutas de los cuatro EnemyFrames.tres y que todas sus texturas existan. Si hay recursos rotos, corrígelos.
+3. Crea una escena reutilizable por tipo de enemigo o adapta una arquitectura común sin romper las escenas actuales. Usa AnimatedSprite2D con idle, walk, attack, hit y die. Las animaciones attack, hit y die no deben repetirse sin control.
+4. Mantén los pies alineados y ajusta escala y colisiones por tipo; el dragón de caballería requiere cuerpo y colisión mayores. No recortes los fotogramas ni estires sus proporciones. Usa filtro nearest.
+5. Implementa los cuatro comportamientos de forma diferenciada y equilibrada. Respeta los sistemas de daño, proyectiles, puntos, vidas y dificultad existentes. Telegrafía ataques peligrosos y deja ventanas para esquivar.
+6. Integra instancias reales de estos enemigos en los niveles 1 y 2, en encuentros moderados y coherentes con el entorno. Evita saturación; el dragón solo en zonas amplias. No sustituyas a los jefes. Prepara el sistema para reutilizarlos en futuros niveles.
+7. No modifiques los fondos, la arquitectura, el HUD, las físicas de Abelardo ni los jefes existentes. No reemplaces los soldados básicos actuales.
+8. Ejecuta pruebas de carga y verifica, cuando sea posible, visualmente: apariciones reales, animaciones, colisiones, ataques, daño, muerte, progresión y ausencia de errores. Si no puedes probar en ejecución, dilo claramente.
+9. Inspecciona las imágenes en busca de partes del cuerpo o armas incompletas. Los márgenes transparentes se han ampliado, pero eso NO reconstruye partes que falten en el dibujo original. No declares que la calidad visual está verificada si no lo está.
+10. Al terminar, indica los archivos modificados, niveles y puntos de aparición, pruebas realizadas, defectos gráficos detectados y pendientes.
+
+IMPORTANTE: realiza cambios en las escenas y generadores que utiliza la campaña, no solo escenas de demostración. Mantén una copia de seguridad o un commit previo a los cambios.

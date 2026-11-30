@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/NightBoss.tscn" id="1_night"]
+[ext_resource type="Script" path="res://scripts/TunnelBoss.gd" id="2_tunnel"]
+
+[node name="TunnelBoss" instance=ExtResource("1_night")]
+script = ExtResource("2_tunnel")
+hit_points = 40
+preferred_distance = 150.0
+recovery_seconds = 1.55
+max_health = 40
+
+[node name="Sprite" parent="." index="1"]
+modulate = Color(1.0, 0.73, 0.73, 1.0)
+
+[node name="VisorSeal" type="Polygon2D" parent="Sprite"]
+color = Color(0.86, 0.25, 0.26, 1)
+polygon = PackedVector2Array(-6, -13, 6, -13, 6, -10, -6, -10)
+
+[node name="RuptureMark" type="Polygon2D" parent="."]
+visible = false
+z_index = 2
+color = Color(1, 0.34, 0.22, 0.35)
+polygon = PackedVector2Array(-68, -4, -50, -11, 50, -11, 68, -4, 68, 3, -68, 3)

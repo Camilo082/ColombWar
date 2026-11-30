@@ -1,0 +1,162 @@
+[gd_resource type="Theme" load_steps=15 format=3]
+
+[ext_resource type="FontFile" path="res://assets/ui/menu/fuente_arcade.ttf" id="1"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/arcade/marcos.png" id="2"]
+
+[sub_resource type="StyleBoxTexture" id="Normal"]
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 11.0
+texture = ExtResource("2")
+region_rect = Rect2(0, 0, 144, 42)
+texture_margin_left = 19.0
+texture_margin_top = 11.0
+texture_margin_right = 19.0
+texture_margin_bottom = 13.0
+[sub_resource type="StyleBoxTexture" id="Hover"]
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 11.0
+texture = ExtResource("2")
+region_rect = Rect2(0, 42, 144, 42)
+texture_margin_left = 19.0
+texture_margin_top = 11.0
+texture_margin_right = 19.0
+texture_margin_bottom = 13.0
+[sub_resource type="StyleBoxTexture" id="Pressed"]
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 11.0
+texture = ExtResource("2")
+region_rect = Rect2(0, 84, 144, 42)
+texture_margin_left = 19.0
+texture_margin_top = 11.0
+texture_margin_right = 19.0
+texture_margin_bottom = 13.0
+[sub_resource type="StyleBoxTexture" id="Selected"]
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 11.0
+texture = ExtResource("2")
+region_rect = Rect2(0, 126, 144, 42)
+texture_margin_left = 19.0
+texture_margin_top = 11.0
+texture_margin_right = 19.0
+texture_margin_bottom = 13.0
+[sub_resource type="StyleBoxTexture" id="SelectedHover"]
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 11.0
+texture = ExtResource("2")
+region_rect = Rect2(0, 168, 144, 42)
+texture_margin_left = 19.0
+texture_margin_top = 11.0
+texture_margin_right = 19.0
+texture_margin_bottom = 13.0
+[sub_resource type="StyleBoxTexture" id="Disabled"]
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 11.0
+texture = ExtResource("2")
+region_rect = Rect2(0, 210, 144, 42)
+texture_margin_left = 19.0
+texture_margin_top = 11.0
+texture_margin_right = 19.0
+texture_margin_bottom = 13.0
+[sub_resource type="StyleBoxTexture" id="Focus"]
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 11.0
+texture = ExtResource("2")
+region_rect = Rect2(0, 252, 144, 42)
+texture_margin_left = 19.0
+texture_margin_top = 11.0
+texture_margin_right = 19.0
+texture_margin_bottom = 13.0
+
+[sub_resource type="StyleBoxFlat" id="Popup"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.09, 0.15, 0.15, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.72, 0.56, 0.34, 1)
+
+[sub_resource type="StyleBoxFlat" id="PopupHover"]
+bg_color = Color(0.19, 0.34, 0.30, 1)
+
+[sub_resource type="StyleBoxFlat" id="SliderTrack"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.08, 0.13, 0.13, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+
+[sub_resource type="StyleBoxFlat" id="SliderFill"]
+bg_color = Color(0.35, 0.62, 0.55, 1)
+
+[sub_resource type="StyleBoxFlat" id="SliderHighlight"]
+bg_color = Color(0.57, 0.80, 0.71, 1)
+
+[resource]
+default_font = ExtResource("1")
+default_font_size = 16
+Button/constants/h_separation = 8
+Button/colors/font_color = Color(0.99, 0.91, 0.76, 1)
+Button/colors/font_focus_color = Color(1, 0.97, 0.86, 1)
+Button/colors/font_hover_color = Color(1, 0.96, 0.84, 1)
+Button/colors/font_pressed_color = Color(1, 0.94, 0.79, 1)
+Button/colors/font_hover_pressed_color = Color(1, 0.97, 0.86, 1)
+Button/colors/font_disabled_color = Color(0.70, 0.65, 0.60, 1)
+Button/colors/icon_disabled_color = Color(0.59, 0.54, 0.50, 0.85)
+Button/styles/normal = SubResource("Normal")
+Button/styles/hover = SubResource("Hover")
+Button/styles/pressed = SubResource("Pressed")
+Button/styles/hover_pressed = SubResource("Pressed")
+Button/styles/disabled = SubResource("Disabled")
+Button/styles/focus = SubResource("Focus")
+ArcadeSelectedButton/base_type = &"Button"
+ArcadeSelectedButton/styles/pressed = SubResource("Selected")
+ArcadeSelectedButton/styles/hover_pressed = SubResource("SelectedHover")
+OptionButton/constants/arrow_margin = 15
+OptionButton/colors/font_color = Color(0.99, 0.91, 0.76, 1)
+OptionButton/colors/font_focus_color = Color(1, 0.97, 0.86, 1)
+OptionButton/colors/font_hover_color = Color(1, 0.96, 0.84, 1)
+OptionButton/colors/font_disabled_color = Color(0.70, 0.65, 0.60, 1)
+OptionButton/styles/normal = SubResource("Normal")
+OptionButton/styles/hover = SubResource("Hover")
+OptionButton/styles/pressed = SubResource("Selected")
+OptionButton/styles/hover_pressed = SubResource("SelectedHover")
+OptionButton/styles/disabled = SubResource("Disabled")
+OptionButton/styles/focus = SubResource("Focus")
+CheckButton/colors/font_color = Color(0.99, 0.91, 0.76, 1)
+CheckButton/colors/font_hover_color = Color(1, 0.96, 0.84, 1)
+CheckButton/colors/font_pressed_color = Color(1, 0.94, 0.79, 1)
+CheckButton/styles/normal = SubResource("Normal")
+CheckButton/styles/hover = SubResource("Hover")
+CheckButton/styles/pressed = SubResource("Selected")
+CheckButton/styles/hover_pressed = SubResource("SelectedHover")
+CheckButton/styles/disabled = SubResource("Disabled")
+CheckButton/styles/focus = SubResource("Focus")
+PopupMenu/colors/font_color = Color(0.99, 0.91, 0.76, 1)
+PopupMenu/colors/font_hover_color = Color(1, 0.97, 0.86, 1)
+PopupMenu/constants/v_separation = 8
+PopupMenu/styles/panel = SubResource("Popup")
+PopupMenu/styles/hover = SubResource("PopupHover")
+HSlider/styles/slider = SubResource("SliderTrack")
+HSlider/styles/grabber_area = SubResource("SliderFill")
+HSlider/styles/grabber_area_highlight = SubResource("SliderHighlight")
