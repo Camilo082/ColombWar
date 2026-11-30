@@ -775,3 +775,21 @@ Se midieron siete partidas automatizadas con Petro y mejoras del mercado. Los en
 | La Ley del Llano | 280,82 s | 262,98 s |
 
 El ejecutable Windows x64 de `Entrega_R9_Recursos_Separados` arrancó correctamente. La inspección del PCK aislado confirmó las siete escenas, sus 360 texturas y la ausencia de las carpetas de arte de campaña `r9_extensos`, `r9_pintado` y `r9_continuo`. El paquete de Medayork incluye cables y carece de un sprite independiente para la cabina de teleférico de la referencia.
+
+## R9 Corrección Directa
+
+El instalador sustituyó las siete escenas canónicas por cuatro pinturas intactas por nivel. Se corrigieron las superficies y la salida del muelle de Caribe y se ubicaron las reservas de munición de Bogotham y Café en sus arenas. Pasaron la prueba estructural y los 21 cambios de sector con cuatro jugadores locales. Hay 28 capturas de Godot en `Evidencia_R9_Correccion_Directa`. No se ejecutó una sesión LAN.
+
+| Nivel | Tiempo de partida | Juego efectivo |
+| --- | ---: | ---: |
+| El Congreso | 156,88 s | 140,97 s |
+| Plaza y Estación | 163,10 s | 141,83 s |
+| Medayork | 159,70 s | 134,75 s |
+| Bogotham | 176,40 s | 155,63 s |
+| El Caribe de los Discursos | 174,73 s | 153,32 s |
+| El Reino del Café | 158,58 s | 139,05 s |
+| La Ley del Llano | 177,28 s | 154,60 s |
+
+Las partidas automatizadas usaron a Petro con mejoras del mercado y terminaron con el jefe derrotado en cada nivel.
+
+Godot verificó las siete escenas desde el PCK aislado y el ejecutable Windows arrancó correctamente.
