@@ -61,6 +61,29 @@ func run() -> void:
 			tree.quit(1)
 			return
 		print("R8_LAN_EQUIPO_OK ", "host" if server else "client")
+	if "aire" in OS.get_cmdline_user_args():
+		var first = stage.crew[0]
+		if server:
+			await tree.create_timer(1.55).timeout
+			first.position.y -= 92
+			first.velocity = Vector2(0, -190)
+			first.hybrid.mode = 2
+			Input.action_press(&"aim_up")
+			Input.action_press(&"shoot")
+			await tree.create_timer(0.14).timeout
+			Input.action_release(&"shoot")
+			Input.action_release(&"aim_up")
+		var synced_air := false
+		for tick in 180:
+			await tree.physics_frame
+			if first.hybrid.mode == 2 and first.hybrid.magazines[2] == 7 and first.shot_direction.y < -0.9:
+				synced_air = true
+				break
+		if not synced_air:
+			push_error("Faltó sincronizar el disparo aéreo")
+			tree.quit(1)
+			return
+		print("R8_LAN_AIRE_OK ", "host" if server else "client")
 	var origin: float = stage.crew[1].position.x
 	if not server:
 		Input.action_press(action)

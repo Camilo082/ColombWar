@@ -5,11 +5,13 @@ const PRIMARY := 1
 const SECONDARY := 2
 const BLADE := 3
 const EXTRA := {
+	9: {"id": 9, "title": "ROTATORIA", "capacity": 22, "reserve": 44, "reload": 1.20, "cadence": 0.15, "damage": 0.4, "speed": 650.0, "flight": 0.39, "art": "rotatoria", "barrel": Vector2(334, 55), "recovery": 0.14, "automatic": true, "mobility": 0.82, "ink": Color("#ffd074")},
 	2: {"id": 2, "title": "AMETRALLADORA", "capacity": 16, "reserve": 32, "reload": 1.18, "cadence": 0.24, "damage": 0.4, "speed": 760.0, "flight": 0.47, "art": "ametralladora_ligera", "barrel": Vector2(309, 41), "recovery": 0.16, "automatic": true},
 	1: {"id": 1, "title": "ESCOPETA", "capacity": 4, "reserve": 12, "reload": 1.05, "cadence": 0.68, "damage": 0.4, "speed": 600.0, "flight": 0.32, "spread": [-0.15, 0.0, 0.15], "art": "escopeta", "barrel": Vector2(323, 24), "recovery": 0.32},
 	8: {"id": 8, "title": "SUBFUSIL", "capacity": 12, "reserve": 36, "reload": 0.95, "cadence": 0.17, "damage": 0.4, "speed": 720.0, "flight": 0.39, "spread": [0.0], "art": "subfusil_oliva", "barrel": Vector2(230, 59), "recovery": 0.13},
 }
 const ICONS := {
+	9: preload("res://assets/r8_modular/weapons/principales/rotatoria.png"),
 	2: preload("res://assets/r8_modular/weapons/principales/ametralladora_ligera.png"),
 	1: preload("res://assets/r8_modular/weapons/principales/escopeta.png"),
 	8: preload("res://assets/r8_modular/weapons/principales/subfusil_oliva.png"),

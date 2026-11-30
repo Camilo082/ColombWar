@@ -705,3 +705,5 @@ Respaldo previo e instalador Windows R3 en `.prototype-verification/estable-R3-a
 Grabadas cinco partidas en Godot a 960 × 540 y 30 FPS. En las cinco se registró el contacto en el segundo cuadro de cada ligero y del fuerte. Verificados guardia, fin de cadena, lanzador, aéreo, habilidad, selector y revancha. Pasaron LAN local de campaña y versus y las regresiones de disparos, guardados, táctil y modos locales. Evidencia en Evidencia_Combate_R6. Exportación Windows x64 en Entrega_Combate_R6.
 
 R8 jugable y evidencias en Entrega_R8 y Evidencia_R8. Estado breve en R8_PROGRESO.md.
+
+R8: combate aéreo verificado y seis clips recuperados. Detalles y límites en R8_PROGRESO.md.

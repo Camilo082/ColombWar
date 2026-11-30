@@ -42,11 +42,11 @@ func run() -> void:
 			var before: int = a.shots_fired
 			await tap(a,2)
 			check(a.shots_fired == before+1,"%d disparo con munición %d" % [id,mode])
-			if id == 2 and mode == 2:
-				check(bridge._was_active, "Uribe usa la pistola modular al disparar")
+			if mode == 2:
+				check(bridge._was_active, "%d usa la pistola modular al disparar" % id)
 				if graphical:
 					await RenderingServer.frame_post_draw
-					root.get_texture().get_image().save_png("res://Evidencia_R8/uribe-pistola-disparo.png")
+					root.get_texture().get_image().save_png("res://Evidencia_R8/pistola-r7-revisada-%d.png" % id)
 			await create_timer(0.55).timeout
 		await tap(a,8)
 		await create_timer(0.2).timeout

@@ -17,6 +17,7 @@ const ARMED := {
 	5: preload("res://assets/characters/cepeda/hibrido_r7/ArmedFrames.tres"),
 }
 static var merged: Dictionary = {}
+const URIBE_CLEAN := "res://assets/r8_modular/characters/uribe/r7_sin_trama.png"
 const ATTACKS := [&"light_1", &"light_2", &"light_3", &"heavy", &"air_attack", &"launcher"]
 
 static func frames_for(id: int) -> SpriteFrames:
@@ -29,7 +30,19 @@ static func frames_for(id: int) -> SpriteFrames:
 			result.set_animation_speed(clip, arms.get_animation_speed(clip))
 			result.set_animation_loop(clip, arms.get_animation_loop(clip))
 			for frame in range(arms.get_frame_count(clip)):
-				result.add_frame(clip, arms.get_frame_texture(clip, frame), arms.get_frame_duration(clip, frame))
+				var texture: Texture2D = arms.get_frame_texture(clip, frame)
+				if slot == 2 and texture is AtlasTexture:
+					texture = texture.duplicate() as AtlasTexture
+					texture.atlas = load(URIBE_CLEAN)
+				result.add_frame(clip, texture, arms.get_frame_duration(clip, frame))
+		for pair: Array in [[&"p_air_rise", &"jump"], [&"p_air_fall", &"fall"], [&"knife_air", &"air_attack"]]:
+			var source: StringName = pair[1]
+			if not result.has_animation(source):
+				continue
+			result.add_animation(pair[0])
+			result.set_animation_speed(pair[0], result.get_animation_speed(source))
+			for index in result.get_frame_count(source):
+				result.add_frame(pair[0], result.get_frame_texture(source, index), result.get_frame_duration(source, index))
 		merged[slot] = result
 	return merged[slot] as SpriteFrames
 
@@ -56,7 +69,7 @@ static func enable(member: Node) -> void:
 			clips["%s/rifle_dorado/%s" % [fighter_name, clip]] = true
 		for clip: String in ["p_idle", "p_shoot", "p_reload"]:
 			clips["%s/pistola/%s" % [fighter_name, clip]] = true
-		for motion: String in ["idle", "walk", "run", "jump", "fall", "land", "dodge", "slide"]:
+		for motion: String in ["idle", "walk", "run", "jump", "fall", "land", "dodge", "slide", "air_attack"]:
 			clips["%s/cuchillo/blanca_%s" % [fighter_name, motion]] = true
 			if motion != "idle":
 				clips["%s/pistola/corta_porte_%s" % [fighter_name, motion]] = true

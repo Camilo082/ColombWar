@@ -406,7 +406,7 @@ func _move_player(delta: float) -> void:
 		air_jump_ready = true
 	if free_to_move and (not duel or not guarding) and (grounded or coyote_left > 0.0) and (jump_pressed or jump_buffer_left > 0.0):
 		_start_jump()
-	elif duel and jump_pressed and air_jump_ready and combat_energy >= 0.22:
+	elif hybrid_combat() and controls.just_pressed(&"jump") and not grounded and duel_stun_left <= 0.0 and not _priority_pose() and air_jump_ready and combat_energy >= 0.22:
 		air_jump_ready = false
 		combat_energy -= 0.22
 		_start_jump()
@@ -420,6 +420,8 @@ func _move_player(delta: float) -> void:
 	if hybrid_combat() and (duel_stun_left > 0.0 or (grounded and ((hybrid_shot_left > 0.0 and not mobile_shot) or hybrid.reload_left > 0.0))):
 		direction = 0.0
 	var speed_limit := move_speed * (0.36 if guarding else 1.0) * (0.62 if duel and duel_slow_left > 0.0 else 1.0)
+	if hybrid_combat() and hybrid.armed():
+		speed_limit *= float(hybrid.spec(hybrid.mode).get("mobility", 1.0))
 	if hybrid_combat() and duel_attack_left > 0.0:
 		speed_limit *= 0.48 if grounded else 0.75
 	var acceleration := ground_acceleration if grounded else air_acceleration
@@ -1356,7 +1358,7 @@ func _tick_hybrid(delta: float) -> void:
 	hybrid_shot_left = maxf(0.0, hybrid_shot_left - delta)
 	if was_reloading and hybrid.reload_left <= 0.0:
 		sprite.stop()
-	if not controls.just_pressed(&"weapon_cycle") or guarding or duel_attack_left > 0.0 or duel_stun_left > 0.0 or hybrid_shot_left > 0.0 or _priority_pose() or maneuver_left > 0.0 or duel_damage_locked:
+	if not controls.just_pressed(&"weapon_cycle") or guarding or duel_attack_left > 0.0 or duel_stun_left > 0.0 or (hybrid_shot_left > 0.0 and is_on_floor()) or _priority_pose() or maneuver_left > 0.0 or duel_damage_locked:
 		return
 	if controls.aim > 0.5 and hybrid.armed():
 		_begin_hybrid_reload()
@@ -1372,16 +1374,13 @@ func _tick_hybrid(delta: float) -> void:
 
 
 func _begin_hybrid_reload() -> void:
-	if is_on_floor() and hybrid.start_reload():
+	if hybrid.start_reload() and is_on_floor():
 		var clip := &"r_reload" if hybrid.mode == HybridLoadout.PRIMARY else &"p_reload"
 		_play_action(clip)
 
 
 func _try_hybrid_fire() -> void:
 	if not hybrid.armed() or hybrid.reload_left > 0.0 or hybrid_shot_left > 0.0:
-		return
-	# La pistola conserva su restricción terrestre.
-	if hybrid.mode == HybridLoadout.SECONDARY and not is_on_floor():
 		return
 	if hybrid.magazines[hybrid.mode] <= 0:
 		_begin_hybrid_reload()
@@ -1391,10 +1390,13 @@ func _try_hybrid_fire() -> void:
 	var direction := _shot_vector()
 	shot_direction = direction
 	var data: Dictionary = hybrid.spec(hybrid.mode)
-	var clip := &"p_shoot" if hybrid.mode == HybridLoadout.SECONDARY else (&"r_shoot" if is_on_floor() else &"r_air_shoot")
+	var clip := &"r_shoot" if is_on_floor() else &"r_air_shoot"
+	if hybrid.mode == HybridLoadout.SECONDARY:
+		clip = &"p_shoot" if is_on_floor() else (&"p_air_rise" if velocity.y < 0.0 else &"p_air_fall")
 	_play_action(clip)
 	# La segunda pose incluye el destello; sincronizarla con el disparo.
-	sprite.set_frame_and_progress(1, 0.0)
+	if clip not in [&"p_air_rise", &"p_air_fall"]:
+		sprite.set_frame_and_progress(1, 0.0)
 	hybrid_shot_left = data.get("recovery", 0.23)
 	if is_on_floor() and data.id != WeaponCatalog.SUBFUSIL:
 		velocity.x = 0.0
@@ -1421,7 +1423,7 @@ func _try_hybrid_fire() -> void:
 		shot.damage = 1
 		shot.damage_scale = data.damage
 		shot.volley = volley
-		shot.weapon_ink = Color("#ffd099") if data.id == 1 else Color("#efcf95")
+		shot.weapon_ink = data.get("ink", Color("#ffd099") if data.id == 1 else Color("#efcf95"))
 		shot.speed = data.get("speed", 680.0 if hybrid.mode == HybridLoadout.PRIMARY else 560.0)
 		shot.time_left = data.get("flight", 0.55 if hybrid.mode == HybridLoadout.PRIMARY else 0.39)
 		for member in get_tree().get_nodes_in_group(&"crew"):
@@ -1429,7 +1431,7 @@ func _try_hybrid_fire() -> void:
 				shot.excluded.append(member.get_rid())
 		get_parent().add_child(shot)
 		shot.global_position = origin
-	if direction.y != 0 or data.has("art") or (bridge and bridge._was_active):
+	if direction.y != 0 or clip in [&"p_air_rise", &"p_air_fall"] or data.has("art") or (bridge and bridge._was_active):
 		CombatEffect.burst(get_parent(), origin, Color("#efcf95"), 7 if data.id == 1 else 4, 12.0)
 	shots_fired += 1
 	Sound.play(WeaponCatalog.ENTRIES[int(data["id"])].shot_cue)
@@ -1438,8 +1440,6 @@ func _try_hybrid_fire() -> void:
 func _start_duel_attack(kind: int) -> void:
 	if not hybrid_combat() or health <= 0 or duel_damage_locked or duel_attack_left > 0.0 or duel_stun_left > 0.0 or guarding:
 		return
-	if hybrid.mode != HybridLoadout.HANDS and not is_on_floor():
-		return # No simular cuchillo aéreo con una pose terrestre.
 	duel_attack_facing = facing
 	duel_attack_aim = controls.aim
 	duel_attack_kind = kind
@@ -1465,7 +1465,10 @@ func _start_duel_attack(kind: int) -> void:
 	melee_left = duel_attack_left
 	var requested_clip := DuelMasterArt.strike_clip(duel_attack_kind, duel_attack_step)
 	if hybrid.mode != HybridLoadout.HANDS:
-		requested_clip = &"knife_heavy" if duel_attack_kind == 2 else StringName("knife_%d" % duel_attack_step)
+		match duel_attack_kind:
+			3: requested_clip = &"knife_air"
+			2: requested_clip = &"knife_heavy"
+			_: requested_clip = StringName("knife_%d" % duel_attack_step)
 	_play_action(requested_clip if sprite.sprite_frames.has_animation(requested_clip) else &"melee")
 	var clip := sprite.animation
 	var frames := sprite.sprite_frames.get_frame_count(clip)

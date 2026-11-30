@@ -73,7 +73,10 @@ func show_candidate(character: String, clip: String, index: int, weapon_id: Stri
 			return false
 	var r: Array = f["region"]
 	_region = Rect2(float(r[0]), float(r[1]), float(r[2]), float(r[3]))
-	_body = _tex(f.get("body_atlas", info["body_atlas"]))
+	var body_path: String = f.get("body_atlas", info["body_atlas"])
+	if character == "uribe" and f["source"] == "R7":
+		body_path = "assets/r8_modular/characters/uribe/pistola_sin_trama.png" if f.has("body_atlas") else "assets/r8_modular/characters/uribe/cuerpo_sin_trama.png"
+	_body = _tex(body_path)
 	_hands = _tex(f.get("hands_atlas", info["hands_atlas"]))
 	_weapon = _tex(w["texture"])
 	if _body == null or _hands == null or _weapon == null:

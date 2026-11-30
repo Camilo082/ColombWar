@@ -49,7 +49,12 @@ func sync_pose() -> void:
 	var source_clip := clip
 	var weapon := "rifle_dorado" if actor.hybrid.mode == 1 else "pistola"
 	# Solo clips con correspondencia directa a R7, sin alias ni rellenos.
-	if actor.hybrid.mode == 3 and clip in ["idle", "walk", "run", "jump", "fall", "land", "dodge", "slide"]:
+	if clip == "knife_air" and actor.hybrid.mode != 0:
+		weapon = "cuchillo"
+		clip = "blanca_air_attack"
+	elif actor.hybrid.mode == 2 and clip in ["p_air_rise", "p_air_fall"]:
+		clip = "corta_porte_jump" if clip == "p_air_rise" else "corta_porte_fall"
+	elif actor.hybrid.mode == 3 and clip in ["idle", "walk", "run", "jump", "fall", "land", "dodge", "slide"]:
 		weapon = "cuchillo"
 		clip = "blanca_" + clip
 	elif actor.hybrid.mode == 2 and clip in ["walk", "run", "jump", "fall", "land", "dodge", "slide"]:
@@ -69,11 +74,12 @@ func sync_pose() -> void:
 		return
 	var angle := 0.0
 	var frame := sprite.frame
-	if clip == "p_shoot":
+	if source_clip in ["p_shoot", "p_air_rise", "p_air_fall"]:
 		var heading: Vector2 = actor.shot_direction
 		if heading.y != 0.0:
-			clip = "p_idle"
-			frame %= 2
+			if source_clip == "p_shoot":
+				clip = "p_idle"
+				frame %= 2
 			angle = Vector2(absf(heading.x), heading.y).angle()
 	var pose := [fighter_name, clip, frame, weapon, sprite.flip_h, angle]
 	if pose != _last_pose and not art.show_candidate(fighter_name, clip, frame, weapon, sprite.flip_h, angle):
