@@ -623,14 +623,14 @@ func apply_rival_hit(attacker: int, points: int, allow_counter := true, damage_s
 	return false
 
 
-func apply_rival_slow(seconds: float, from_x: float) -> void:
+func apply_rival_slow(seconds: float, from_x: float, pull := false) -> void:
 	if not duel or health <= 0 or dodge_guard_left > 0.0:
 		return
 	duel_slow_left = maxf(duel_slow_left, seconds)
 	var push := signf(global_position.x - from_x)
 	if push == 0.0:
 		push = -facing
-	impact_push = push * impact_push_speed
+	impact_push = push * impact_push_speed * (-1.0 if pull else 1.0)
 
 
 func _receive_damage(points: int, source: Node = null, allow_counter := true, damage_scale: float = 1.0, strike_kind: int = 0) -> void:
@@ -1422,8 +1422,11 @@ func _try_hybrid_fire() -> void:
 		shot.rotation = heading.angle()
 		shot.damage = 1
 		shot.damage_scale = data.damage
+		shot.pierce_left = data.get("pierce", 0)
 		shot.volley = volley
 		shot.weapon_ink = data.get("ink", Color("#ffd099") if data.id == 1 else Color("#efcf95"))
+		if data.id == WeaponCatalog.TRICOLOR:
+			shot.weapon_ink = Color("#ffe185") if radians < 0.0 else (Color("#79baff") if radians == 0.0 else Color("#ff6a5b"))
 		shot.speed = data.get("speed", 680.0 if hybrid.mode == HybridLoadout.PRIMARY else 560.0)
 		shot.time_left = data.get("flight", 0.55 if hybrid.mode == HybridLoadout.PRIMARY else 0.39)
 		for member in get_tree().get_nodes_in_group(&"crew"):

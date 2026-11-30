@@ -401,8 +401,8 @@ func _add_equipped_preview(content: VBoxContainer, index: int) -> void:
 	art.position = Vector2(78, 80)
 	art.scale = Vector2(0.4, 0.4)
 	art.fighter = VisualBridge.NAMES.get(Campaign.last_profile, "abelardo")
-	art.clip = "p_idle" if index == WeaponCatalog.PISTOL else "r_idle"
-	art.weapon = "pistola" if index == WeaponCatalog.PISTOL else Kit.EXTRA.get(index, {}).get("art", "rifle_dorado")
+	art.clip = "p_idle" if Kit.slot_for_catalog(index) == Kit.SECONDARY else "r_idle"
+	art.weapon = Kit.catalog_spec(index).get("art", "pistola" if index == WeaponCatalog.PISTOL else "rifle_dorado")
 	if not art.show_candidate(art.fighter, art.clip, 0, art.weapon):
 		content.remove_child(slot)
 		slot.queue_free()
@@ -416,7 +416,7 @@ func _weapon_stats(index: int) -> String:
 	var ammunition := "Hasta 20 cartuchos" if index in WeaponCatalog.MARKET_SECONDARY else "Munición básica ilimitada"
 	var slot := Kit.slot_for_catalog(index)
 	if slot != Kit.HANDS:
-		var data: Dictionary = Kit.EXTRA.get(index, Kit.DATA[slot])
+		var data: Dictionary = Kit.catalog_spec(index)
 		return "%d cargador · %d reserva\n%.2f s recarga · %.2f s cadencia\n%d créditos" % [data.capacity, data.reserve, data.reload, data.cadence, WeaponCatalog.PRICES.get(index, 0)]
 	return "%s\n%s · %s" % [WeaponCatalog.DETAILS[index], cadence, ammunition]
 

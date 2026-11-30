@@ -60,6 +60,7 @@ func _ready() -> void:
 		DuelMasterArt.enable(member)
 		if Campaign.duel_training and slot == 0:
 			member.hybrid.set_principal(Campaign.equipped_primary_index())
+			member.hybrid.set_secondary(Campaign.equipped_secondary_index())
 			member.hybrid.mode = member.hybrid.slot_for_catalog(Campaign.equipped_primary_index())
 		member.duel_team = Campaign.duel_teams[slot] if Campaign.duel_team_mode else slot
 		member.collision_layer = 3

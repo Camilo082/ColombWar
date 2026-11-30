@@ -18,16 +18,19 @@ func tap(actor: Node, mask: int, aim := 0.0) -> void:
 func run() -> void:
 	var campaign := root.get_node("Campaign")
 	campaign.equipped_primary = &"pistol"
+	campaign.inventory["arma/tricolor"] = 1
+	campaign.equipped_secondary = &"tricolor"
 	campaign.start_training()
 	await scene_changed
 	await create_timer(1.4).timeout
-	check(current_scene.crew[0].hybrid.mode == 2, "Entrenamiento respeta la pistola equipada en el mercado")
+	check(current_scene.crew[0].hybrid.mode == 2 and current_scene.crew[0].hybrid.secondary == 14, "Entrenamiento carga la Tricolor de la ranura secundaria")
 	campaign.duel_training = false
 	change_scene_to_file("res://scenes/Main.tscn")
 	await scene_changed
 	await create_timer(1.4).timeout
 	var actor = current_scene.player
 	actor.controls.remote = true
+	check(actor.hybrid.secondary == 14, "Campaña carga la Tricolor del equipamiento del mercado")
 	check(actor.campaign_hybrid and actor.sprite.sprite_frames == preload("res://scripts/DuelMasterArt.gd").frames_for(actor.profile_index), "Campaña inicia con el kit híbrido y el atlas de versus")
 	actor.hybrid.mode = 1
 	var shots: Array[Vector2] = []
@@ -57,5 +60,19 @@ func run() -> void:
 		kit.restore(actor.hybrid.snapshot())
 		check(kit.principal == index and kit.magazines[1] == {1: 3, 8: 11, 2: 15, 9: 21}[index], "Guarda arma y munición %d" % index)
 		await create_timer(0.9).timeout
+	actor.hybrid.mode = 2
+	for index in [10,14]:
+		actor.hybrid.set_secondary(index)
+		shots.clear()
+		actor.controls.receive(1,0,2,2)
+		await create_timer(0.065).timeout
+		actor.controls.receive(0,0,0,0)
+		check(shots.size() == (3 if index == 14 else 1), "Patrón de la secundaria %d" % index)
+		var bridge = actor.get_node("R8VisualBridge")
+		check(bridge._was_active, "Secundaria %d con capas modulares" % index)
+		var kit = actor.hybrid.get_script().new()
+		kit.restore(actor.hybrid.snapshot())
+		check(kit.secondary == index and kit.magazines[2] == (4 if index == 10 else 5), "Guarda secundaria %d y cargador" % index)
+		await create_timer(0.7).timeout
 	print("R8_CAMPANA_FAILS ",fails)
 	quit(int(fails>0))

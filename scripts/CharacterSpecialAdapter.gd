@@ -173,12 +173,12 @@ func _counter(source: Node) -> void:
 
 
 func _wave() -> void:
-	wave_from(member)
+	wave_at(member, member.global_position, WaveRadius, SlowSeconds, true)
 
 static func wave_from(member: Node) -> void:
 	wave_at(member, member.global_position, WaveRadius, SlowSeconds)
 
-static func wave_at(member: Node, center: Vector2, radius: float, duration: float) -> void:
+static func wave_at(member: Node, center: Vector2, radius: float, duration: float, pull := false) -> void:
 	var circle := CircleShape2D.new()
 	circle.radius = radius
 	var query := PhysicsShapeQueryParameters2D.new()
@@ -199,7 +199,7 @@ static func wave_at(member: Node, center: Vector2, radius: float, duration: floa
 			var blocking: Dictionary = member.get_world_2d().direct_space_state.intersect_ray(sight)
 			if not blocking.is_empty() and blocking.get("collider") != actor:
 				continue
-			actor.call(&"apply_rival_slow", duration, center.x)
+			actor.call(&"apply_rival_slow", duration, center.x, pull)
 			CombatEffect.burst(member.get_parent(), actor.global_position, Color("#83adff"), 6, 18.0)
 			continue
 		var body := actor as AnimatableBody2D

@@ -1756,6 +1756,60 @@
           "status": "recuperado_atlas_r7",
           "body_atlas": "assets/r8_modular/characters/duque/pistola_disparo_r7_cuerpo.png",
           "hands_atlas": "assets/r8_modular/characters/duque/pistola_disparo_r7_manos.png"
+        },
+        "b18": {
+          "region": [
+            768,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            178,
+            109
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 18,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/duque/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/duque/porte_r6_manos.png"
+        },
+        "b19": {
+          "region": [
+            1024,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            164,
+            62
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 19,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/duque/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/duque/porte_r6_manos.png"
+        },
+        "b21": {
+          "region": [
+            1280,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            185,
+            120
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 21,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/duque/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/duque/porte_r6_manos.png"
         }
       },
       "clips": {
@@ -1983,13 +2037,10 @@
             "b19",
             "b01"
           ],
-          "missing": [
-            "b18",
-            "b19"
-          ],
+          "missing": [],
           "fps": 10,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_light_3": {
@@ -1999,12 +2050,10 @@
             "b21",
             "b00"
           ],
-          "missing": [
-            "b21"
-          ],
+          "missing": [],
           "fps": 10,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_heavy": {
@@ -2014,12 +2063,10 @@
             "b21",
             "b00"
           ],
-          "missing": [
-            "b21"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_air_attack": {
@@ -2042,13 +2089,10 @@
             "b19",
             "b00"
           ],
-          "missing": [
-            "b18",
-            "b19"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_dodge": {
@@ -2249,6 +2293,16 @@
           "loop": false,
           "status": "candidata_revision",
           "source": "R7"
+        },
+        "corta_apunta_arriba": {
+          "frames": [
+            "b19"
+          ],
+          "missing": [],
+          "fps": 10,
+          "loop": false,
+          "status": "candidata_revision",
+          "source": "R6"
         }
       },
       "reference_r6": {
@@ -3942,6 +3996,24 @@
           "status": "recuperado_atlas_r7",
           "body_atlas": "assets/r8_modular/characters/cepeda/pistola_disparo_r7_cuerpo.png",
           "hands_atlas": "assets/r8_modular/characters/cepeda/pistola_disparo_r7_manos.png"
+        },
+        "b60": {
+          "region": [
+            512,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            180,
+            129
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 60,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/cepeda/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/cepeda/porte_r6_manos.png"
         }
       },
       "clips": {
@@ -4196,12 +4268,10 @@
             "b61",
             "b59"
           ],
-          "missing": [
-            "b60"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_air_attack": {
@@ -5999,6 +6069,42 @@
           "status": "recuperado_atlas_r7",
           "body_atlas": "assets/r8_modular/characters/petro/pistola_disparo_r7_cuerpo.png",
           "hands_atlas": "assets/r8_modular/characters/petro/pistola_disparo_r7_manos.png"
+        },
+        "b63": {
+          "region": [
+            1280,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            199,
+            111
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 63,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/petro/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/petro/porte_r6_manos.png"
+        },
+        "b65": {
+          "region": [
+            1536,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            196,
+            118
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 65,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/petro/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/petro/porte_r6_manos.png"
         }
       },
       "clips": {
@@ -6253,13 +6359,10 @@
             "b65",
             "b60"
           ],
-          "missing": [
-            "b63",
-            "b65"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_air_attack": {
@@ -8229,6 +8332,42 @@
           "status": "recuperado_atlas_r6",
           "body_atlas": "assets/r8_modular/characters/uribe/porte_r6_cuerpo.png",
           "hands_atlas": "assets/r8_modular/characters/uribe/porte_r6_manos.png"
+        },
+        "b53": {
+          "region": [
+            3072,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            194,
+            126
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 53,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/uribe/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/uribe/porte_r6_manos.png"
+        },
+        "b55": {
+          "region": [
+            3328,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            183,
+            122
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 55,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/uribe/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/uribe/porte_r6_manos.png"
         }
       },
       "clips": {
@@ -8448,12 +8587,10 @@
             "b54",
             "b00"
           ],
-          "missing": [
-            "b53"
-          ],
+          "missing": [],
           "fps": 10,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_light_2": {
@@ -8476,12 +8613,10 @@
             "b55",
             "b00"
           ],
-          "missing": [
-            "b55"
-          ],
+          "missing": [],
           "fps": 10,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_heavy": {
@@ -8492,12 +8627,10 @@
             "b56",
             "b00"
           ],
-          "missing": [
-            "b55"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_air_attack": {

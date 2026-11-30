@@ -58,6 +58,14 @@ func run() -> void:
 			await RenderingServer.frame_post_draw
 			root.get_texture().get_image().save_png("res://Evidencia_R8/%d-cuchillo.png" % id)
 		await create_timer(0.7).timeout
+		if id == 1:
+			b.global_position = a.global_position + Vector2(88, 0)
+			b.velocity = Vector2.ZERO
+			var entry: float = b.global_position.x
+			await tap(a, 4)
+			check(b.duel_slow_left > 0.0 and b.global_position.x < entry, "El vórtice de Petro atrae al rival")
+			await create_timer(0.65).timeout
+			a.ability_left = 0
 		a.controls.receive(0,-1,4,4)
 		await create_timer(0.07).timeout
 		a.controls.receive(0,0,0,0)

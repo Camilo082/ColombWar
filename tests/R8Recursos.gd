@@ -36,7 +36,7 @@ func run() -> void:
 						print("Falta anclaje compatible ",fighter," ",clip," ",i)
 						failures += int(recovered)
 	print("Texturas ",data.weapons.size()," clips candidatos ",candidates," incompletos ",pending," composiciones aceptadas ",draws)
-	if data.weapons.size() != 38 or candidates != 162 or pending != 23:
+	if data.weapons.size() != 38 or candidates != 172 or pending != 14:
 		failures += 1
 	print("Composiciones con poses recuperadas ", recovered_draws)
 	if recovered_draws == 0:

@@ -75,7 +75,10 @@ func _fighter(slot: int, card: Rect2, from_left: bool) -> void:
 		status = "%ds ACT." % ceili(member.firmes_left)
 	var equipment: String = member.hybrid.status()
 	var combat := "DEF. LISTA" if member.combat_energy >= 0.95 and member.ability_left <= 0.0 else "HAB. " + status
-	if member.guarding:
+	if member.hybrid.reload_left > 0.0 and member.hybrid.armed():
+		var reload_time: float = member.hybrid.spec(member.hybrid.mode).reload
+		_meter(Rect2(x, 70, width, 3), 1.0 - member.hybrid.reload_left / reload_time, GOLD, from_left)
+	elif member.guarding:
 		combat += " · GUARDIA"
 	elif member.duel_combo_display >= 2 and member.duel_combo_display_left > 0.0:
 		combat += " · x%d" % member.duel_combo_display

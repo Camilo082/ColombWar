@@ -41,6 +41,19 @@ func _run() -> void:
 		_check(not market.weapon_cards.has(7) and market.weapon_cards.has(4), "Filtro de secundarias")
 		market.arsenal_filter.pressed.emit()
 		_check(market.weapon_cards.keys().all(market._owns_weapon), "Filtro de armas adquiridas")
+		Campaign.total_points = 40000
+		Campaign.spent = 0
+		Campaign.unlocked_level = 5
+		market.arsenal_filter.pressed.emit()
+		market.purchase_at = -500
+		_check(not market.weapon_cards[14].button.disabled, "Tricolor disponible en la armería")
+		market.weapon_cards[14].button.pressed.emit()
+		_check(Campaign.owns_secondary(14), "Compra Tricolor con créditos de campaña")
+		market.purchase_at = -500
+		market.weapon_cards[14].button.pressed.emit()
+		_check(Campaign.equipped_secondary_index() == 14, "Equipa Tricolor en la ranura secundaria")
+		Campaign.load_progress()
+		_check(Campaign.equipped_secondary_index() == 14, "Conserva la secundaria equipada al recargar progreso")
 	var back := InputEventJoypadButton.new()
 	back.button_index = JOY_BUTTON_B
 	back.pressed = true

@@ -63,8 +63,8 @@ func sync_pose() -> void:
 		_restore()
 		return
 	var approved_weapon := weapon
-	if actor.hybrid.mode == 1:
-		weapon = actor.hybrid.spec(1).get("art", weapon)
+	if approved_weapon == "rifle_dorado" or approved_weapon == "pistola":
+		weapon = actor.hybrid.spec(actor.hybrid.mode).get("art", weapon)
 	if not approved.get("%s/%s/%s" % [fighter_name, approved_weapon, clip], false):
 		_restore()
 		return
@@ -77,7 +77,11 @@ func sync_pose() -> void:
 	if source_clip in ["p_shoot", "p_air_rise", "p_air_fall"]:
 		var heading: Vector2 = actor.shot_direction
 		if heading.y != 0.0:
-			if source_clip == "p_shoot":
+			if fighter_name == "duque" and source_clip == "p_air_rise" and heading.is_equal_approx(Vector2.UP):
+				# Ascenso original con el brazo por encima de la cabeza.
+				clip = "corta_apunta_arriba"
+				frame = 0
+			elif source_clip == "p_shoot":
 				clip = "p_idle"
 				frame %= 2
 			angle = Vector2(absf(heading.x), heading.y).angle()
@@ -85,7 +89,7 @@ func sync_pose() -> void:
 	if pose != _last_pose and not art.show_candidate(fighter_name, clip, frame, weapon, sprite.flip_h, angle):
 		# El atlas compuesto R7 lleva el rifle. Para otra arma conserva su silueta
 		# en la postura de porte cuando falta una celda modular compatible.
-		if actor.hybrid.mode != 1 or weapon == "rifle_dorado" or not art.show_candidate(fighter_name, "r_idle", 0, weapon, sprite.flip_h):
+		if weapon == approved_weapon or not art.show_candidate(fighter_name, "r_idle" if actor.hybrid.mode == 1 else "p_idle", 0, weapon, sprite.flip_h):
 			_restore()
 			return
 	# El hijo hereda la escala del sprite R6/R7, no su flip_h ni self_modulate.

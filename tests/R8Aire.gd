@@ -46,6 +46,11 @@ func run() -> void:
 			var bridge = player.get_node("R8VisualBridge")
 			bridge.sync_pose()
 			check(bridge._was_active, "%d capas de pistola aérea %s" % [id, aim])
+			if id == 4 and aim == Vector2.UP:
+				check(bridge._last_pose[1] == "corta_apunta_arriba", "Duque eleva el brazo en el disparo vertical aéreo")
+				if DisplayServer.get_name() != "headless":
+					await RenderingServer.frame_post_draw
+					root.get_texture().get_image().save_png("res://Evidencia_R8/duque-apuntado-vertical.png")
 			await create_timer(0.43).timeout
 		await air_input(8, Vector2.DOWN)
 		check(player.hybrid.reload_left > 0 and not player.is_on_floor(), "%d recarga aérea" % id)

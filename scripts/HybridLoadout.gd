@@ -10,7 +10,13 @@ const EXTRA := {
 	1: {"id": 1, "title": "ESCOPETA", "capacity": 4, "reserve": 12, "reload": 1.05, "cadence": 0.68, "damage": 0.4, "speed": 600.0, "flight": 0.32, "spread": [-0.15, 0.0, 0.15], "art": "escopeta", "barrel": Vector2(323, 24), "recovery": 0.32},
 	8: {"id": 8, "title": "SUBFUSIL", "capacity": 12, "reserve": 36, "reload": 0.95, "cadence": 0.17, "damage": 0.4, "speed": 720.0, "flight": 0.39, "spread": [0.0], "art": "subfusil_oliva", "barrel": Vector2(230, 59), "recovery": 0.13},
 }
+const SIDEARMS := {
+	10: {"id": 10, "title": "ENERGÍA", "capacity": 5, "reserve": 15, "reload": 0.94, "cadence": 0.49, "damage": 0.8, "speed": 690.0, "flight": 0.55, "art": "pistola_energia", "barrel": Vector2(184, 37), "recovery": 0.24, "ink": Color("#7fe3ff"), "pierce": 1},
+	14: {"id": 14, "title": "TRICOLOR", "capacity": 6, "reserve": 18, "reload": 1.08, "cadence": 0.52, "damage": 0.4, "speed": 580.0, "flight": 0.35, "art": "pistola_triple", "barrel": Vector2(198, 32), "recovery": 0.27, "ink": Color("#ffcd65"), "spread": [-0.16, 0.0, 0.16]},
+}
 const ICONS := {
+	10: preload("res://assets/r8_modular/weapons/secundarias/pistola_energia.png"),
+	14: preload("res://assets/r8_modular/weapons/secundarias/pistola_triple.png"),
 	9: preload("res://assets/r8_modular/weapons/principales/rotatoria.png"),
 	2: preload("res://assets/r8_modular/weapons/principales/ametralladora_ligera.png"),
 	1: preload("res://assets/r8_modular/weapons/principales/escopeta.png"),
@@ -23,6 +29,7 @@ const DATA := {
 	SECONDARY: {"id": 7, "title": "PISTOLA", "capacity": 8, "reserve": 24, "reload": 0.70, "cadence": 0.29, "damage": 0.4},
 }
 var principal := 0
+var secondary := 7
 var mode: int = HANDS
 var magazines: Array[int] = [0, 6, 8]
 var reserves: Array[int] = [0, 18, 24]
@@ -32,6 +39,8 @@ var cooldown := 0.0
 static func slot_for_catalog(index: int) -> int:
 	if EXTRA.has(index):
 		return PRIMARY
+	if SIDEARMS.has(index):
+		return SECONDARY
 	for slot: int in DATA:
 		if DATA[slot].id == index:
 			return slot
@@ -47,8 +56,21 @@ func set_principal(index: int) -> void:
 	cancel_reload()
 	cooldown = 0.0
 
+func set_secondary(index: int) -> void:
+	var chosen := index if SIDEARMS.has(index) else 7
+	if secondary == chosen:
+		return
+	secondary = chosen
+	magazines[SECONDARY] = int(spec(SECONDARY).capacity)
+	reserves[SECONDARY] = int(spec(SECONDARY).reserve)
+	if mode == SECONDARY:
+		cancel_reload()
+
+static func catalog_spec(index: int) -> Dictionary:
+	return EXTRA.get(index, SIDEARMS.get(index, DATA.get(slot_for_catalog(index), {})))
+
 func spec(slot: int) -> Dictionary:
-	return EXTRA[principal] if slot == PRIMARY and principal != 0 else DATA[slot]
+	return catalog_spec(principal if slot == PRIMARY else secondary)
 
 func armed() -> bool:
 	return mode in [PRIMARY, SECONDARY]
@@ -95,13 +117,15 @@ func status() -> String:
 	return "%s %d/%d%s" % [spec(mode)["title"], magazines[mode], reserves[mode], " REC." if reload_left > 0.0 else ""]
 
 func snapshot() -> Array:
-	return [mode, magazines.duplicate(), reserves.duplicate(), reload_left, cooldown, principal]
+	return [mode, magazines.duplicate(), reserves.duplicate(), reload_left, cooldown, principal, secondary]
 
 func restore(packet: Array) -> void:
-	if packet.size() not in [5, 6] or not packet[1] is Array or not packet[2] is Array or packet[1].size() != 3 or packet[2].size() != 3:
+	if packet.size() not in [5, 6, 7] or not packet[1] is Array or not packet[2] is Array or packet[1].size() != 3 or packet[2].size() != 3:
 		return
-	if packet.size() == 6:
+	if packet.size() >= 6:
 		set_principal(int(packet[5]))
+	if packet.size() >= 7:
+		set_secondary(int(packet[6]))
 	mode = clampi(int(packet[0]), HANDS, BLADE)
 	for slot in [PRIMARY, SECONDARY]:
 		magazines[slot] = clampi(int(packet[1][slot]), 0, int(spec(slot)["capacity"]))
