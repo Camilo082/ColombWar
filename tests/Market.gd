@@ -34,6 +34,7 @@ func _run() -> void:
 		await _exercise(market)
 		market._show_page("Armas")
 		var all_count: int = market.weapon_cards.size()
+		await _capture("armeria-r8")
 		market.arsenal_filter.pressed.emit()
 		_check(market.weapon_cards.size() < all_count and market.weapon_cards.has(7), "Filtro de principales")
 		market.arsenal_filter.pressed.emit()

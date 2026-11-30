@@ -8,6 +8,8 @@ const GOODS := {
 }
 const WeaponCatalog := preload("res://scripts/WeaponCatalog.gd")
 const MarketStyle := preload("res://scripts/ArcadeMenuStyle.gd")
+const ModularArt := preload("res://scripts/R8ModularArt.gd")
+const VisualBridge := preload("res://scripts/R8VisualBridge.gd")
 const Action := preload("res://scripts/ui/ArcadeButton.gd")
 const PRODUCT_ICONS := preload("res://assets/ui/arcade/productos.png")
 const GOLD := Color("#f5cc86")
@@ -311,6 +313,8 @@ func _weapon_card(index: int) -> void:
 	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	content.add_child(preview)
+	_add_equipped_preview(content, index)
+
 	var detail := _label(content, _weapon_stats(index), 13, MUTED, true)
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var state := _label(content, "", 13, MINT, true)
@@ -367,6 +371,24 @@ func _change_weapon(index: int) -> void:
 
 func _owns_weapon(index: int) -> bool:
 	return Campaign.owns_secondary(index) if index in WeaponCatalog.MARKET_SECONDARY else Campaign.owns_primary(index)
+
+
+func _add_equipped_preview(content: VBoxContainer, index: int) -> void:
+	if index not in [0, WeaponCatalog.PISTOL]:
+		return
+	var fighter: String = VisualBridge.NAMES.get(Campaign.last_profile, "abelardo")
+	var slot := Control.new()
+	slot.custom_minimum_size.y = 82
+	var art := ModularArt.new()
+	slot.add_child(art)
+	content.add_child(slot)
+	art.position = Vector2(78, 76)
+	art.scale = Vector2(0.38, 0.38)
+	var clip := "r_idle" if index == 0 else "p_idle"
+	var weapon := "rifle_dorado" if index == 0 else "pistola"
+	if not art.show_candidate(fighter, clip, 0, weapon):
+		content.remove_child(slot)
+		slot.queue_free()
 
 
 func _weapon_stats(index: int) -> String:
