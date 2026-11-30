@@ -757,3 +757,21 @@ Pasaron la prueba estructural, los siete recorridos de geometría y cámara, los
 Cinco niveles quedaron por debajo de 120 segundos efectivos en estas partidas. Las capturas de los 21 sectores se guardaron en `Evidencia_R9_Arte_Pintado`. La migración conserva el equipo y lleva los guardados anteriores al punto correspondiente del trazado nuevo y reinicia el estado de los encuentros de la ruta anterior.
 
 La compilación Windows x64 de Entrega_R9_Arte_Pintado arrancó correctamente. Se comprobaron en su PCK las siete escenas canónicas, las posiciones revisadas de suministros y controles, los 21 PNG idénticos píxel a píxel y la exclusión de assets/levels/r9_extensos/.
+
+## R9 Recursos Separados
+
+Las siete escenas canónicas usan los 360 PNG del inventario en 42 distritos conectados. Se verificaron los PNG instalados por SHA-256, la continuidad de cámara en 35 empalmes, el tránsito en solitario y cooperativo, los guardados, el daño y la progresión. Las 21 capturas y la comparación de los empalmes en movimiento están en `Evidencia_R9_Recursos_Separados`.
+
+Se midieron siete partidas automatizadas con Petro y mejoras del mercado. Los enemigos de ruta y los jefes estaban activos. Cada partida terminó con el jefe derrotado. El tiempo efectivo contabiliza los intervalos de desplazamiento o combate.
+
+| Nivel | Tiempo de partida | Juego efectivo |
+| --- | ---: | ---: |
+| El Congreso | 237,33 s | 220,32 s |
+| Plaza y Estación | 290,63 s | 273,40 s |
+| Medayork | 254,10 s | 236,30 s |
+| Bogotham | 271,67 s | 257,00 s |
+| El Caribe de los Discursos | 312,02 s | 293,32 s |
+| El Reino del Café | 273,35 s | 256,78 s |
+| La Ley del Llano | 280,82 s | 262,98 s |
+
+El ejecutable Windows x64 de `Entrega_R9_Recursos_Separados` arrancó correctamente. La inspección del PCK aislado confirmó las siete escenas, sus 360 texturas y la ausencia de las carpetas de arte de campaña `r9_extensos`, `r9_pintado` y `r9_continuo`. El paquete de Medayork incluye cables y carece de un sprite independiente para la cabina de teleférico de la referencia.

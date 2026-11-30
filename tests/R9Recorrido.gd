@@ -56,7 +56,7 @@ func run() -> void:
 			for frame in 4:
 				await physics_frame
 			var saved: Dictionary = campaign.saved_run.duplicate(true)
-			var saved_ok: bool = saved.get("checkpoint") == "R9Checkpoint1/SpawnPoint" and saved.get("checkpoint_layout") == "r9_arte_cierre"
+			var saved_ok: bool = saved.get("checkpoint") == "R9Checkpoint1/SpawnPoint" and saved.get("checkpoint_layout") == "r9_recursos_separados"
 			campaign.load_progress()
 			var read_ok: bool = campaign.saved_run.get("checkpoint") == saved.get("checkpoint")
 			campaign._load_level(level, {"crew": roster}, saved)
