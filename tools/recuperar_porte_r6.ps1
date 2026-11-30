@@ -1,0 +1,37 @@
+Add-Type -AssemblyName System.Drawing
+$poses=[ordered]@{
+ duque=@(@(49,182,135),@(4,166,137),@(23,169,170))
+ cepeda=,@(16,100,182)
+ petro=@(@(50,185,132),@(56,181,108),@(5,171,141),@(14,82,204),@(60,172,122))
+ uribe=@(@(2,171,119),@(3,173,126),@(9,156,148),@(10,158,142),@(23,202,120),@(24,189,121),@(50,168,160),@(51,168,154),@(54,110,151),@(56,177,142),@(59,116,155))
+ abelardo=@(@(8,148,156),@(51,167,142))
+}
+foreach($fighter in $poses.Keys){
+ $source=[Drawing.Bitmap]::new((Resolve-Path "assets/characters/$fighter/versus_maestro/atlas.png").Path)
+ $frames=$poses[$fighter]
+ $body=[Drawing.Bitmap]::new(256*$frames.Count,256,[Drawing.Imaging.PixelFormat]::Format32bppArgb)
+ $hands=[Drawing.Bitmap]::new($body.Width,256,[Drawing.Imaging.PixelFormat]::Format32bppArgb)
+ $columns=[int]($source.Width/256)
+ for($i=0;$i -lt $frames.Count;$i++){
+  $cell,$gripX,$gripY=$frames[$i]
+  $ox=($cell%$columns)*256
+  $oy=[int][math]::Floor($cell/$columns)*256
+  for($y=0;$y -lt 256;$y++){
+   for($x=0;$x -lt 256;$x++){
+    $pixel=$source.GetPixel($ox+$x,$oy+$y)
+    if($pixel.A -eq 0){continue}
+    $body.SetPixel(256*$i+$x,$y,$pixel)
+    if(($x-$gripX)*($x-$gripX)/100.0+($y-$gripY)*($y-$gripY)/121.0 -le 1 -and $pixel.R -gt $pixel.B+23 -and $pixel.R -gt $pixel.G+14){
+     $hands.SetPixel(256*$i+$x,$y,$pixel)
+    }
+   }
+  }
+ }
+ $target=(Resolve-Path "assets/r8_modular/characters/$fighter").Path
+ $body.Save((Join-Path $target 'porte_r6_cuerpo.png'))
+ $hands.Save((Join-Path $target 'porte_r6_manos.png'))
+ $body.Dispose()
+ $hands.Dispose()
+ $source.Dispose()
+}
+

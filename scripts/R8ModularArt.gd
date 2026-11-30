@@ -73,8 +73,8 @@ func show_candidate(character: String, clip: String, index: int, weapon_id: Stri
 			return false
 	var r: Array = f["region"]
 	_region = Rect2(float(r[0]), float(r[1]), float(r[2]), float(r[3]))
-	_body = _tex(info["body_atlas"])
-	_hands = _tex(info["hands_atlas"])
+	_body = _tex(f.get("body_atlas", info["body_atlas"]))
+	_hands = _tex(f.get("hands_atlas", info["hands_atlas"]))
 	_weapon = _tex(w["texture"])
 	if _body == null or _hands == null or _weapon == null:
 		return false

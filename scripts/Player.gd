@@ -134,6 +134,7 @@ var burst_delay: float = 0.0
 var stomp_pending: bool = false
 var coop: bool = false
 const CharacterSpecialAdapterScript := preload("res://scripts/CharacterSpecialAdapter.gd")
+var energy_counter_left := 0.0
 var resonance_pulses := 0
 var resonance_delay := 0.0
 var resonance_center := Vector2.ZERO
@@ -595,6 +596,12 @@ func apply_rival_hit(attacker: int, points: int, allow_counter := true, damage_s
 		if dodge_guard_left > 0.0:
 			return false
 		last_attacker = attacker
+		if energy_counter_left > 0.0 and allow_counter and is_instance_valid(source) and (source.global_position.x - global_position.x) * facing > 0.0:
+			energy_counter_left = 0.0
+			CombatEffect.burst(get_parent(), source.global_position, Color("#ffdb7c"), 13, 40.0, true)
+			Sound.play(&"parry")
+			source.apply_rival_hit(player_slot, 1, false, 0.8, 2)
+			return false
 		if guarding and is_instance_valid(source) and signf(source.position.x - position.x) == facing:
 			var parry := guard_left > 0.0 and allow_counter
 			combat_energy = maxf(0.0, combat_energy - (0.12 if parry else 0.27))
@@ -712,6 +719,7 @@ func resume_at_checkpoint(remaining_health: int) -> void:
 
 
 func _respawn(remaining_health: int) -> void:
+	energy_counter_left = 0.0
 	resonance_pulses = 0
 	ultimate_pulses = 0
 	_clear_drop_floor()
@@ -1329,7 +1337,7 @@ func _tick_duel_attack(delta: float) -> void:
 		_reset_duel_combo()
 		_dispatch_power()
 		return
-	if hybrid.armed() and controls.just_pressed(&"shoot") and not controls.just_pressed(&"melee") and not controls.just_pressed(&"weapon_cycle"):
+	if hybrid.armed() and not controls.just_pressed(&"melee") and not controls.just_pressed(&"weapon_cycle") and (controls.just_pressed(&"shoot") or (controls.pressed(&"shoot") and hybrid.spec(hybrid.mode).get("automatic", false))):
 		duel_buffer_left = 0.0
 		_try_hybrid_fire()
 		return
@@ -1566,9 +1574,8 @@ func _activate_secondary_power() -> void:
 			CharacterSpecialAdapterScript.wave_from(self)
 			CombatEffect.burst(get_parent(), global_position, profile.accent, 12, 95)
 		2:
-			guard_left = 0.22
-			shield_left = 0.45
-			_blast(global_position + Vector2(facing * 24, 0), 44, 1, profile.accent)
+			energy_counter_left = 0.42
+			CombatEffect.burst(get_parent(), global_position + Vector2(18 * facing, -8), Color("#ffdb7c"), 9, 24.0)
 	Sound.play(&"ability")
 
 func activate_ability() -> void:
@@ -1644,6 +1651,7 @@ func _activate_ultimate() -> bool:
 
 
 func _tick_ability(delta: float) -> void:
+	energy_counter_left = maxf(0.0, energy_counter_left - delta)
 	if resonance_pulses > 0:
 		resonance_delay -= delta
 		if resonance_delay <= 0.0:

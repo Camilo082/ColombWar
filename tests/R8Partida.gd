@@ -35,13 +35,18 @@ func run() -> void:
 			await create_timer(0.24).timeout
 			check(a.hybrid.mode == mode, "%d cambia a %d" % [id,mode])
 			var bridge = a.get_node("R8VisualBridge")
-			check(bridge._was_active == (mode == 1 or id != 2), "%d capas / respaldo %d" % [id,mode])
+			check(bridge._was_active == true, "%d capas / respaldo %d" % [id,mode])
 			if graphical:
 				await RenderingServer.frame_post_draw
 				root.get_texture().get_image().save_png("res://Evidencia_R8/%d-arma-%d.png" % [id,mode])
 			var before: int = a.shots_fired
 			await tap(a,2)
 			check(a.shots_fired == before+1,"%d disparo con munición %d" % [id,mode])
+			if id == 2 and mode == 2:
+				check(bridge._was_active, "Uribe usa la pistola modular al disparar")
+				if graphical:
+					await RenderingServer.frame_post_draw
+					root.get_texture().get_image().save_png("res://Evidencia_R8/uribe-pistola-disparo.png")
 			await create_timer(0.55).timeout
 		await tap(a,8)
 		await create_timer(0.2).timeout
@@ -57,6 +62,13 @@ func run() -> void:
 		await create_timer(0.07).timeout
 		a.controls.receive(0,0,0,0)
 		check(a.ability_left > 0 and a.combat_energy < 0.8,"%d especial secundario" % id)
+		if id == 2:
+			check(a.energy_counter_left > 0.0, "Uribe prepara el contraataque")
+			a.facing = 1.0
+			b.global_position.x = a.global_position.x + 32
+			var old_fifths: float = b.partial_damage_fifths
+			b.damage_cooldown = 0
+			check(not a.apply_rival_hit(b.player_slot, 1, true) and a.energy_counter_left == 0.0 and b.partial_damage_fifths > old_fifths, "El contraataque de Uribe consume su ventana y responde al golpe frontal")
 		if id == 5:
 			check(a.resonance_pulses > 0 and a.resonance_center != a.global_position, "Cepeda deja una zona de ralentización")
 		await create_timer(1.0).timeout

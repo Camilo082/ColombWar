@@ -10,6 +10,7 @@ func run() -> void:
 	var candidates := 0
 	var pending := 0
 	var draws := 0
+	var recovered_draws := 0
 	for weapon in data.weapons.values():
 		if not ResourceLoader.exists("res://" + str(weapon.texture)):
 			failures += 1
@@ -26,12 +27,19 @@ func run() -> void:
 			candidates += 1
 			for i in range(sequence.frames.size()):
 				for left in [false,true]:
+					var frame: Dictionary = data.characters[fighter].frames.get(sequence.frames[i], {})
+					var recovered: bool = str(frame.get("status", "")).begins_with("recuperado_atlas")
 					if renderer.show_candidate(fighter,clip,i,weapon,left):
 						draws += 1
+						recovered_draws += int(recovered)
 					else:
 						print("Falta anclaje compatible ",fighter," ",clip," ",i)
+						failures += int(recovered)
 	print("Texturas ",data.weapons.size()," clips candidatos ",candidates," incompletos ",pending," composiciones aceptadas ",draws)
-	if data.weapons.size() != 38 or candidates != 117 or pending != 68:
+	if data.weapons.size() != 38 or candidates != 156 or pending != 29:
+		failures += 1
+	print("Composiciones con poses recuperadas ", recovered_draws)
+	if recovered_draws == 0:
 		failures += 1
 	print("R8_RECURSOS_FAILS ",failures)
 	quit(int(failures > 0))

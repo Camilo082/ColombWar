@@ -194,6 +194,7 @@ func _lock_players(locked: bool) -> void:
 		if locked:
 			member.ultimate_pulses = 0
 			member.resonance_pulses = 0
+			member.energy_counter_left = 0.0
 			member.muzzle.hide()
 			member.get_node("EquippedWeapon").hide()
 		else:

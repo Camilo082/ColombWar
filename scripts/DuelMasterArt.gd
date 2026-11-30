@@ -56,7 +56,10 @@ static func enable(member: Node) -> void:
 			clips["%s/rifle_dorado/%s" % [fighter_name, clip]] = true
 		for clip: String in ["p_idle", "p_shoot", "p_reload"]:
 			clips["%s/pistola/%s" % [fighter_name, clip]] = true
-		clips["%s/cuchillo/blanca_idle" % fighter_name] = true
+		for motion: String in ["idle", "walk", "run", "jump", "fall", "land", "dodge", "slide"]:
+			clips["%s/cuchillo/blanca_%s" % [fighter_name, motion]] = true
+			if motion != "idle":
+				clips["%s/pistola/corta_porte_%s" % [fighter_name, motion]] = true
 		bridge.configure(member, clips)
 	member.get_node("Shadow").show()
 	member.get_node("Muzzle").hide()

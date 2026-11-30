@@ -1684,6 +1684,60 @@
           "source_cell": 33,
           "status": "recorte_local_revision",
           "removed_pixels": 1340
+        },
+        "b49": {
+          "region": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            182,
+            135
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 49,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/duque/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/duque/porte_r6_manos.png"
+        },
+        "b04": {
+          "region": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            166,
+            137
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 4,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/duque/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/duque/porte_r6_manos.png"
+        },
+        "b23": {
+          "region": [
+            512,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            169,
+            170
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 23,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/duque/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/duque/porte_r6_manos.png"
         }
       },
       "clips": {
@@ -1726,12 +1780,10 @@
             "b52",
             "b53"
           ],
-          "missing": [
-            "b49"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": true,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "corta_porte_jump": {
@@ -1792,12 +1844,10 @@
             "b54",
             "b59"
           ],
-          "missing": [
-            "b23"
-          ],
+          "missing": [],
           "fps": 6,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_idle": {
@@ -1839,12 +1889,10 @@
             "b52",
             "b53"
           ],
-          "missing": [
-            "b49"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": true,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_jump": {
@@ -1891,12 +1939,10 @@
             "b04",
             "b05"
           ],
-          "missing": [
-            "b04"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_light_1": {
@@ -1920,7 +1966,6 @@
             "b01"
           ],
           "missing": [
-            "b04",
             "b18",
             "b19"
           ],
@@ -2008,12 +2053,10 @@
             "b54",
             "b59"
           ],
-          "missing": [
-            "b23"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "r_idle": {
@@ -3829,6 +3872,24 @@
           "source_cell": 33,
           "status": "recorte_local_revision",
           "removed_pixels": 1104
+        },
+        "b16": {
+          "region": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            100,
+            182
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 16,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/cepeda/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/cepeda/porte_r6_manos.png"
         }
       },
       "clips": {
@@ -3909,12 +3970,10 @@
             "b17",
             "b00"
           ],
-          "missing": [
-            "b16"
-          ],
+          "missing": [],
           "fps": 6,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "corta_porte_dodge": {
@@ -3936,12 +3995,10 @@
             "b16",
             "b17"
           ],
-          "missing": [
-            "b16"
-          ],
+          "missing": [],
           "fps": 6,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_idle": {
@@ -4021,12 +4078,10 @@
             "b17",
             "b00"
           ],
-          "missing": [
-            "b16"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_guard": {
@@ -4144,12 +4199,10 @@
             "b16",
             "b17"
           ],
-          "missing": [
-            "b16"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "r_idle": {
@@ -5790,6 +5843,96 @@
           "source_cell": 32,
           "status": "recorte_local_revision",
           "removed_pixels": 729
+        },
+        "b50": {
+          "region": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            185,
+            132
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 50,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/petro/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/petro/porte_r6_manos.png"
+        },
+        "b56": {
+          "region": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            181,
+            108
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 56,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/petro/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/petro/porte_r6_manos.png"
+        },
+        "b05": {
+          "region": [
+            512,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            171,
+            141
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 5,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/petro/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/petro/porte_r6_manos.png"
+        },
+        "b14": {
+          "region": [
+            768,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            82,
+            204
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 14,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/petro/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/petro/porte_r6_manos.png"
+        },
+        "b60": {
+          "region": [
+            1024,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            172,
+            122
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 60,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/petro/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/petro/porte_r6_manos.png"
         }
       },
       "clips": {
@@ -5832,12 +5975,10 @@
             "b52",
             "b53"
           ],
-          "missing": [
-            "b50"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": true,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "corta_porte_jump": {
@@ -5848,12 +5989,10 @@
             "b56",
             "b57"
           ],
-          "missing": [
-            "b56"
-          ],
+          "missing": [],
           "fps": 6,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "corta_porte_fall": {
@@ -5874,12 +6013,10 @@
             "b59",
             "b00"
           ],
-          "missing": [
-            "b14"
-          ],
+          "missing": [],
           "fps": 6,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "corta_porte_dodge": {
@@ -5889,12 +6026,10 @@
             "b22",
             "b52"
           ],
-          "missing": [
-            "b05"
-          ],
+          "missing": [],
           "fps": 6,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "corta_porte_slide": {
@@ -5904,12 +6039,10 @@
             "b21",
             "b23"
           ],
-          "missing": [
-            "b14"
-          ],
+          "missing": [],
           "fps": 6,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_idle": {
@@ -5951,12 +6084,10 @@
             "b52",
             "b53"
           ],
-          "missing": [
-            "b50"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": true,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_jump": {
@@ -5967,12 +6098,10 @@
             "b56",
             "b57"
           ],
-          "missing": [
-            "b56"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_fall": {
@@ -5993,12 +6122,10 @@
             "b59",
             "b00"
           ],
-          "missing": [
-            "b14"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_guard": {
@@ -6007,12 +6134,10 @@
             "b04",
             "b05"
           ],
-          "missing": [
-            "b05"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_light_1": {
@@ -6048,12 +6173,10 @@
             "b20",
             "b00"
           ],
-          "missing": [
-            "b05"
-          ],
+          "missing": [],
           "fps": 10,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_heavy": {
@@ -6065,10 +6188,8 @@
             "b60"
           ],
           "missing": [
-            "b60",
             "b63",
-            "b65",
-            "b60"
+            "b65"
           ],
           "fps": 8,
           "loop": false,
@@ -6082,12 +6203,10 @@
             "b58",
             "b59"
           ],
-          "missing": [
-            "b56"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_launcher": {
@@ -6097,12 +6216,10 @@
             "b57",
             "b00"
           ],
-          "missing": [
-            "b56"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_dodge": {
@@ -6112,12 +6229,10 @@
             "b22",
             "b52"
           ],
-          "missing": [
-            "b05"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_slide": {
@@ -6127,12 +6242,10 @@
             "b21",
             "b23"
           ],
-          "missing": [
-            "b14"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "r_idle": {
@@ -7800,6 +7913,240 @@
           "source_cell": 33,
           "status": "recorte_local_revision",
           "removed_pixels": 775
+        },
+        "p28": {
+          "region": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            160,
+            122
+          ],
+          "secondary": null,
+          "source": "R7",
+          "source_cell": 28,
+          "status": "recuperado_atlas_r7",
+          "body_atlas": "assets/r8_modular/characters/uribe/pistola_r7_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/uribe/pistola_r7_manos.png"
+        },
+        "p30": {
+          "region": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            157,
+            120
+          ],
+          "secondary": null,
+          "source": "R7",
+          "source_cell": 30,
+          "status": "recuperado_atlas_r7",
+          "body_atlas": "assets/r8_modular/characters/uribe/pistola_r7_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/uribe/pistola_r7_manos.png"
+        },
+        "b02": {
+          "region": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            171,
+            119
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 2,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/uribe/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/uribe/porte_r6_manos.png"
+        },
+        "b03": {
+          "region": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            173,
+            126
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 3,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/uribe/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/uribe/porte_r6_manos.png"
+        },
+        "b09": {
+          "region": [
+            512,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            156,
+            148
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 9,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/uribe/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/uribe/porte_r6_manos.png"
+        },
+        "b10": {
+          "region": [
+            768,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            158,
+            142
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 10,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/uribe/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/uribe/porte_r6_manos.png"
+        },
+        "b23": {
+          "region": [
+            1024,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            202,
+            120
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 23,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/uribe/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/uribe/porte_r6_manos.png"
+        },
+        "b24": {
+          "region": [
+            1280,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            189,
+            121
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 24,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/uribe/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/uribe/porte_r6_manos.png"
+        },
+        "b50": {
+          "region": [
+            1536,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            168,
+            160
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 50,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/uribe/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/uribe/porte_r6_manos.png"
+        },
+        "b51": {
+          "region": [
+            1792,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            168,
+            154
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 51,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/uribe/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/uribe/porte_r6_manos.png"
+        },
+        "b54": {
+          "region": [
+            2048,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            110,
+            151
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 54,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/uribe/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/uribe/porte_r6_manos.png"
+        },
+        "b56": {
+          "region": [
+            2304,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            177,
+            142
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 56,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/uribe/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/uribe/porte_r6_manos.png"
+        },
+        "b59": {
+          "region": [
+            2560,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            116,
+            155
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 59,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/uribe/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/uribe/porte_r6_manos.png"
         }
       },
       "clips": {
@@ -7812,13 +8159,10 @@
             "b04",
             "b05"
           ],
-          "missing": [
-            "b02",
-            "b03"
-          ],
+          "missing": [],
           "fps": 6,
           "loop": true,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "corta_porte_walk": {
@@ -7830,13 +8174,10 @@
             "b10",
             "b11"
           ],
-          "missing": [
-            "b09",
-            "b10"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": true,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "corta_porte_run": {
@@ -7902,13 +8243,10 @@
             "b45",
             "b44"
           ],
-          "missing": [
-            "b50",
-            "b51"
-          ],
+          "missing": [],
           "fps": 6,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "corta_porte_slide": {
@@ -7917,12 +8255,10 @@
             "b49",
             "b59"
           ],
-          "missing": [
-            "b59"
-          ],
+          "missing": [],
           "fps": 6,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_idle": {
@@ -7934,13 +8270,10 @@
             "b04",
             "b05"
           ],
-          "missing": [
-            "b02",
-            "b03"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": true,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_walk": {
@@ -7952,13 +8285,10 @@
             "b10",
             "b11"
           ],
-          "missing": [
-            "b09",
-            "b10"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": true,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_run": {
@@ -8023,13 +8353,10 @@
             "b51",
             "b30"
           ],
-          "missing": [
-            "b50",
-            "b51"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_light_1": {
@@ -8040,8 +8367,7 @@
             "b00"
           ],
           "missing": [
-            "b53",
-            "b54"
+            "b53"
           ],
           "fps": 10,
           "loop": false,
@@ -8055,13 +8381,10 @@
             "b25",
             "b00"
           ],
-          "missing": [
-            "b23",
-            "b24"
-          ],
+          "missing": [],
           "fps": 10,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_light_3": {
@@ -8088,9 +8411,7 @@
             "b00"
           ],
           "missing": [
-            "b54",
-            "b55",
-            "b56"
+            "b55"
           ],
           "fps": 8,
           "loop": false,
@@ -8104,8 +8425,7 @@
             "b59"
           ],
           "missing": [
-            "b58",
-            "b59"
+            "b58"
           ],
           "fps": 8,
           "loop": false,
@@ -8134,13 +8454,10 @@
             "b45",
             "b44"
           ],
-          "missing": [
-            "b50",
-            "b51"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_slide": {
@@ -8149,12 +8466,10 @@
             "b49",
             "b59"
           ],
-          "missing": [
-            "b59"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "r_idle": {
@@ -8299,12 +8614,10 @@
             "p28",
             "p29"
           ],
-          "missing": [
-            "p28"
-          ],
+          "missing": [],
           "fps": 5,
           "loop": true,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R7"
         },
         "p_shoot": {
@@ -8313,14 +8626,10 @@
             "p30",
             "p28"
           ],
-          "missing": [
-            "p28",
-            "p30",
-            "p28"
-          ],
+          "missing": [],
           "fps": 15,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R7"
         },
         "p_reload": {
@@ -9867,6 +10176,42 @@
           "source_cell": 33,
           "status": "recorte_local_revision",
           "removed_pixels": 1166
+        },
+        "b08": {
+          "region": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            148,
+            156
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 8,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/abelardo/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/abelardo/porte_r6_manos.png"
+        },
+        "b51": {
+          "region": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            167,
+            142
+          ],
+          "secondary": null,
+          "source": "R6",
+          "source_cell": 51,
+          "status": "recuperado_atlas_r6",
+          "body_atlas": "assets/r8_modular/characters/abelardo/porte_r6_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/abelardo/porte_r6_manos.png"
         }
       },
       "clips": {
@@ -9894,12 +10239,10 @@
             "b10",
             "b11"
           ],
-          "missing": [
-            "b08"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": true,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "corta_porte_run": {
@@ -9913,12 +10256,10 @@
             "b12",
             "b13"
           ],
-          "missing": [
-            "b51"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": true,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "corta_porte_jump": {
@@ -10009,12 +10350,10 @@
             "b10",
             "b11"
           ],
-          "missing": [
-            "b08"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": true,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_run": {
@@ -10028,12 +10367,10 @@
             "b12",
             "b13"
           ],
-          "missing": [
-            "b51"
-          ],
+          "missing": [],
           "fps": 8,
           "loop": true,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R6"
         },
         "blanca_jump": {
