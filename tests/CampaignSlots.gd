@@ -17,7 +17,7 @@ func _run() -> void:
 	if not Campaign.has_method(&"create_slot"):
 		get_tree().quit(1)
 		return
-	var path := "res://.prototype-verification/renovacion-8/b1-fixture-%s.cfg" % OS.get_process_id()
+	var path := "user://b1-fixture-%s.cfg" % OS.get_process_id()
 	Campaign.save_path = path
 	var fixture := ConfigFile.new()
 	fixture.set_value("progress", "unlocked_level", 3)

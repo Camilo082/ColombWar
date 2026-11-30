@@ -715,3 +715,5 @@ R8: recargas R7 recuperadas, dos armas nuevas y HUD corregido. Detalles en R8_PR
 R8: 28 diseños equipables, ranura blanca persistente y sincronización LAN verificada. Detalles en R8_PROGRESO.md.
 
 R8: paquete de cierre comprobado, selector estricto integrado y Windows x64 exportado. Detalles en R8_PROGRESO.md.
+
+R8 estable. Alcance y pendientes en PENDIENTES_POST_R8.md.
