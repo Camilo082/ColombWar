@@ -1353,7 +1353,7 @@ func _tick_hybrid(delta: float) -> void:
 		_begin_hybrid_reload()
 		return
 	if hybrid.reload_left > 0.0:
-		return
+		hybrid.cancel_reload()
 	hybrid.cycle()
 	_reset_duel_combo()
 	duel_buffer_left = 0.0

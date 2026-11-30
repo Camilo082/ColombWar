@@ -47,6 +47,11 @@ func run() -> void:
 	await wait(0.55)
 	check(hp(b) < initial, "Impacto a distancia")
 	await tap(a, 8, 1.0)
+	await tap(a, 8)
+	check(a.hybrid.mode == Loadout.SECONDARY and a.hybrid.reload_left == 0.0 and a.hybrid.magazines[1] == 5 and a.hybrid.reserves[1] == 18, "Cambio táctico cancela recarga sin transferir munición")
+	for step in 3:
+		await tap(a, 8)
+	await tap(a, 8, 1.0)
 	await wait(1.0)
 	check(a.hybrid.magazines[1] == 6 and a.hybrid.reserves[1] == 17, "Recarga y reserva")
 	await tap(a, 8)
