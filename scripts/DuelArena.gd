@@ -245,7 +245,7 @@ func cpu_input(slot: int) -> void:
 	var phase := (cpu_tick + slot * 11) % tempo
 	if member.is_on_floor() and (member.is_on_wall() or offset.y < -35) and phase == 0:
 		buttons |= 1
-	elif absf(offset.x) > 86.0 and absf(offset.y) < 130.0:
+	elif (absf(offset.x) > 86.0 or absf(offset.y) > 60.0) and absf(offset.y) < 130.0:
 		var shot_line := PhysicsRayQueryParameters2D.create(member.global_position, nearest.global_position, 1, [member.get_rid(), nearest.get_rid()])
 		var visible_target := get_world_2d().direct_space_state.intersect_ray(shot_line).is_empty()
 		var range_limit := 250.0
@@ -261,15 +261,17 @@ func cpu_input(slot: int) -> void:
 				aim = 1.0 if member.hybrid.reserves[member.hybrid.mode] > 0 else 0.0
 			elif phase in [8, 34] and visible_target and distance < range_limit:
 				aim = signf(offset.y) if absf(offset.y) > 26.0 else 0.0
+				if absf(offset.x) < 24.0:
+					horizontal = 0.0
 				buttons |= 2
 	elif absf(offset.x) <= 58 and absf(offset.y) < 45:
 		# Tres pulsaciones separadas; la misma entrada que usa un jugador.
 		if phase in [2, 21, 40]:
 			buttons |= 16 if member.hybrid.armed() else 2
-		elif phase == 53 and Campaign.duel_cpu_level > 0:
+		elif phase == tempo - 9 and Campaign.duel_cpu_level > 0:
 			buttons |= 16
 			aim = -1.0 if offset.y < -10.0 else 0.0
-		elif phase == 49 and member.ability_left <= 0.0 and Campaign.duel_cpu_level > 1:
+		elif phase == tempo - 13 and member.ability_left <= 0.0 and Campaign.duel_cpu_level > 1:
 			buttons |= 4
 		elif phase >= tempo - 4 and Campaign.duel_cpu_level > 0:
 			buttons |= 32

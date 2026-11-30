@@ -1431,11 +1431,11 @@ func _try_hybrid_fire() -> void:
 	if bridge:
 		bridge.sync_pose()
 	var origin := DuelMasterArt.muzzle_global(self, clip)
-	if bridge and bridge._was_active:
+	if bridge and bridge.using_modular_pose():
 		var barrel: Vector2 = data.get("barrel", Vector2(350, 45) if hybrid.mode == HybridLoadout.PRIMARY else Vector2(181, 28))
 		origin = bridge.art.weapon_point(barrel)
 	var body_origin := global_position + Vector2(0, -8)
-	if direction.y != 0 and not (bridge and bridge._was_active and hybrid.mode == HybridLoadout.SECONDARY):
+	if direction.y != 0 and not (bridge and bridge.using_modular_pose() and hybrid.mode == HybridLoadout.SECONDARY):
 		origin = body_origin + direction * 21.0
 	var volley: Dictionary = {}
 	for radians: float in data.get("spread", [0.0]):
@@ -1465,7 +1465,8 @@ func _try_hybrid_fire() -> void:
 				shot.excluded.append(member.get_rid())
 		get_parent().add_child(shot)
 		shot.global_position = origin
-	if direction.y != 0 or clip in [&"p_air_rise", &"p_air_fall"] or data.has("art") or (bridge and bridge._was_active):
+	var extra_flash: bool = direction.y != 0 or clip in [&"p_air_rise", &"p_air_fall"] or data.has("art") or (bridge and bridge.using_modular_pose())
+	if extra_flash and not (bridge and bridge.using_composite_pose()):
 		CombatEffect.burst(get_parent(), origin, Color("#efcf95"), 7 if data.id == 1 else 4, 12.0)
 	shots_fired += 1
 	Sound.play(WeaponCatalog.ENTRIES[int(data["id"])].shot_cue)

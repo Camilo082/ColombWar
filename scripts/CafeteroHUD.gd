@@ -73,6 +73,9 @@ func _fighter(slot: int, card: Rect2, from_left: bool) -> void:
 	var status := "LISTA" if member.ability_left <= 0 else "%ds" % ceili(member.ability_left)
 	if member.firmes_left > 0.0:
 		status = "%ds ACT." % ceili(member.firmes_left)
+	for slot_marker in 4:
+		var selected: bool = member.hybrid.mode == slot_marker
+		draw_rect(Rect2(x + slot_marker * 7, 56, 5, 2), GOLD if selected else Color("#52635a"))
 	var equipment: String = member.hybrid.status()
 	var combat := "DEF. LISTA" if member.combat_energy >= 0.95 and member.ability_left <= 0.0 else "HAB. " + status
 	if member.hybrid.reload_left > 0.0 and member.hybrid.armed():

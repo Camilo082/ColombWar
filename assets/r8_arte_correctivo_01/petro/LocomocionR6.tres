@@ -1,0 +1,21 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+[ext_resource type="Texture2D" path="res://assets/r8_arte_correctivo_01/petro/locomocion_r6.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="A54"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="A59"]
+atlas = ExtResource("1")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="A22"]
+atlas = ExtResource("1")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="A0"]
+atlas = ExtResource("1")
+region = Rect2(768, 0, 256, 256)
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("A54")}, {"duration": 1.0, "texture": SubResource("A59")}, {"duration": 1.0, "texture": SubResource("A22")}, {"duration": 1.0, "texture": SubResource("A0")}], "loop": false, "name": &"r8_alt_r_slide", "speed": 10.0}]

@@ -1,6 +1,7 @@
 extends Node
 ## Adaptador opt-in para R7. Nunca habilita un arma nueva por sí solo.
 ## Colocar como hijo de Player y llamar configure() después de inicializar R7.
+const CierreVisual := preload("res://scripts/R8CierreVisual.gd")
 const Renderer := preload("res://scripts/R8ModularArt.gd")
 const NAMES := {0: "abelardo", 1: "petro", 2: "uribe", 4: "duque", 5: "cepeda"}
 const AIMED_POSES := {
@@ -19,6 +20,8 @@ var _previous_alpha := 1.0
 var _last_pose: Array = []
 var _base_scale := Vector2.ONE
 var _base_offset := Vector2.ZERO
+var _cierre := CierreVisual.new()
+var _composite: Sprite2D
 
 func configure(member: Node, approved_clips: Dictionary) -> void:
 	if is_instance_valid(art):
@@ -32,9 +35,16 @@ func configure(member: Node, approved_clips: Dictionary) -> void:
 	sprite.add_child(art)
 	art.z_index = 1
 	art.hide()
+	_composite = Sprite2D.new()
+	_composite.name = "RespaldoCompuestoR7"
+	_composite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_composite.hide()
+	sprite.add_child(_composite)
 
 func _restore(use_r7_scale := true) -> void:
 	_last_pose.clear()
+	if is_instance_valid(_composite):
+		_composite.hide()
 	if is_instance_valid(art):
 		art.hide()
 	if _was_active and is_instance_valid(sprite):
@@ -60,6 +70,8 @@ func _exit_tree() -> void:
 	_restore(false)
 	if is_instance_valid(art) and not art.is_queued_for_deletion():
 		art.queue_free()
+	if is_instance_valid(_composite) and not _composite.is_queued_for_deletion():
+		_composite.queue_free()
 
 func _process(_delta: float) -> void:
 	sync_pose()
@@ -101,7 +113,7 @@ func sync_pose() -> void:
 		return
 	var seq: Dictionary = art.catalog.get("characters", {}).get(fighter_name, {}).get("clips", {}).get(clip, {})
 	if seq.get("frames", []).size() != sprite.sprite_frames.get_frame_count(source_clip):
-		_restore()
+		_show_composite_or_restore(fighter_name, clip, source_clip, weapon)
 		return
 	var angle := 0.0
 	var frame := sprite.frame
@@ -120,10 +132,13 @@ func sync_pose() -> void:
 	if pose != _last_pose and not art.show_candidate(fighter_name, clip, frame, weapon, sprite.flip_h, angle):
 		# El atlas compuesto R7 lleva el rifle. Para otra arma conserva su silueta
 		# en la postura de porte cuando falta una celda modular compatible.
+		if _show_composite(fighter_name, clip, source_clip, weapon):
+			return
 		if weapon == approved_weapon or not _show_supported_idle(fighter_name, weapon):
 			_restore()
 			return
 	# El hijo hereda la escala del sprite R6/R7, no su flip_h ni self_modulate.
+	_composite.hide()
 	sprite.scale = _base_scale
 	sprite.offset = _base_offset
 	art.position = sprite.offset + (R7_FOOT if sprite.centered else Vector2(128, 224))
@@ -134,6 +149,43 @@ func sync_pose() -> void:
 	art.self_modulate = Color(sprite.self_modulate.r, sprite.self_modulate.g, sprite.self_modulate.b)
 	_last_pose = pose
 	art.show()
+
+func using_modular_pose() -> bool:
+	return is_instance_valid(art) and art.visible
+
+func using_composite_pose() -> bool:
+	return is_instance_valid(_composite) and _composite.visible
+
+func _show_composite_or_restore(fighter: String, clip: String, source_clip: String, weapon: String) -> void:
+	if not _show_composite(fighter, clip, source_clip, weapon):
+		_restore()
+
+func _show_composite(fighter: String, clip: String, source_clip: String, weapon: String) -> bool:
+	# Los cuadros con disparo incluyen destello. El comportamiento del disparo
+	# actual se conserva si la dirección no es la que dibuja el respaldo.
+	if clip.ends_with("shoot") and not is_zero_approx(actor.shot_direction.y):
+		return false
+	var fallback := _cierre.resolve_equipped(fighter, clip, weapon)
+	if fallback.is_empty():
+		return false
+	var frame_count := sprite.sprite_frames.get_frame_count(source_clip)
+	if frame_count == 0:
+		return false
+	var progress := (sprite.frame + sprite.frame_progress) / float(frame_count)
+	var texture := _cierre.sample(fallback, progress)
+	if not texture:
+		return false
+	_restore()
+	_composite.texture = texture
+	_composite.centered = sprite.centered
+	_composite.offset = sprite.offset
+	_composite.flip_h = sprite.flip_h
+	_composite.self_modulate = sprite.self_modulate
+	_previous_alpha = sprite.self_modulate.a
+	_was_active = true
+	sprite.self_modulate.a = 0.0
+	_composite.show()
+	return true
 
 func _show_supported_idle(fighter: String, weapon: String) -> bool:
 	var idle := "r_idle" if actor.hybrid.mode == 1 else "p_idle"

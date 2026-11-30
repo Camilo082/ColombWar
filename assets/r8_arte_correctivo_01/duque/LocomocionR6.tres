@@ -1,0 +1,30 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+[ext_resource type="Texture2D" path="res://assets/r8_arte_correctivo_01/duque/locomocion_r6.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="A15"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="A59"]
+atlas = ExtResource("1")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="A0"]
+atlas = ExtResource("1")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="A20"]
+atlas = ExtResource("1")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="A48"]
+atlas = ExtResource("1")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="A51"]
+atlas = ExtResource("1")
+region = Rect2(256, 256, 256, 256)
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("A15")}, {"duration": 1.0, "texture": SubResource("A59")}, {"duration": 1.0, "texture": SubResource("A0")}], "loop": false, "name": &"r8_alt_r_land", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("A20")}, {"duration": 1.0, "texture": SubResource("A48")}, {"duration": 1.0, "texture": SubResource("A51")}, {"duration": 1.0, "texture": SubResource("A59")}], "loop": false, "name": &"r8_alt_r_dodge", "speed": 12.0}]

@@ -1,0 +1,140 @@
+{
+  "duque": {
+    "r_dodge": {
+      "compuesto": {
+        "resource": "assets/r8_arte_correctivo_02/duque/RespaldoR7.tres",
+        "animation": "respaldo_r_dodge",
+        "frames": 2
+      },
+      "alternativa": {
+        "resource": "assets/r8_arte_correctivo_01/duque/LocomocionR6.tres",
+        "animation": "r8_alt_r_dodge",
+        "frames": 4
+      }
+    },
+    "r_land": {
+      "compuesto": {
+        "resource": "assets/r8_arte_correctivo_02/duque/RespaldoR7.tres",
+        "animation": "respaldo_r_land",
+        "frames": 2
+      },
+      "alternativa": {
+        "resource": "assets/r8_arte_correctivo_01/duque/LocomocionR6.tres",
+        "animation": "r8_alt_r_land",
+        "frames": 3
+      }
+    }
+  },
+  "cepeda": {
+    "r_dodge": {
+      "compuesto": {
+        "resource": "assets/r8_arte_correctivo_02/cepeda/RespaldoR7.tres",
+        "animation": "respaldo_r_dodge",
+        "frames": 2
+      },
+      "alternativa": {
+        "resource": "assets/r8_arte_correctivo_01/cepeda/LocomocionR6.tres",
+        "animation": "r8_alt_r_dodge",
+        "frames": 4
+      }
+    },
+    "r_slide": {
+      "compuesto": {
+        "resource": "assets/r8_arte_correctivo_02/cepeda/RespaldoR7.tres",
+        "animation": "respaldo_r_slide",
+        "frames": 2
+      },
+      "alternativa": {
+        "resource": "assets/r8_arte_correctivo_01/cepeda/LocomocionR6.tres",
+        "animation": "r8_alt_r_slide",
+        "frames": 4
+      }
+    }
+  },
+  "petro": {
+    "r_reload": {
+      "compuesto": {
+        "resource": "assets/r8_arte_correctivo_02/petro/RespaldoR7.tres",
+        "animation": "respaldo_r_reload",
+        "frames": 4
+      },
+      "alternativa": null
+    },
+    "r_slide": {
+      "compuesto": {
+        "resource": "assets/r8_arte_correctivo_02/petro/RespaldoR7.tres",
+        "animation": "respaldo_r_slide",
+        "frames": 2
+      },
+      "alternativa": {
+        "resource": "assets/r8_arte_correctivo_01/petro/LocomocionR6.tres",
+        "animation": "r8_alt_r_slide",
+        "frames": 4
+      }
+    }
+  },
+  "uribe": {
+    "r_reload": {
+      "compuesto": {
+        "resource": "assets/r8_arte_correctivo_02/uribe/RespaldoR7.tres",
+        "animation": "respaldo_r_reload",
+        "frames": 4
+      },
+      "alternativa": null
+    },
+    "r_slide": {
+      "compuesto": {
+        "resource": "assets/r8_arte_correctivo_02/uribe/RespaldoR7.tres",
+        "animation": "respaldo_r_slide",
+        "frames": 2
+      },
+      "alternativa": {
+        "resource": "assets/r8_arte_correctivo_01/uribe/LocomocionR6.tres",
+        "animation": "r8_alt_r_slide",
+        "frames": 4
+      }
+    }
+  },
+  "abelardo": {
+    "r_air_shoot": {
+      "compuesto": {
+        "resource": "assets/r8_arte_correctivo_02/abelardo/RespaldoR7.tres",
+        "animation": "respaldo_r_air_shoot",
+        "frames": 3
+      },
+      "alternativa": null
+    },
+    "r_dodge": {
+      "compuesto": {
+        "resource": "assets/r8_arte_correctivo_02/abelardo/RespaldoR7.tres",
+        "animation": "respaldo_r_dodge",
+        "frames": 2
+      },
+      "alternativa": {
+        "resource": "assets/r8_arte_correctivo_01/abelardo/LocomocionR6.tres",
+        "animation": "r8_alt_r_dodge",
+        "frames": 4
+      }
+    },
+    "r_reload": {
+      "compuesto": {
+        "resource": "assets/r8_arte_correctivo_02/abelardo/RespaldoR7.tres",
+        "animation": "respaldo_r_reload",
+        "frames": 4
+      },
+      "alternativa": null
+    },
+    "r_slide": {
+      "compuesto": {
+        "resource": "assets/r8_arte_correctivo_02/abelardo/RespaldoR7.tres",
+        "animation": "respaldo_r_slide",
+        "frames": 2
+      },
+      "alternativa": {
+        "resource": "assets/r8_arte_correctivo_01/abelardo/LocomocionR6.tres",
+        "animation": "r8_alt_r_slide",
+        "frames": 4
+      }
+    }
+  }
+}

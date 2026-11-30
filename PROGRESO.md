@@ -713,3 +713,5 @@ R8: nueve clips de arma blanca recuperados y dos armas secundarias integradas. R
 R8: recargas R7 recuperadas, dos armas nuevas y HUD corregido. Detalles en R8_PROGRESO.md.
 
 R8: 28 diseños equipables, ranura blanca persistente y sincronización LAN verificada. Detalles en R8_PROGRESO.md.
+
+R8: paquete de cierre comprobado, selector estricto integrado y Windows x64 exportado. Detalles en R8_PROGRESO.md.
