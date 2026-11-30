@@ -46,6 +46,12 @@
 
 [ext_resource type="PackedScene" path="res://scenes/CaribeArtillero.tscn" id="artillero"]
 
+[ext_resource type="Texture2D" path="res://assets/levels/r9/nivel_05_01.png" id="r9_pan_0"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9/nivel_05_02.png" id="r9_pan_1"]
+[ext_resource type="PackedScene" path="res://scenes/Amarrador.tscn" id="r9_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/Checkpoint.tscn" id="r9_checkpoint"]
+[ext_resource type="Texture2D" path="res://assets/levels/congreso_art/pieces/stone.png" id="r9_connector"]
+
 [sub_resource type="RectangleShape2D" id="street"]
 size = Vector2(7600, 100)
 
@@ -220,9 +226,326 @@ one_way_collision = true
 [node name="SpawnPoint" type="Marker2D" parent="."]
 position = Vector2(145,420)
 
+[node name="R9Entrada" type="Node2D" parent="."]
+z_index = 0
+
+[node name="R9Borde" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/R9Borde"]
+polygon = PackedVector2Array(-3619.88, -500, -3594.88, -500, -3594.88, 650, -3619.88, 650)
+
+[node name="R9SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(-3526.88, 367.2)
+
+[node name="Panorama1" type="Sprite2D" parent="R9Entrada"]
+texture_filter = 1
+centered = false
+position = Vector2(-3594.88, -39.2)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("r9_pan_0")
+
+[node name="Ruta1_1" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta1_1"]
+polygon = PackedVector2Array(-3594.88, 391.2, -3122.88, 391.2, -3122.88, 413.2, -3594.88, 413.2)
+
+[node name="Ruta1_2" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta1_2"]
+polygon = PackedVector2Array(-3122.88, 391.2, -3038.88, 354.4, -3038.88, 376.4, -3122.88, 413.2)
+
+[node name="Ruta1_3" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta1_3"]
+polygon = PackedVector2Array(-3038.88, 354.4, -2778.88, 354.4, -2778.88, 376.4, -3038.88, 376.4)
+
+[node name="Ruta1_4" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta1_4"]
+polygon = PackedVector2Array(-2778.88, 376.8, -2466.88, 376.8, -2466.88, 398.8, -2778.88, 398.8)
+
+[node name="Ruta1_5" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta1_5"]
+polygon = PackedVector2Array(-2466.88, 432.8, -2394.88, 432.8, -2394.88, 454.8, -2466.88, 454.8)
+
+[node name="Ruta1_6" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta1_6"]
+polygon = PackedVector2Array(-2394.88, 376.8, -2206.88, 376.8, -2206.88, 398.8, -2394.88, 398.8)
+
+[node name="Ruta1_7" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta1_7"]
+polygon = PackedVector2Array(-2206.88, 418.4, -2114.88, 418.4, -2114.88, 440.4, -2206.88, 440.4)
+
+[node name="Ruta1_8" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta1_8"]
+polygon = PackedVector2Array(-2114.88, 352.8, -1857.28, 352.8, -1857.28, 374.8, -2114.88, 374.8)
+
+[node name="Altura1_1" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura1_1"]
+polygon = PackedVector2Array(-3028.48, 270.4, -2802.88, 270.4, -2802.88, 292.4, -3028.48, 292.4)
+one_way_collision = true
+one_way_collision_margin = 2.0
+
+[node name="Altura1_2" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura1_2"]
+polygon = PackedVector2Array(-2530.88, 295.2, -2386.88, 295.2, -2386.88, 317.2, -2530.88, 317.2)
+one_way_collision = true
+one_way_collision_margin = 2.0
+
+[node name="Altura1_3" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura1_3"]
+polygon = PackedVector2Array(-2362.88, 223.2, -2266.88, 223.2, -2266.88, 245.2, -2362.88, 245.2)
+one_way_collision = true
+one_way_collision_margin = 2.0
+
+[node name="Altura1_4" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura1_4"]
+polygon = PackedVector2Array(-2254.88, 260.8, -2034.88, 260.8, -2034.88, 282.8, -2254.88, 282.8)
+one_way_collision = true
+one_way_collision_margin = 2.0
+
+[node name="R9Enemigo1_1" parent="." instance=ExtResource("r9_enemy")]
+position = Vector2(-3264.48, 367.2)
+patrol_limit = 42.0
+settle_on_terrain = true
+terrain_support_mask = 9
+
+[node name="R9Enemigo1_2" parent="." instance=ExtResource("r9_enemy")]
+position = Vector2(-2622.88, 352.8)
+patrol_limit = 42.0
+settle_on_terrain = true
+terrain_support_mask = 9
+
+[node name="R9Enemigo1_3" parent="." instance=ExtResource("r9_enemy")]
+position = Vector2(-1986.08, 328.8)
+patrol_limit = 42.0
+settle_on_terrain = true
+terrain_support_mask = 9
+
+[node name="Conexion1" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Conexion1"]
+polygon = PackedVector2Array(-1857.28, 352.8, -1597.28, 292.84, -1597.28, 314.84, -1857.28, 374.8)
+
+[node name="Piedra" type="Polygon2D" parent="R9Entrada/Conexion1"]
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("r9_connector")
+polygon = PackedVector2Array(-1857.28, 352.8, -1597.28, 292.84, -1597.28, 314.84, -1857.28, 374.8)
+uv = PackedVector2Array(0, 0, 260, 0, 260, 22, 0, 22)
+
+[node name="R9Checkpoint1" parent="." instance=ExtResource("r9_checkpoint")]
+position = Vector2(-1727.28, 322.82)
+
+[node name="Panorama2" type="Sprite2D" parent="R9Entrada"]
+texture_filter = 1
+centered = false
+position = Vector2(-1597.28, -156.34)
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("r9_pan_1")
+
+[node name="Ruta2_1" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta2_1"]
+polygon = PackedVector2Array(-1597.28, 292.84, -1382.68, 292.84, -1382.68, 314.84, -1597.28, 314.84)
+
+[node name="Ruta2_2" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta2_2"]
+polygon = PackedVector2Array(-1382.68, 365.36, -1330.88, 365.36, -1330.88, 387.36, -1382.68, 387.36)
+
+[node name="Ruta2_3" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta2_3"]
+polygon = PackedVector2Array(-1330.88, 365.36, -1253.18, 365.36, -1253.18, 387.36, -1330.88, 387.36)
+
+[node name="Ruta2_4" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta2_4"]
+polygon = PackedVector2Array(-1253.18, 365.36, -1193.98, 324.66, -1193.98, 346.66, -1253.18, 387.36)
+
+[node name="Ruta2_5" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta2_5"]
+polygon = PackedVector2Array(-1193.98, 324.66, -753.68, 324.66, -753.68, 346.66, -1193.98, 346.66)
+
+[node name="Ruta2_6" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta2_6"]
+polygon = PackedVector2Array(-753.68, 324.66, -664.88, 258.06, -664.88, 280.06, -753.68, 346.66)
+
+[node name="Ruta2_7" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta2_7"]
+polygon = PackedVector2Array(-664.88, 258.06, -590.88, 258.06, -590.88, 280.06, -664.88, 280.06)
+
+[node name="Ruta2_8" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta2_8"]
+polygon = PackedVector2Array(-590.88, 324.66, -360, 324.66, -360, 346.66, -590.88, 346.66)
+
+[node name="Altura2_1" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura2_1"]
+polygon = PackedVector2Array(-1597.28, 420.86, -1413.76, 420.86, -1413.76, 442.86, -1597.28, 442.86)
+one_way_collision = true
+one_way_collision_margin = 2.0
+
+[node name="Altura2_2" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura2_2"]
+polygon = PackedVector2Array(-1413.76, 420.86, -1330.88, 365.36, -1330.88, 387.36, -1413.76, 442.86)
+one_way_collision = true
+one_way_collision_margin = 2.0
+
+[node name="Altura2_3" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura2_3"]
+polygon = PackedVector2Array(-1330.88, 420.86, -738.88, 420.86, -738.88, 442.86, -1330.88, 442.86)
+one_way_collision = true
+one_way_collision_margin = 2.0
+
+[node name="Altura2_4" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura2_4"]
+polygon = PackedVector2Array(-738.88, 420.86, -657.48, 324.66, -657.48, 346.66, -738.88, 442.86)
+one_way_collision = true
+one_way_collision_margin = 2.0
+
+[node name="Altura2_5" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura2_5"]
+polygon = PackedVector2Array(-1382.68, 154.46, -1234.68, 154.46, -1234.68, 176.46, -1382.68, 176.46)
+one_way_collision = true
+one_way_collision_margin = 2.0
+
+[node name="Altura2_6" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura2_6"]
+polygon = PackedVector2Array(-1234.68, 188.5, -1012.68, 188.5, -1012.68, 210.5, -1234.68, 210.5)
+one_way_collision = true
+one_way_collision_margin = 2.0
+
+[node name="Altura2_7" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura2_7"]
+polygon = PackedVector2Array(-1008.98, 228.46, -687.08, 228.46, -687.08, 250.46, -1008.98, 250.46)
+one_way_collision = true
+one_way_collision_margin = 2.0
+
+[node name="Altura2_8" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura2_8"]
+polygon = PackedVector2Array(-627.88, 213.66, -450.28, 213.66, -450.28, 235.66, -627.88, 235.66)
+one_way_collision = true
+one_way_collision_margin = 2.0
+
+[node name="R9Enemigo2_1" parent="." instance=ExtResource("r9_enemy")]
+position = Vector2(-1489.98, 268.84)
+patrol_limit = 42.0
+settle_on_terrain = true
+terrain_support_mask = 9
+
+[node name="R9Enemigo2_2" parent="." instance=ExtResource("r9_enemy")]
+position = Vector2(-885.77, 300.66)
+patrol_limit = 42.0
+settle_on_terrain = true
+terrain_support_mask = 9
+
+[node name="R9Enemigo2_3" parent="." instance=ExtResource("r9_enemy")]
+position = Vector2(-475.44, 300.66)
+patrol_limit = 42.0
+settle_on_terrain = true
+terrain_support_mask = 9
+
+[node name="Conexion2" type="StaticBody2D" parent="R9Entrada"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Conexion2"]
+polygon = PackedVector2Array(-360, 324.66, 0, 444, 0, 466, -360, 346.66)
+
+[node name="Piedra" type="Polygon2D" parent="R9Entrada/Conexion2"]
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("r9_connector")
+polygon = PackedVector2Array(-360, 324.66, 0, 444, 0, 466, -360, 346.66)
+uv = PackedVector2Array(0, 0, 360, 0, 360, 22, 0, 22)
+
+[node name="R9Checkpoint2" parent="." instance=ExtResource("r9_checkpoint")]
+position = Vector2(-180, 384.33)
+
 [node name="Player" parent="." node_paths=PackedStringArray("respawn_point") instance=ExtResource("player")]
-position = Vector2(145,420)
-respawn_point = NodePath("../SpawnPoint")
+position = Vector2(-3526.88, 367.2)
+respawn_point = NodePath("../R9SpawnPoint")
 
 [node name="Grúa0" parent="." instance=ExtResource("lift")]
 position = Vector2(8039, 418)
@@ -424,9 +747,9 @@ hit_points = 4
 position = Vector2(17330,398)
 
 [node name="LevelCamera" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
-position = Vector2(145,270)
-limit_left = 0
-limit_top = -20
+position = Vector2(-3526.88, 217.2)
+limit_left = -3595
+limit_top = -160
 limit_right = 16600
 limit_bottom = 540
 process_callback = 0

@@ -717,3 +717,5 @@ R8: 28 diseños equipables, ranura blanca persistente y sincronización LAN veri
 R8: paquete de cierre comprobado, selector estricto integrado y Windows x64 exportado. Detalles en R8_PROGRESO.md.
 
 R8 estable. Alcance y pendientes en PENDIENTES_POST_R8.md.
+
+R9: integrados siete escenarios y comprobada la coincidencia SHA-256 de los 13 panoramas aprobados. Verificados el cruce por los siete empalmes en solitario y cooperativo, la cámara y la restauración desde puntos de control R8 y R9. Las capturas y mediciones están en `Evidencia_R9`. Pendiente completar y cronometrar las siete partidas con combate antes de validar el mínimo de 120 s y exportar Windows.

@@ -464,6 +464,10 @@ func _restore_checkpoint(resume: Dictionary) -> void:
 	var marker := get_node_or_null(NodePath(resume.get("checkpoint", "SpawnPoint"))) as Marker2D
 	if marker != null and marker.get_parent().has_method(&"activate"):
 		marker.get_parent().call(&"activate", player)
+	elif marker != null:
+		# R9: keep legacy SpawnPoint and the new entry marker valid on resume.
+		for member in crew:
+			member.respawn_point = marker
 	if not resume.has("crew"):
 		player.health = clampi(int(resume.get("health", player.max_health)), 1, player.max_health)
 	for member in crew:
