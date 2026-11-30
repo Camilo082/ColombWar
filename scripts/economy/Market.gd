@@ -10,9 +10,10 @@ const WeaponCatalog := preload("res://scripts/WeaponCatalog.gd")
 const MarketStyle := preload("res://scripts/ArcadeMenuStyle.gd")
 const ModularArt := preload("res://scripts/R8ModularArt.gd")
 const VisualBridge := preload("res://scripts/R8VisualBridge.gd")
+const Kit := preload("res://scripts/HybridLoadout.gd")
 const Action := preload("res://scripts/ui/ArcadeButton.gd")
 const PRODUCT_ICONS := preload("res://assets/ui/arcade/productos.png")
-const GOLD := Color("#f5cc86")
+const GOLD := Color("#efbd73")
 const CREAM := Color("#fff0d9")
 const MINT := Color("#9dddbe")
 const MUTED := Color("#b7c7c2")
@@ -67,7 +68,7 @@ func _ready() -> void:
 		margin.add_theme_constant_override("margin_" + edge, 22)
 	var center := CenterContainer.new()
 	margin.add_child(center)
-	panel = _panel(Color("#182525fa"), Color("#bd9154"))
+	panel = _panel(Color("#37241af9"), Color("#d0a05c"))
 	panel.theme = Action.SKIN
 	panel.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	center.add_child(panel)
@@ -78,7 +79,7 @@ func _ready() -> void:
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 18)
 	stack.add_child(header)
-	var title := _label(header, "El Mercado Colombiano", 22, GOLD)
+	var title := _label(header, "Armería Colombiana", 22, GOLD)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var wallet := VBoxContainer.new()
@@ -110,11 +111,11 @@ func _ready() -> void:
 	scroll.follow_focus = true
 	stack.add_child(scroll)
 	var track := StyleBoxFlat.new()
-	track.bg_color = Color("#182523")
+	track.bg_color = Color("#2a1b15")
 	track.content_margin_left = 5
 	track.content_margin_right = 5
 	var thumb := StyleBoxFlat.new()
-	thumb.bg_color = Color("#689482")
+	thumb.bg_color = Color("#c89c5f")
 	thumb.set_corner_radius_all(2)
 	var vertical := scroll.get_v_scroll_bar()
 	vertical.add_theme_stylebox_override("scroll", track)
@@ -150,7 +151,7 @@ func _layout() -> void:
 
 
 func _fit_columns() -> void:
-	grid.columns = 4 if scroll.size.x >= 1010.0 else 2 if scroll.size.x >= 590.0 else 1
+	grid.columns = 2 if scroll.size.x >= 590.0 else 1
 
 
 func _panel(fill: Color, edge: Color) -> PanelContainer:
@@ -309,7 +310,7 @@ func _weapon_card(index: int) -> void:
 	var preview := TextureRect.new()
 	preview.texture = preload("res://scripts/HybridLoadout.gd").ICONS.get(index, definition.texture)
 	preview.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	preview.custom_minimum_size.y = 44
+	preview.custom_minimum_size.y = 96
 	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	content.add_child(preview)
@@ -373,33 +374,47 @@ func _owns_weapon(index: int) -> bool:
 	return Campaign.owns_secondary(index) if index in WeaponCatalog.MARKET_SECONDARY else Campaign.owns_primary(index)
 
 
+class DisplayPose extends ModularArt:
+	var fighter := ""
+	var weapon := ""
+	var clip := ""
+	var frame_count := 0
+	var time := 0.0
+
+	func _process(delta: float) -> void:
+		time += delta
+		if frame_count > 0:
+			show_candidate(fighter, clip, int(time * 7.0) % frame_count, weapon)
+
 func _add_equipped_preview(content: VBoxContainer, index: int) -> void:
-	if index not in [0, WeaponCatalog.PISTOL]:
+	if not Kit.ICONS.has(index):
 		return
-	var fighter: String = VisualBridge.NAMES.get(Campaign.last_profile, "abelardo")
 	var slot := Control.new()
-	slot.custom_minimum_size.y = 82
-	var art := ModularArt.new()
+	slot.custom_minimum_size.y = 86
+	var art := DisplayPose.new()
 	slot.add_child(art)
 	content.add_child(slot)
-	art.position = Vector2(78, 76)
-	art.scale = Vector2(0.38, 0.38)
-	var clip := "r_idle" if index == 0 else "p_idle"
-	var weapon := "rifle_dorado" if index == 0 else "pistola"
-	if not art.show_candidate(fighter, clip, 0, weapon):
+	art.position = Vector2(78, 80)
+	art.scale = Vector2(0.4, 0.4)
+	art.fighter = VisualBridge.NAMES.get(Campaign.last_profile, "abelardo")
+	art.clip = "p_idle" if index == WeaponCatalog.PISTOL else "r_idle"
+	art.weapon = "pistola" if index == WeaponCatalog.PISTOL else Kit.EXTRA.get(index, {}).get("art", "rifle_dorado")
+	if not art.show_candidate(art.fighter, art.clip, 0, art.weapon):
 		content.remove_child(slot)
 		slot.queue_free()
+	else:
+		art.frame_count = art.catalog.characters[art.fighter].clips[art.clip].frames.size()
 
 
 func _weapon_stats(index: int) -> String:
 	var cooldown: float = WeaponCatalog.ENTRIES[index].cooldown
 	var cadence := "%.2f s entre disparos" % cooldown if cooldown > 0.0 else "Disparo por pulsación"
 	var ammunition := "Hasta 20 cartuchos" if index in WeaponCatalog.MARKET_SECONDARY else "Munición básica ilimitada"
-	var kit := preload("res://scripts/HybridLoadout.gd")
-	var slot := kit.slot_for_catalog(index)
-	if slot != kit.HANDS:
-		ammunition += " · Entrenamiento: %d por cargador" % kit.DATA[slot].capacity
-	return "%s\n%s · %s" % [WeaponCatalog.DETAILS[index].get_slice(" · Munición ilimitada", 0), cadence, ammunition]
+	var slot := Kit.slot_for_catalog(index)
+	if slot != Kit.HANDS:
+		var data: Dictionary = Kit.EXTRA.get(index, Kit.DATA[slot])
+		return "%d cargador · %d reserva\n%.2f s recarga · %.2f s cadencia\n%d créditos" % [data.capacity, data.reserve, data.reload, data.cadence, WeaponCatalog.PRICES.get(index, 0)]
+	return "%s\n%s · %s" % [WeaponCatalog.DETAILS[index], cadence, ammunition]
 
 
 func _loadout_comparison() -> void:
