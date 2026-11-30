@@ -335,14 +335,18 @@ func _refresh_weapons(balance_available: int) -> void:
 		var price: int = WeaponCatalog.PRICES.get(index, 0)
 		var required: int = WeaponCatalog.REQUIRED_LEVEL.get(index, 1)
 		var selected := index == equipped or index == Campaign.equipped_secondary_index()
+		var supported := Kit.slot_for_catalog(index) != Kit.HANDS
 		var locked := not owned and not Campaign.weapon_available(index)
 		var button: Button = card.button
 		var had_focus := button.has_focus()
-		button.disabled = LanSession.playing or selected or locked or (not owned and balance_available < price)
+		button.disabled = not supported or LanSession.playing or selected or locked or (not owned and balance_available < price)
 		button.text = "Equipada" if selected else ("Equipar" if owned else "Comprar · %d cr." % price)
 		card.state.text = "Próximo despliegue" if selected else ("Disponible para equipar" if owned
 			else ("Faltan %d créditos" % (price - balance_available) if balance_available < price else "Disponible"))
-		if locked:
+		if not supported:
+			button.text = "Pendiente"
+			card.state.text = "Integración híbrida pendiente"
+		elif locked:
 			button.text = "Bloqueada"
 			card.state.text = "Vence al Megáfono Supremo" if index == WeaponCatalog.ENERGY else "Desbloquea el nivel %d" % required
 		if had_focus and button.disabled:
@@ -350,7 +354,7 @@ func _refresh_weapons(balance_available: int) -> void:
 
 
 func _change_weapon(index: int) -> void:
-	if closing or page != "Armas":
+	if closing or page != "Armas" or Kit.slot_for_catalog(index) == Kit.HANDS:
 		return
 	var now := Time.get_ticks_msec()
 	if now - purchase_at < 450:

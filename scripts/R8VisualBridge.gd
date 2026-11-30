@@ -9,6 +9,7 @@ var art
 var approved: Dictionary = {} # claves: personaje/arma/clip -> true, tras revisión real
 var _was_active := false
 var _previous_alpha := 1.0
+var _last_pose: Array = []
 
 func configure(member: Node, approved_clips: Dictionary) -> void:
 	if is_instance_valid(art):
@@ -22,6 +23,7 @@ func configure(member: Node, approved_clips: Dictionary) -> void:
 	art.hide()
 
 func _restore() -> void:
+	_last_pose.clear()
 	if is_instance_valid(art):
 		art.hide()
 	if _was_active and is_instance_valid(sprite):
@@ -71,7 +73,8 @@ func sync_pose() -> void:
 			clip = "p_idle"
 			frame %= 2
 			angle = Vector2(absf(heading.x), heading.y).angle()
-	if not art.show_candidate(fighter_name, clip, frame, weapon, sprite.flip_h, angle):
+	var pose := [fighter_name, clip, frame, weapon, sprite.flip_h, angle]
+	if pose != _last_pose and not art.show_candidate(fighter_name, clip, frame, weapon, sprite.flip_h, angle):
 		_restore()
 		return
 	# El hijo hereda la escala del sprite R6/R7, no su flip_h ni self_modulate.
@@ -80,4 +83,6 @@ func sync_pose() -> void:
 		_previous_alpha = sprite.self_modulate.a
 		_was_active = true
 	sprite.self_modulate.a = 0.0
+	art.self_modulate = Color(sprite.self_modulate.r, sprite.self_modulate.g, sprite.self_modulate.b)
+	_last_pose = pose
 	art.show()

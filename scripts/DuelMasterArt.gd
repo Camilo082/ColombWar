@@ -52,7 +52,7 @@ static func enable(member: Node) -> void:
 		member.add_child(bridge)
 		var fighter_name: String = bridge.NAMES[member.profile_index]
 		var clips := {}
-		for clip: String in ["r_idle", "r_walk", "r_run", "r_shoot", "r_air_shoot", "r_reload"]:
+		for clip: String in ["r_idle", "r_walk", "r_run", "r_jump", "r_fall", "r_land", "r_dodge", "r_slide", "r_shoot", "r_air_shoot", "r_reload"]:
 			clips["%s/rifle_dorado/%s" % [fighter_name, clip]] = true
 		for clip: String in ["p_idle", "p_shoot", "p_reload"]:
 			clips["%s/pistola/%s" % [fighter_name, clip]] = true
