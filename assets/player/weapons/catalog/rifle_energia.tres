@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/WeaponDefinition.gd" id="definition"]
+[ext_resource type="Texture2D" path="res://assets/r8_modular/weapons/principales/rifle_energia.png" id="art"]
+
+[resource]
+script = ExtResource("definition")
+id = &"rifle_energia"
+title = "Fusil de energía"
+texture = ExtResource("art")
+shot_cue = &"rifle_energia"
+cooldown = 0.53
+automatic = false

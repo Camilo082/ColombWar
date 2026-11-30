@@ -61,6 +61,7 @@ func _ready() -> void:
 		if Campaign.duel_training and slot == 0:
 			member.hybrid.set_principal(Campaign.equipped_primary_index())
 			member.hybrid.set_secondary(Campaign.equipped_secondary_index())
+			member.hybrid.set_blade(Campaign.equipped_blade)
 			member.hybrid.mode = member.hybrid.slot_for_catalog(Campaign.equipped_primary_index())
 		member.duel_team = Campaign.duel_teams[slot] if Campaign.duel_team_mode else slot
 		member.collision_layer = 3
@@ -195,6 +196,7 @@ func _lock_players(locked: bool) -> void:
 		if locked:
 			member.ultimate_pulses = 0
 			member.resonance_pulses = 0
+			member.echo_left = 0.0
 			member.energy_counter_left = 0.0
 			member.muzzle.hide()
 			member.get_node("EquippedWeapon").hide()
@@ -243,14 +245,22 @@ func cpu_input(slot: int) -> void:
 	var phase := (cpu_tick + slot * 11) % tempo
 	if member.is_on_floor() and (member.is_on_wall() or offset.y < -35) and phase == 0:
 		buttons |= 1
-	elif absf(offset.x) > 105.0 and absf(offset.y) < 35.0:
+	elif absf(offset.x) > 86.0 and absf(offset.y) < 130.0:
+		var shot_line := PhysicsRayQueryParameters2D.create(member.global_position, nearest.global_position, 1, [member.get_rid(), nearest.get_rid()])
+		var visible_target := get_world_2d().direct_space_state.intersect_ray(shot_line).is_empty()
+		var range_limit := 250.0
+		if member.hybrid.armed():
+			var weapon: Dictionary = member.hybrid.spec(member.hybrid.mode)
+			range_limit = float(weapon.get("speed", 650.0)) * float(weapon.get("flight", 0.47))
+
 		if phase == 2 and not member.hybrid.armed():
 			buttons |= 8
 		elif member.hybrid.armed():
 			if member.hybrid.magazines[member.hybrid.mode] == 0 and phase == 2:
 				buttons |= 8
 				aim = 1.0 if member.hybrid.reserves[member.hybrid.mode] > 0 else 0.0
-			elif phase in [8, 34]:
+			elif phase in [8, 34] and visible_target and distance < range_limit:
+				aim = signf(offset.y) if absf(offset.y) > 26.0 else 0.0
 				buttons |= 2
 	elif absf(offset.x) <= 58 and absf(offset.y) < 45:
 		# Tres pulsaciones separadas; la misma entrada que usa un jugador.

@@ -2,7 +2,16 @@ extends Node2D
 ## Visor de candidatos R8. No cambia Player ni activa arte en partidas.
 const DATA_PATH := "res://assets/r8_modular/manifest.json"
 const PIVOT := Vector2(128, 224)
+static var weapon_paths: Dictionary = {}
 var catalog: Dictionary = {}
+
+static func weapon_texture(id: String) -> Texture2D:
+	if weapon_paths.is_empty():
+		var data = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
+		if data is Dictionary:
+			weapon_paths = data.get("weapons", {})
+	var file: String = weapon_paths.get(id, {}).get("texture", "")
+	return load("res://" + file) as Texture2D if not file.is_empty() else null
 var _textures: Dictionary = {}
 var _body: Texture2D
 var _hands: Texture2D

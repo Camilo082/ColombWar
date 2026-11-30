@@ -69,7 +69,7 @@ static func enable(member: Node) -> void:
 			clips["%s/rifle_dorado/%s" % [fighter_name, clip]] = true
 		for clip: String in ["p_idle", "p_shoot", "p_reload"]:
 			clips["%s/pistola/%s" % [fighter_name, clip]] = true
-		for motion: String in ["idle", "walk", "run", "jump", "fall", "land", "dodge", "slide", "air_attack"]:
+		for motion: String in ["idle", "walk", "run", "jump", "fall", "land", "dodge", "slide", "air_attack", "light_1", "light_2", "light_3", "heavy"]:
 			clips["%s/cuchillo/blanca_%s" % [fighter_name, motion]] = true
 			if motion != "idle":
 				clips["%s/pistola/corta_porte_%s" % [fighter_name, motion]] = true

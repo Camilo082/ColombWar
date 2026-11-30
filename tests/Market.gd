@@ -41,9 +41,19 @@ func _run() -> void:
 		_check(not market.weapon_cards.has(7) and market.weapon_cards.has(4), "Filtro de secundarias")
 		market.arsenal_filter.pressed.emit()
 		_check(market.weapon_cards.keys().all(market._owns_weapon), "Filtro de armas adquiridas")
+		market.arsenal_filter.pressed.emit()
+		_check(market.weapon_cards.keys().all(market._is_equipped), "Filtro de armas equipadas")
 		Campaign.total_points = 40000
 		Campaign.spent = 0
 		Campaign.unlocked_level = 5
+		market.arsenal_filter.pressed.emit()
+		_check(market.filter_index == 5, "Categoría de armas blancas")
+		market.purchase_at = -500
+		market._change_blade("sable")
+		market.purchase_at = -500
+		market._change_blade("sable")
+		Campaign.load_progress()
+		_check(Campaign.owns_blade("sable") and Campaign.equipped_blade == "sable", "Compra, equipo y persistencia del sable")
 		market.arsenal_filter.pressed.emit()
 		market.purchase_at = -500
 		_check(not market.weapon_cards[14].button.disabled, "Tricolor disponible en la armería")

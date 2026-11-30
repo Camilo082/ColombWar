@@ -2303,6 +2303,16 @@
           "loop": false,
           "status": "candidata_revision",
           "source": "R6"
+        },
+        "corta_apunta_diagonal_suelo": {
+          "frames": [
+            "b18"
+          ],
+          "missing": [],
+          "fps": 10,
+          "loop": false,
+          "status": "candidata_revision",
+          "source": "R6"
         }
       },
       "reference_r6": {
@@ -6618,6 +6628,16 @@
           "loop": false,
           "status": "candidata_revision",
           "source": "R7"
+        },
+        "corta_apunta_diagonal_ascenso": {
+          "frames": [
+            "b56"
+          ],
+          "missing": [],
+          "fps": 10,
+          "loop": false,
+          "status": "candidata_revision",
+          "source": "R6"
         }
       },
       "reference_r6": {

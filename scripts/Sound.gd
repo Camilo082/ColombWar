@@ -3,6 +3,13 @@ extends Node
 const CUES := [&"shot", &"shotgun", &"machine", &"launcher", &"explosion", &"impact", &"jump", &"hurt", &"medal", &"health", &"supplies", &"ability", &"melee", &"step", &"land"]
 
 const VARIANTS := {
+	&"echo_cepeda": [&"ability", 1.73, -5.0],
+	&"rifle_precision": [&"shot", 0.79, -1.0],
+	&"rifle_energia": [&"ability", 1.05, -4.0],
+	&"subfusil_rojo": [&"machine", 1.52, -3.0],
+	&"lanzador_verde": [&"launcher", 0.81, -2.5],
+	&"blade_cut": [&"melee", 1.25, -1.5],
+	&"blade_impact": [&"impact", 0.72, -2.0],
 	&"rifle": [&"shot", 1.18, -1.5],
 	&"plasma": [&"ability", 0.58, -2.0],
 	&"plasma_impact": [&"explosion", 1.47, -10.0],

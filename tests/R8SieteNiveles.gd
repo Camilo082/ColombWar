@@ -18,9 +18,10 @@ func run() -> void:
 		for member in crew:
 			ok = ok and member.campaign_hybrid
 		if level > 1:
-			ok = ok and crew[0].hybrid.principal == 1 and crew[0].hybrid.magazines[1] == 3
+			ok = ok and crew[0].hybrid.principal == 1 and crew[0].hybrid.magazines[1] == 3 and crew[0].health == 1
 		print("Nivel ", level, " ", "PASS" if ok else "FAIL")
 		failures += int(not ok)
+		crew[0].health = 1
 		crew[0].hybrid.set_principal(1)
 		crew[0].hybrid.mode = 1
 		crew[0].hybrid.magazines[1] = 3

@@ -49,23 +49,23 @@ func run() -> void:
 			await RenderingServer.frame_post_draw
 			root.get_texture().get_image().save_png("res://Evidencia_R8/ajuste-campana-%d-%d.png" % [aim.x, aim.y])
 		await create_timer(0.65).timeout
-	for index in [1,8,2,9,3]:
+	for index in [1,8,2,9,3,15,16,17,18]:
 		actor.hybrid.set_principal(index)
 		shots.clear()
 		actor.controls.receive(1,0,2,2)
 		await create_timer(0.065).timeout
 		actor.controls.receive(0,0,0,0)
-		check(shots.size() == (3 if index == 1 else 1), "Patrón del arma %d" % index)
+		check(shots.size() == {1: 3, 17: 2}.get(index, 1), "Patrón del arma %d" % index)
 		if index == 3:
 			check(physics_profiles.back().x == 43.0, "El lanzacohetes crea explosión propia")
 		var bridge = actor.get_node("R8VisualBridge")
 		check(bridge._was_active, "Arma modular %d en el disparo" % index)
 		var kit = actor.hybrid.get_script().new()
 		kit.restore(actor.hybrid.snapshot())
-		check(kit.principal == index and kit.magazines[1] == {1: 3, 8: 11, 2: 15, 9: 21, 3: 1}[index], "Guarda arma y munición %d" % index)
+		check(kit.principal == index and kit.magazines[1] == {1: 3, 8: 11, 2: 15, 9: 21, 3: 1, 15: 2, 16: 3, 17: 9, 18: 0}[index], "Guarda arma y munición %d" % index)
 		await create_timer(0.9).timeout
 	actor.hybrid.mode = 2
-	for index in [10,14,12]:
+	for index in [10,14,12,11,13]:
 		actor.hybrid.set_secondary(index)
 		shots.clear()
 		actor.controls.receive(1,0,2,2)
@@ -78,7 +78,19 @@ func run() -> void:
 		check(bridge._was_active, "Secundaria %d con capas modulares" % index)
 		var kit = actor.hybrid.get_script().new()
 		kit.restore(actor.hybrid.snapshot())
-		check(kit.secondary == index and kit.magazines[2] == (4 if index == 10 else 5), "Guarda secundaria %d y cargador" % index)
+		check(kit.secondary == index and kit.magazines[2] == {10: 4, 14: 5, 12: 5, 11: 4, 13: 3}[index], "Guarda secundaria %d y cargador" % index)
 		await create_timer(0.7).timeout
+	actor.hybrid.set_blade("sable")
+	actor.hybrid.mode = 3
+	actor.controls.receive(0,0,2,2)
+	await create_timer(0.04).timeout
+	actor.controls.receive(0,0,0,0)
+	var blade_bridge = actor.get_node("R8VisualBridge")
+	blade_bridge.sync_pose()
+	check(blade_bridge._last_pose.size() > 3 and blade_bridge._last_pose[3] == "sable", "Sable usa sprite independiente durante el golpe")
+	check(actor.duel_attack_left > 0.0 and actor.weapon_title() == "SABLE", "Sable equipa la ranura blanca")
+	var saved_magazine: int = actor.hybrid.magazines[2]
+	actor._respawn(1)
+	check(actor.hybrid.blade == "sable" and actor.hybrid.secondary == 13 and actor.hybrid.magazines[2] == saved_magazine and actor.health == 1, "Reaparición de campaña conserva equipo, cargador y salud indicada")
 	print("R8_CAMPANA_FAILS ",fails)
 	quit(int(fails>0))

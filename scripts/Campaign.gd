@@ -50,6 +50,7 @@ var pending_resume: Dictionary = {}
 var starter_armory := false
 var equipped_primary: StringName
 var equipped_secondary: StringName
+var equipped_blade := "cuchillo"
 var level_entries: Dictionary = {}
 var next_stage_unlocked: bool = false
 var plaza_intro_seen := false
@@ -124,6 +125,7 @@ func _apply_slot(config: ConfigFile) -> void:
 	inventory = _dict(config, "inventory")
 	equipped_primary = StringName(str(config.get_value("market", "equipped_primary", "")))
 	equipped_secondary = StringName(str(config.get_value("market", "equipped_secondary", "")))
+	equipped_blade = str(config.get_value("market", "equipped_blade", "cuchillo"))
 	receipts = _dict(config, "receipts")
 	records = _dict(config, "records")
 	circuit = _dict(config,"circuit")
@@ -662,6 +664,7 @@ func _slot_config() -> ConfigFile:
 	config.set_value("progress", "starter_armory", starter_armory)
 	config.set_value("market", "equipped_primary", str(equipped_primary))
 	config.set_value("market", "equipped_secondary", str(equipped_secondary))
+	config.set_value("market", "equipped_blade", equipped_blade)
 	config.set_value("progress", "profile", last_profile)
 	config.set_value("options", "difficulty", difficulty)
 	for pair in [["points",total_points],["spent",spent],["inventory",inventory],["records",records],["circuit",circuit],["trophy_runs",trophy_runs],["achievements",achievements],["receipts",receipts]]:
@@ -791,6 +794,36 @@ func equip_secondary(index: int) -> bool:
 func equipped_secondary_index() -> int:
 	var index := WeaponCatalog.secondary_index(equipped_secondary)
 	return index if owns_secondary(index) else -1
+
+
+func owns_blade(id: String) -> bool:
+	return id == "cuchillo" or rank("arma/" + id) > 0
+
+func purchase_blade(id: String) -> bool:
+	var blades := preload("res://scripts/HybridLoadout.gd").BLADES
+	if not blades.has(id) or owns_blade(id) or LanSession.playing:
+		return false
+	var cost: int = blades[id][4]
+	if credits() < cost:
+		return false
+	var key := "arma/" + id
+	inventory[key] = 1
+	spent += cost
+	if _save_progress():
+		return true
+	inventory.erase(key)
+	spent -= cost
+	return false
+
+func equip_blade(id: String) -> bool:
+	if not preload("res://scripts/HybridLoadout.gd").BLADES.has(id) or not owns_blade(id) or LanSession.playing:
+		return false
+	var previous := equipped_blade
+	equipped_blade = id
+	if _save_progress():
+		return true
+	equipped_blade = previous
+	return false
 
 
 func consume(item: String) -> bool:

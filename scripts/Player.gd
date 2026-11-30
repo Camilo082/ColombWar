@@ -134,6 +134,8 @@ var burst_delay: float = 0.0
 var stomp_pending: bool = false
 var coop: bool = false
 const CharacterSpecialAdapterScript := preload("res://scripts/CharacterSpecialAdapter.gd")
+var echo_left := 0.0
+var echo_center := Vector2.ZERO
 var energy_counter_left := 0.0
 var resonance_pulses := 0
 var resonance_delay := 0.0
@@ -548,6 +550,7 @@ func _play_action(animation: StringName) -> void:
 		animation = &"r_land"
 	if sprite.sprite_frames.has_animation(animation):
 		sprite.stop()
+		sprite.speed_scale = 1.0
 		sprite.play(animation)
 
 
@@ -569,6 +572,7 @@ func _play_movement_animation() -> void:
 		elif hybrid.mode == HybridLoadout.SECONDARY and animation == &"idle":
 			animation = &"p_idle"
 	if sprite.animation != animation or not sprite.is_playing():
+		sprite.speed_scale = 1.0
 		sprite.play(animation)
 
 
@@ -724,6 +728,7 @@ func resume_at_checkpoint(remaining_health: int) -> void:
 
 
 func _respawn(remaining_health: int) -> void:
+	echo_left = 0.0
 	energy_counter_left = 0.0
 	resonance_pulses = 0
 	ultimate_pulses = 0
@@ -742,7 +747,7 @@ func _respawn(remaining_health: int) -> void:
 		duel_buffer_left = 0.0
 		duel_stun_left = 0.0
 		duel_hit_pause = 0.0
-		hybrid = HybridLoadout.new()
+		hybrid.reset_after_respawn(duel)
 		hybrid_shot_left = 0.0
 		duel_combo_display = 0
 		duel_combo_display_left = 0.0
@@ -1165,7 +1170,7 @@ func weapon_title() -> String:
 func weapon_texture() -> Texture2D:
 	if campaign_hybrid:
 		if hybrid.mode == HybridLoadout.BLADE:
-			return preload("res://assets/r8_modular/weapons/blancas/cuchillo.png")
+			return preload("res://scripts/R8ModularArt.gd").weapon_texture(hybrid.blade)
 		if hybrid.armed():
 			return HybridLoadout.ICONS[hybrid.spec(hybrid.mode).id]
 		return null
@@ -1327,7 +1332,11 @@ func _tick_duel_attack(delta: float) -> void:
 				sprite.stop()
 	if duel_stun_left > 0.0 or duel_attack_left > 0.0 or duel_damage_locked:
 		return
-	if hybrid.reload_left > 0.0 or hybrid_shot_left > 0.0:
+	if hybrid.reload_left > 0.0:
+		if not _priority_pose():
+			_sync_hybrid_reload_pose()
+		return
+	if hybrid_shot_left > 0.0:
 		return
 	if guarding or maneuver_left > 0.0:
 		if not _priority_pose():
@@ -1377,9 +1386,24 @@ func _tick_hybrid(delta: float) -> void:
 
 
 func _begin_hybrid_reload() -> void:
-	if hybrid.start_reload() and is_on_floor():
-		var clip := &"r_reload" if hybrid.mode == HybridLoadout.PRIMARY else &"p_reload"
-		_play_action(clip)
+	if hybrid.start_reload():
+		_sync_hybrid_reload_pose()
+
+
+func _sync_hybrid_reload_pose() -> void:
+	if not is_on_floor():
+		_play_movement_animation()
+		return
+	var clip := &"r_reload" if hybrid.mode == HybridLoadout.PRIMARY else &"p_reload"
+	if sprite.animation == clip or not sprite.sprite_frames.has_animation(clip):
+		return
+	var frames := sprite.sprite_frames.get_frame_count(clip)
+	var duration: float = hybrid.spec(hybrid.mode).reload
+	var remaining := clampf(hybrid.reload_left / duration, 0.0, 1.0)
+	var phase := minf(float(frames) * (1.0 - remaining), float(frames) - 0.001)
+	_play_action(clip)
+	sprite.speed_scale = float(frames) / (duration * sprite.sprite_frames.get_animation_speed(clip))
+	sprite.set_frame_and_progress(floori(phase), fposmod(phase, 1.0))
 
 
 func _try_hybrid_fire() -> void:
@@ -1404,12 +1428,12 @@ func _try_hybrid_fire() -> void:
 	if is_on_floor() and data.id != WeaponCatalog.SUBFUSIL:
 		velocity.x = 0.0
 	var bridge := get_node_or_null("R8VisualBridge")
-	var origin := DuelMasterArt.muzzle_global(self, clip)
 	if bridge:
 		bridge.sync_pose()
-		if bridge._was_active:
-			var barrel: Vector2 = data.get("barrel", Vector2(350, 45) if hybrid.mode == HybridLoadout.PRIMARY else Vector2(181, 28))
-			origin = bridge.art.weapon_point(barrel)
+	var origin := DuelMasterArt.muzzle_global(self, clip)
+	if bridge and bridge._was_active:
+		var barrel: Vector2 = data.get("barrel", Vector2(350, 45) if hybrid.mode == HybridLoadout.PRIMARY else Vector2(181, 28))
+		origin = bridge.art.weapon_point(barrel)
 	var body_origin := global_position + Vector2(0, -8)
 	if direction.y != 0 and not (bridge and bridge._was_active and hybrid.mode == HybridLoadout.SECONDARY):
 		origin = body_origin + direction * 21.0
@@ -1427,6 +1451,8 @@ func _try_hybrid_fire() -> void:
 		shot.damage_scale = data.damage
 		shot.pierce_left = data.get("pierce", 0)
 		shot.slow_seconds = data.get("slow", 0.0)
+		shot.chain_jumps = data.get("chain", 0)
+		shot.plasma_impact = data.get("plasma", false)
 		shot.explosive_radius = data.get("explosive", 0.0)
 		shot.volley = volley
 		shot.weapon_ink = data.get("ink", Color("#ffd099") if data.id == 1 else Color("#efcf95"))
@@ -1470,9 +1496,13 @@ func _start_duel_attack(kind: int) -> void:
 	var light := duel_attack_kind == 1
 	duel_strike_left = 0.075 if light else 0.14 if duel_attack_kind == 2 else 0.10
 	duel_attack_left = 0.25 if light else 0.44 if duel_attack_kind == 2 else 0.37
+	if hybrid.mode != HybridLoadout.HANDS:
+		var duration: float = hybrid.blade_spec()[3]
+		duel_attack_left *= duration
+		duel_strike_left *= duration
 	melee_left = duel_attack_left
 	var requested_clip := DuelMasterArt.strike_clip(duel_attack_kind, duel_attack_step)
-	if hybrid.mode != HybridLoadout.HANDS:
+	if hybrid.mode != HybridLoadout.HANDS and hybrid.blade == HybridLoadout.KNIFE:
 		match duel_attack_kind:
 			3: requested_clip = &"knife_air"
 			2: requested_clip = &"knife_heavy"
@@ -1490,6 +1520,11 @@ func _resolve_duel_strike() -> void:
 	if kind == 0 or health <= 0 or duel_damage_locked:
 		return
 	var reach := 66.0 if kind == 2 or kind == 5 else 50.0
+	var edge_power := 1.0
+	if hybrid.mode != HybridLoadout.HANDS:
+		var blade: Array = hybrid.blade_spec()
+		reach += float(blade[1])
+		edge_power = float(blade[2])
 	var aim_y := -25.0 if kind == 4 else 14.0 if kind == 3 else -6.0
 	if kind == 2 and duel_attack_aim > 0.5:
 		aim_y = 17.0
@@ -1509,7 +1544,7 @@ func _resolve_duel_strike() -> void:
 	var landed := false
 	var target_slot := -1
 	if campaign_hybrid:
-		landed = CombatArea.damage(get_world_2d().direct_space_state, at, reach * 0.5, profile.power + int(kind != 1), excluded) > 0
+		landed = CombatArea.damage(get_world_2d().direct_space_state, at, reach * 0.5, profile.power + int(kind != 1), excluded, -1, edge_power, true) > 0
 	for rival in rivals:
 		var ray := PhysicsRayQueryParameters2D.create(global_position, rival.global_position, 1, excluded)
 		if not get_world_2d().direct_space_state.intersect_ray(ray).is_empty():
@@ -1518,6 +1553,7 @@ func _resolve_duel_strike() -> void:
 			kind = 1
 			duel_attack_step = 1
 		var amount := 0.4 if kind == 1 and duel_attack_step == 1 else 0.6 if kind == 1 else 0.8 if kind == 3 or kind == 4 else 1.0
+		amount *= edge_power
 		if firmes_left > 0.0:
 			amount *= 1.20
 		landed = rival.apply_rival_hit(player_slot, 1, true, amount, kind)
@@ -1542,7 +1578,10 @@ func _resolve_duel_strike() -> void:
 	if landed:
 		duel_hit_pause = 0.025 if kind == 1 else 0.045
 	CombatEffect.burst(get_parent(), at, profile.accent if kind != 1 else Color("#fff2cd"), 10 if landed else 3, 28.0 if kind != 1 else 16.0, landed)
-	Sound.play(&"heavy_melee" if kind != 1 else &"melee")
+	var cue: StringName = &"heavy_melee" if kind != 1 else &"melee"
+	if hybrid.mode != HybridLoadout.HANDS and hybrid.blade != HybridLoadout.KNIFE:
+		cue = &"blade_impact" if hybrid.blade in ["garrote", "baston", "hacha_madera", "hacha_roja", "martillo", "mangual"] else &"blade_cut"
+	Sound.play(cue)
 
 
 func _melee() -> void:
@@ -1633,7 +1672,9 @@ func activate_ability() -> void:
 			$Shield.show()
 			_play_action(&"special")
 		6:
-			_blast(global_position + Vector2(62.0 * facing, 0.0), 49.0, 1, profile.accent)
+			echo_center = global_position + Vector2(74.0 * facing, 0.0)
+			echo_left = 0.28
+			CombatEffect.burst(get_parent(), echo_center, profile.accent, 10, 34.0)
 			_play_action(&"special")
 
 
@@ -1654,17 +1695,23 @@ func _activate_ultimate() -> bool:
 		velocity.y = -190.0
 	elif profile_index == 0:
 		firmes_left = FIRMES_DURATION
-	ultimate_pulses = 3 if profile_index in [2, 5] else 1
+	ultimate_pulses = 3 if profile_index in [1, 2, 5] else 1
 	ultimate_delay = 0.72 if profile_index == 4 else 0.16
 	CombatEffect.burst(get_parent(), global_position, profile.accent, 12, 42.0)
 	if profile_index == 1:
-		CharacterSpecialAdapterScript.wave_from(self)
+		bastion_center = global_position
+		CharacterSpecialAdapterScript.wave_at(self, bastion_center, 125.0, 1.25, true)
 	_play_action(&"ultimate" if sprite.sprite_frames.has_animation(&"ultimate") else &"special")
 	Sound.play({4: &"ultimate_duque", 5: &"ultimate_cepeda"}.get(profile_index, &"ability"))
 	return true
 
 
 func _tick_ability(delta: float) -> void:
+	if echo_left > 0.0:
+		echo_left = maxf(0.0, echo_left - delta)
+		if echo_left <= 0.0:
+			_blast(echo_center, 52.0, 1, profile.accent)
+			Sound.play(&"echo_cepeda")
 	energy_counter_left = maxf(0.0, energy_counter_left - delta)
 	if resonance_pulses > 0:
 		resonance_delay -= delta
@@ -1679,8 +1726,10 @@ func _tick_ability(delta: float) -> void:
 			ultimate_pulses -= 1
 			ultimate_delay = 0.33
 			var reach := 48.0 if profile_index in [2, 4] else 76.0
-			var center := bastion_center if profile_index == 4 else global_position + Vector2(facing * reach, 0)
-			_blast(center, reach, 1 if profile_index in [2, 5] else 2, profile.accent)
+			var center := bastion_center if profile_index in [1, 4] else global_position + Vector2(facing * reach, 0)
+			if profile_index == 1:
+				CharacterSpecialAdapterScript.wave_at(self, center, reach + 30.0, 0.8, true)
+			_blast(center, reach, 1 if profile_index in [1, 2, 5] else 2, profile.accent)
 	if firmes_left > 0.0:
 		firmes_left = maxf(0.0, firmes_left - delta)
 		if firmes_left == 0.0:

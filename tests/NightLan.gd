@@ -8,11 +8,12 @@ func run() -> void:
 	var tree := get_tree()
 	tree.current_scene = null
 	var server := "host" in OS.get_cmdline_user_args()
+	var port := int(OS.get_environment("R8_LAN_PORT")) if OS.has_environment("R8_LAN_PORT") else 24689
 	var versus := "versus" in OS.get_cmdline_user_args()
 	var action := "move_left" if versus else "move_right"
 	var code := "Sala-ensayo-472" if "private" in OS.get_cmdline_user_args() else ""
 	if server:
-		LanSession.host(24689, code)
+		LanSession.host(port, code)
 		LanSession.set_choice(4, true)
 		for tick in 540:
 			if LanSession.can_start():
@@ -27,7 +28,7 @@ func run() -> void:
 		else:
 			LanSession.start()
 	else:
-		LanSession.join("127.0.0.1", 24689, code)
+		LanSession.join("127.0.0.1", port, code)
 		for tick in 540:
 			if LanSession.roster.has(multiplayer.get_unique_id()):
 				break
@@ -61,12 +62,32 @@ func run() -> void:
 			tree.quit(1)
 			return
 		print("R8_LAN_EQUIPO_OK ", "host" if server else "client")
+	if "arsenal" in OS.get_cmdline_user_args():
+		var first = stage.crew[0]
+		if server:
+			first.hybrid.set_principal(15)
+			first.hybrid.set_secondary(13)
+			first.hybrid.set_blade("sable")
+			first.hybrid.mode = 3
+			first.hybrid.magazines[1] = 2
+		var synced_arsenal := false
+		for tick in 150:
+			await tree.physics_frame
+			if first.hybrid.principal == 15 and first.hybrid.secondary == 13 and first.hybrid.blade == "sable" and first.hybrid.mode == 3 and first.hybrid.magazines[1] == 2:
+				synced_arsenal = true
+				break
+		if not synced_arsenal:
+			push_error("Faltó sincronizar las tres ranuras de armas")
+			tree.quit(1)
+			return
+		print("R8_LAN_ARSENAL_OK ", "host" if server else "client")
 	if "aire" in OS.get_cmdline_user_args():
 		var first = stage.crew[0]
 		if server:
 			await tree.create_timer(1.55).timeout
 			first.position.y -= 92
 			first.velocity = Vector2(0, -190)
+			first.hybrid.set_secondary(7)
 			first.hybrid.mode = 2
 			Input.action_press(&"aim_up")
 			Input.action_press(&"shoot")
@@ -76,6 +97,8 @@ func run() -> void:
 		var synced_air := false
 		for tick in 180:
 			await tree.physics_frame
+			if not is_instance_valid(first):
+				break
 			if first.hybrid.mode == 2 and first.hybrid.magazines[2] == 7 and first.shot_direction.y < -0.9:
 				synced_air = true
 				break

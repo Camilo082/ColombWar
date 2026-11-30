@@ -68,6 +68,13 @@ func run() -> void:
 			await RenderingServer.frame_post_draw
 			root.get_texture().get_image().save_png("res://Evidencia_R8/%d-cuchillo.png" % id)
 		await create_timer(0.7).timeout
+		if id == 5:
+			b.global_position = a.global_position + Vector2(142, 0)
+			await tap(a,4)
+			check(a.echo_left > 0 and a.echo_center != a.global_position, "Réplica de Cepeda prepara un impacto retardado")
+			await create_timer(0.96).timeout
+			check(a.echo_left == 0.0, "La réplica de Cepeda se resuelve una sola vez")
+			a.ability_left = 0
 		if id == 1:
 			b.global_position = a.global_position + Vector2(88, 0)
 			b.velocity = Vector2.ZERO

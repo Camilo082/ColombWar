@@ -26,7 +26,7 @@ var panel: PanelContainer
 var scroll: ScrollContainer
 var arsenal_filter: Button
 var filter_index := 0
-const FILTERS := ["Todas", "Principales", "Secundarias", "Adquiridas"]
+const FILTERS := ["Todas", "Principales", "Secundarias", "Adquiridas", "Equipadas", "Armas blancas"]
 var grid: GridContainer
 var balance: Label
 var history: Label
@@ -218,16 +218,31 @@ func _show_page(tab: String) -> void:
 			_stat("Nivel %d · Récord" % level, str(Campaign.records[level]))
 	elif page == "Armas":
 		for index: int in WeaponCatalog.MARKET_PRIMARY + WeaponCatalog.MARKET_SECONDARY:
+			if filter_index == 5:
+				continue
 			if filter_index == 1 and index not in WeaponCatalog.MARKET_PRIMARY:
 				continue
 			if filter_index == 2 and index not in WeaponCatalog.MARKET_SECONDARY:
 				continue
 			if filter_index == 3 and not _owns_weapon(index):
 				continue
+			if filter_index == 4 and not _is_equipped(index):
+				continue
 			_weapon_card(index)
+		if filter_index in [3, 4, 5]:
+			for id: String in Kit.BLADES:
+				if filter_index == 3 and not Campaign.owns_blade(id):
+					continue
+				if filter_index == 4 and id != Campaign.equipped_blade:
+					continue
+				_blade_card(id)
 	else:
 		if page == "Inventario" and (Campaign.starter_armory or Campaign.equipped_primary_index() >= 0 or Campaign.equipped_secondary_index() >= 0 or WeaponCatalog.MARKET_SECONDARY.any(Campaign.owns_secondary)):
 			_loadout_comparison()
+		if page == "Inventario":
+			for blade_id: String in Kit.BLADES:
+				if blade_id != Kit.KNIFE and Campaign.owns_blade(blade_id):
+					_blade_card(blade_id, false)
 		for index in GOODS.size():
 			_product(GOODS.keys()[index], index, page == "Mercado")
 	_refresh()
@@ -302,6 +317,42 @@ func _product(item: String, index: int, can_buy: bool) -> void:
 	cards[item] = {"frame": content.get_parent(), "rank": rank, "price": price, "segments": segments, "state": availability}
 
 
+func _blade_card(id: String, actionable := true) -> void:
+	var data: Array = Kit.BLADES[id]
+	var content := _card()
+	_label(content, data[0], 16, GOLD)
+	var icon := TextureRect.new()
+	icon.texture = ModularArt.weapon_texture(id)
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	icon.custom_minimum_size.y = 88
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	content.add_child(icon)
+	_label(content, "+%d alcance · ×%.2f impacto · ×%.2f duración" % [data[1], data[2], data[3]], 13, MUTED, true).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var owned := Campaign.owns_blade(id)
+	var equipped := Campaign.equipped_blade == id
+	if not actionable:
+		_label(content, "Equipada" if equipped else "Adquirida", 13, MINT, true)
+		return
+	var cost: int = data[4]
+	var button := _action(content, "Equipada" if equipped else ("Equipar" if owned else "Comprar · %d cr." % cost), Action.Symbol.CONFIRM, _change_blade.bind(id))
+	button.disabled = equipped or LanSession.playing or (not owned and Campaign.credits() < cost)
+
+func _change_blade(id: String) -> void:
+	if closing or page != "Armas" or Time.get_ticks_msec() - purchase_at < 450:
+		return
+	var owned := Campaign.owns_blade(id)
+	var success := Campaign.equip_blade(id) if owned else Campaign.purchase_blade(id)
+	if success:
+		purchase_at = Time.get_ticks_msec()
+		Sound.play(&"supplies")
+		_show_page("Armas")
+		arsenal_filter.grab_focus()
+		_feedback("Arma blanca equipada." if owned else "Arma blanca adquirida.", MINT)
+	else:
+		_feedback("No se pudo guardar la operación.", WARNING)
+
+
 func _weapon_card(index: int) -> void:
 	var definition := WeaponCatalog.ENTRIES[index]
 	var content := _card()
@@ -316,6 +367,11 @@ func _weapon_card(index: int) -> void:
 	content.add_child(preview)
 	_add_equipped_preview(content, index)
 
+	var loadout := Kit.catalog_spec(index)
+	if not loadout.is_empty():
+		var caption := "Secundaria" if Kit.slot_for_catalog(index) == Kit.SECONDARY else "Principal"
+		var motion := "Automática" if loadout.get("automatic", false) else "Disparo por pulsación"
+		_label(content, "%s · %s" % [caption, motion], 12, MINT, true)
 	var detail := _label(content, _weapon_stats(index), 13, MUTED, true)
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var state := _label(content, "", 13, MINT, true)
@@ -325,16 +381,19 @@ func _weapon_card(index: int) -> void:
 	weapon_cards[index] = {"state": state, "button": button}
 
 
+func _is_equipped(index: int) -> bool:
+	var primary := Campaign.equipped_primary_index()
+	if primary < 0 and Campaign.starter_armory:
+		primary = WeaponCatalog.PISTOL
+	return index == primary or index == Campaign.equipped_secondary_index()
+
 func _refresh_weapons(balance_available: int) -> void:
-	var equipped := Campaign.equipped_primary_index()
-	if equipped < 0 and Campaign.starter_armory:
-		equipped = WeaponCatalog.PISTOL
 	for index: int in weapon_cards:
 		var card: Dictionary = weapon_cards[index]
 		var owned := _owns_weapon(index)
 		var price: int = WeaponCatalog.PRICES.get(index, 0)
 		var required: int = WeaponCatalog.REQUIRED_LEVEL.get(index, 1)
-		var selected := index == equipped or index == Campaign.equipped_secondary_index()
+		var selected := _is_equipped(index)
 		var supported := Kit.slot_for_catalog(index) != Kit.HANDS
 		var locked := not owned and not Campaign.weapon_available(index)
 		var button: Button = card.button
