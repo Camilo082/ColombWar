@@ -729,3 +729,31 @@ Godot 4.7.2 completó los siete recorridos automatizados con enemigos activos y 
 Pasaron las pruebas de daño, cámara, guardado, objetivos, progresión con equipo y sincronización LAN local. Se verificó el arranque de Windows x64 en `Entrega_R9_Arte_Cierre` y la carga de las siete escenas desde el PCK. Las capturas están en `Evidencia_R9_Arte_Cierre`.
 
 Al migrar una partida anterior se conserva el equipo y se reubica al jugador en un punto equivalente. Los enemigos, objetos y progreso de objetivos del trazado anterior se reinician al entrar en el trazado nuevo.
+
+## R9 Enemigos y dirección de color
+
+Los siete escenarios usan sus recursos de Arte Cierre con gradación por capas, guiada por las referencias regionales. Los fondos bajaron de intensidad y los bordes transitables conservan el contraste. Se verificó que la geometría y la extensión de los recorridos coinciden con Arte Cierre.
+
+Se sustituyeron los 119 enemigos de ruta por cuatro clases originales y los siete jefes por encuentros nuevos. Se corrigieron las apariciones de jefes como enemigos comunes y la altura inicial de los enemigos respecto del terreno. La tarjeta de entrada usa el paisaje y el nombre de cada región. El HUD separa vida y reservas, muestra las teclas configuradas y ofrece indicaciones de equipo y recarga.
+
+Godot validó apoyo en el terreno, detección de jugadores, ataques, cierre de cada encuentro, daño, cámara, guardado y progresión. Los recorridos completos de El Congreso y Bogotham duraron 205,22 s y 217,10 s de juego efectivo con mejoras del mercado. Se revisaron 21 capturas de campaña en `Evidencia_R9_Oleadas`. Arrancó la exportación Windows x64 y se cargaron las siete escenas de su PCK.
+
+## R9 Arte Pintado
+
+Se instalaron las siete escenas canónicas y se conservaron los 21 PNG originales. Cada nivel usa tres pinturas completas a escala uniforme de 1,5. Se trasladaron los 119 enemigos, los siete jefes, las recompensas y los puntos de control a las rutas dibujadas. Se ajustaron las superficies de Estación y Bogotham sobre las escaleras, puentes y pasarelas de sus pinturas.
+
+Pasaron la prueba estructural, los siete recorridos de geometría y cámara, los cambios de sector en cooperativo local, la reanudación, el daño y la progresión con equipo. Se completaron siete partidas automatizadas con enemigos activos y jefes derrotados. Se usaron mejoras y vidas del mercado.
+
+| Nivel | Tiempo de partida | Juego efectivo |
+| --- | ---: | ---: |
+| El Congreso | 120,12 s | 97,03 s |
+| Plaza y Estación | 145,37 s | 117,25 s |
+| Medayork | 115,85 s | 96,57 s |
+| Bogotham | 205,40 s | 173,97 s |
+| El Caribe de los Discursos | 152,23 s | 125,88 s |
+| El Reino del Café | 112,20 s | 95,42 s |
+| La Ley del Llano | 124,77 s | 104,03 s |
+
+Cinco niveles quedaron por debajo de 120 segundos efectivos en estas partidas. Las capturas de los 21 sectores se guardaron en `Evidencia_R9_Arte_Pintado`. La migración conserva el equipo y lleva los guardados anteriores al punto correspondiente del trazado nuevo y reinicia el estado de los encuentros de la ruta anterior.
+
+La compilación Windows x64 de Entrega_R9_Arte_Pintado arrancó correctamente. Se comprobaron en su PCK las siete escenas canónicas, las posiciones revisadas de suministros y controles, los 21 PNG idénticos píxel a píxel y la exclusión de assets/levels/r9_extensos/.

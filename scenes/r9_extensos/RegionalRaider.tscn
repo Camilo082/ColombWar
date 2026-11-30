@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Enemy.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/r9_extensos/RegionalRaider.gd" id="logic"]
+
+[node name="RegionalRaider" instance=ExtResource("base")]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("logic")
+settle_on_terrain = true
+terrain_support_mask = 1
+patrol_limit = 484.0
+chase_speed_scale = 1.55
+reaction_time = 0.12
+lose_target_delay = 1.20
+
+[node name="Sprite" parent="." index="1"]
+scale = Vector2(1.55, 1.55)

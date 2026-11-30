@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Boss.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/r9_extensos/RegionalBoss.gd" id="logic"]
+
+[node name="RegionalBoss" instance=ExtResource("base")]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("logic")
+
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(0, -22)
+
+[node name="Sprite" parent="." index="1"]
+position = Vector2(0, -23)
+scale = Vector2(2.8, 2.8)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Contact" parent="." index="3"]
+position = Vector2(0, -22)

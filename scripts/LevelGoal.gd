@@ -8,6 +8,7 @@ signal menu_requested
 const SideMission = preload("res://scripts/SideMission.gd")
 const Player = preload("res://scripts/Player.gd")
 const Action := preload("res://scripts/ui/ArcadeButton.gd")
+const CampaignRegions = preload("res://scripts/r9_extensos/Regions.gd")
 
 @export var final_stage: bool = false
 @export var next_stage_available: bool = false
@@ -75,8 +76,8 @@ func _on_menu_pressed() -> void:
 
 
 func show_results(level: int, score: int, enemies_defeated: int) -> void:
-	$Overlay/Message.text = "Nivel %d completado" % level
-	results.text = "Puntos %d · Enemigos eliminados %d" % [score, enemies_defeated]
+	$Overlay/Message.text = "Ruta asegurada"
+	results.text = "%s\n%d puntos · %d rivales abatidos" % [CampaignRegions.TITLES[level - 1], score, enemies_defeated]
 	if final_stage and not next_stage_available and not final_note.is_empty():
 		results.text += "\n" + final_note
 

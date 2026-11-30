@@ -92,9 +92,9 @@ func _ready() -> void:
 	level_goal.completed.connect(_on_level_completed)
 	if finish_enemy != null:
 		level_goal.monitoring = false
-	mission_label.text = "Objetivo: " + mission_text
+	mission_label.text = mission_text
 	if finish_enemy != null and arena_entry_x < 0.0:
-		mission_label.text = "Objetivo: " + arena_objective
+		mission_label.text = arena_objective
 	_update_score()
 	_update_lives()
 
@@ -227,7 +227,7 @@ func _process(delta: float) -> void:
 		for member in crew:
 			if member.position.x >= arena_entry_x:
 				arena_reached = true
-				mission_label.text = "Objetivo: " + arena_objective
+				mission_label.text = arena_objective
 				if not exit_guards.is_empty():
 					_update_exit_access()
 				break
@@ -283,7 +283,7 @@ func _update_exit_access() -> void:
 	level_goal.set_deferred("monitoring", true)
 	level_goal.get_node("Flag").modulate = Color.WHITE
 	if arena_reached:
-		mission_label.text = "Objetivo: Alcanza la salida del recinto"
+		mission_label.text = "Alcanza la salida del recinto"
 
 
 func _on_pickup_collected(pickup: Node) -> void:
@@ -324,15 +324,15 @@ func _add_score(points: int) -> void:
 
 
 func _update_score() -> void:
-	score_label.text = "Puntos: %d" % score
+	score_label.text = "%d puntos" % score
 
 
 func _update_lives() -> void:
-	lives_label.text = "Vidas: %d" % lives
+	lives_label.text = "%d vidas" % lives
 
 
 func _update_grenades(count: int) -> void:
-	grenade_label.text = "Granadas [G]: %d" % count
+	grenade_label.text = "%d granadas" % count
 
 
 func _reset_combo() -> void:
@@ -373,7 +373,7 @@ func _on_level_completed() -> void:
 		_reward("flawless",2000)
 	if not LanSession.playing:
 		Campaign.complete_level(level_number, score, _run_stats())
-	mission_label.text = "Objetivo completado"
+	mission_label.text = "Ruta asegurada"
 	_reset_combo()
 	$StageHUD/AmmoStatus.hide()
 	level_goal.show_results(level_number, score, enemies_defeated)

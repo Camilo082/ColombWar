@@ -36,14 +36,14 @@ func toggle_pause() -> void:
 	if state == State.DEFEATED:
 		return
 	if state == State.PLAYING:
-		_open(State.PAUSED, "Pausa", "Continuar")
+		_open(State.PAUSED, "Marcha en pausa", "Volver al recorrido")
 	else:
 		_close()
 
 
 func show_defeat() -> void:
 	Sound.play_music(&"game_over")
-	_open(State.DEFEATED, "Misión fallida", "Reiniciar nivel")
+	_open(State.DEFEATED, "Se agotaron las vidas", "Reintentar la ruta")
 
 
 func _open(next_state: State, heading: String, primary_text: String) -> void:

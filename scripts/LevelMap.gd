@@ -1,10 +1,11 @@
 extends Control
 
 const ArcadeStyle = preload("res://scripts/ArcadeMenuStyle.gd")
-const TITLES := ["El Congreso", "Plaza y Estación", "Medayork", "Bogotham", "El Caribe de los Discursos", "El Reino del Café", "La Ley del Llano"]
+const CampaignRegions = preload("res://scripts/r9_extensos/Regions.gd")
+const TITLES := CampaignRegions.TITLES
 const SHORT := ["Congreso", "Plaza", "Medayork", "Bogotham", "Caribe", "Café", "Llano"]
 const REGIONS := ["BOGOTÁ / CAPITAL ANDINA", "TUNJA / CORREDOR ANDINO", "MEDELLÍN / LADERAS DE ANTIOQUIA", "BOGOTÁ / CENTRO Y CERROS ORIENTALES", "CARTAGENA / COSTA CARIBE", "SALENTO / QUINDÍO", "YOPAL Y AGUAZUL / CASANARE"]
-const OBJECTIVES := ["Cruza el Congreso y derrota a Doctor Promesas.", "Llega a la estación y detén al Capataz Mecánico.", "Cruza la ladera y derrota al Senador Eterno en la Torre del Valle.", "Cruza el centro de Bogotá y enfrenta al Gran Manipulador en el santuario.", "Cruza el puerto y vence a Polo Polo en la Plaza del Discurso.", "Cruza el Cocora y detén el Molino de la Cumbre.", "Cruza el Cravo Sur y detén al Custodio del Pozo."]
+const OBJECTIVES := CampaignRegions.BRIEFS
 const REWARDS := ["Desbloquea Plaza y Estación.", "Desbloquea Medayork.", "Desbloquea Bogotham.", "Desbloquea El Caribe de los Discursos.", "15.000 puntos, acceso al cañón de energía y al Reino del Café.", "7.500 puntos y acceso a La Ley del Llano.", "7.500 puntos y registro de paso al Pacífico."]
 const DIFFICULTIES := ["Normal", "Difícil", "Arcade extremo"]
 const ART := [

@@ -595,7 +595,7 @@ func _load_level(level: int, snapshot: Dictionary, resume: Dictionary = {}) -> v
 	var tree := get_tree()
 	var was_paused := tree.paused
 	tree.paused = true
-	var overlay := _loading_overlay(level)
+	var overlay = _loading_overlay(level, not resume.is_empty())
 	await tree.process_frame
 	await tree.process_frame
 	var status := tree.change_scene_to_file(target)
@@ -611,26 +611,14 @@ func _load_level(level: int, snapshot: Dictionary, resume: Dictionary = {}) -> v
 	else:
 		push_error("No se pudo cargar %s: %s" % [target, error_string(status)])
 		tree.paused = was_paused
-	overlay.queue_free()
+	overlay.dismiss(status != OK or DisplayPreferences.values.skip_cinematics)
 	loading = false
 
 
-func _loading_overlay(level: int) -> CanvasLayer:
-	var overlay := CanvasLayer.new()
-	overlay.layer = 20
+func _loading_overlay(level: int, resuming := false) -> CanvasLayer:
+	var overlay := preload("res://scripts/r9_extensos/MissionEntry.gd").new()
 	add_child(overlay)
-	var backdrop := ColorRect.new()
-	backdrop.color = Color(0.054, 0.091, 0.14)
-	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	overlay.add_child(backdrop)
-	var title := Label.new()
-	title.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	title.text = "Cargando nivel %d…" % level
-	title.add_theme_font_size_override("font_size", 34)
-	title.add_theme_color_override("font_color", Color(0.94, 0.77, 0.52))
-	backdrop.add_child(title)
+	overlay.present(level, resuming)
 	return overlay
 
 

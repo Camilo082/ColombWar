@@ -43,7 +43,7 @@ func check_weapon(enemy_scene: PackedScene, player: Node2D, weapon: int, slot: i
 	var hits: int = player.shots_hit
 	var airborne_shots := 0
 	for attempt in 4:
-		player.position = Vector2(160, 420)
+		player.position = current_scene.get_node("SpawnPoint").position
 		player.velocity = Vector2.ZERO
 		player.controls.receive(0, 0, 0, 0)
 		for settle in 3:

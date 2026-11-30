@@ -9,6 +9,8 @@ var stage: Node
 var portrait: TextureRect
 var player_name: Label
 var ability_status: Label
+var ability_binding: Label
+var loadout_hint: Label
 var skill_hint: Control
 var health_text: Label
 var recharge: ProgressBar
@@ -49,8 +51,8 @@ var boss_root: Control
 var boss_source: CanvasItem
 var boss_motion: Tween
 var shown_boss_health := -1
-const BRASS := Color("#a5855d")
-const SHADOW := Color("#231a20")
+const BRASS := Color("#e4bd7b")
+const SHADOW := Color("#171721")
 
 
 func _ready() -> void:
@@ -80,8 +82,8 @@ func _install_hud() -> void:
 	portrait = _icon(left, "portrait", Rect2(4, 1, 44, 48))
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	player_name = _label(left, "", Rect2(58, 0, 175, 20), 16)
-	health_fill = _bar(left, Rect2(58, 23, 143, 8), Color("#9e4650"))
-	health_text = _label(left, "", Rect2(58, 34, 70, 18), 12)
+	health_fill = _bar(left, Rect2(58, 23, 143, 8), Color("#80d5a9"))
+	health_text = _label(left, "", Rect2(58, 34, 91, 18), 12)
 	hud.get_node("HealthHUD/Hearts").hide()
 
 	firmes_icon = _icon(left, "ability", Rect2(227, 7, 24, 24))
@@ -90,7 +92,9 @@ func _install_hud() -> void:
 	skill_icon.scale = Vector2.ONE * 0.68
 	skill_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	left.add_child(skill_icon)
-	_label(left, "HABILIDAD [K]", Rect2(258, 1, 105, 16), 10)
+	ability_binding = _label(left, "", Rect2(258, 1, 110, 16), 10)
+	ability_binding.name = "AbilityBinding"
+	ability_binding.clip_text = true
 	ability_status = _label(left, "", Rect2(258, 16, 114, 17), 12)
 	recharge = _bar(left, Rect2(258, 38, 100, 4), BRASS)
 	skill_hint = Control.new()
@@ -109,10 +113,12 @@ func _install_hud() -> void:
 	secondary_weapon_label = _label(left, "", Rect2(217, 68, 140, 16), 12)
 	primary_label.clip_text = true
 	secondary_weapon_label.clip_text = true
-	_place_status(hud, "ScoreStatus/Lives", Rect2(135, 46, 78, 17), 12)
+	_place_status(hud, "ScoreStatus/Lives", Rect2(173, 46, 78, 17), 12)
 	_place_status(hud, "AmmoStatus/Counter", Rect2(55, 101, 195, 17), 12)
 	_place_status(hud, "AmmoStatus/Grenades", Rect2(233, 101, 145, 17), 12)
 	ammo = hud.get_node("AmmoStatus/Counter")
+	loadout_hint = _label(left, "", Rect2(39, 89, 168, 16), 10)
+	loadout_hint.add_theme_color_override("font_color", Color("#e3cc9e"))
 	var pickup := ammo.get_node("PickupMessage") as Label
 	pickup.position = Vector2(0, 21)
 	pickup.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -141,7 +147,7 @@ func _install_hud() -> void:
 	pause.add_theme_stylebox_override("pressed", _style(Color("#181218"), BRASS.darkened(0.23)))
 	right.add_child(pause)
 	_place_status(hud, "ScoreStatus/Points", Rect2(0, 12, 259, 20), 15)
-	_place_status(hud, "ScoreStatus/Combo", Rect2(0, 88, 259, 20), 12)
+	_place_status(hud, "ScoreStatus/Combo", Rect2(0, 115, 259, 20), 12)
 	_place_status(hud, "MissionStatus/Message", Rect2(0, 38, 301, 35), 12)
 	objective = hud.get_node("MissionStatus/Message") as Label
 	objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -183,9 +189,8 @@ func _install_hud() -> void:
 
 
 func _draw_crest(control: Control) -> void:
-	_ribbon(control, Rect2(51, -1, 164, 51))
-	_ribbon(control, Rect2(222, -1, 153, 47))
-	_ribbon(control, Rect2(-2, 54, 380, 55))
+	_ribbon(control, Rect2(-6, -5, 394, 56))
+	_ribbon(control, Rect2(-6, 51, 394, 56))
 	var rim := PackedVector2Array([Vector2(9, 0), Vector2(43, 0), Vector2(51, 8), Vector2(51, 36),
 		Vector2(42, 47), Vector2(26, 53), Vector2(9, 47), Vector2(1, 36), Vector2(1, 8)])
 	control.draw_colored_polygon(rim, Color("#24191f"))
@@ -198,8 +203,7 @@ func _draw_crest(control: Control) -> void:
 
 
 func _draw_mission_rule(control: Control) -> void:
-	_ribbon(control, Rect2(-7, -1, 282, 25))
-	_ribbon(control, Rect2(-7, 24, 320, 65))
+	_ribbon(control, Rect2(-8, -5, 330, 111))
 	control.draw_line(Vector2(0, 21), Vector2(263, 21), BRASS.darkened(0.42))
 	_diamond(control, Vector2(263, 21), 3.0)
 
@@ -210,9 +214,10 @@ func _ribbon(control: Control, region: Rect2) -> void:
 	var tail := minf(22.0, region.size.x * 0.22)
 	var points := PackedVector2Array([left, Vector2(right.x - tail, left.y), Vector2(right.x, left.y + 8),
 		Vector2(right.x - 3, right.y - 8), Vector2(right.x - tail, right.y), Vector2(left.x, right.y)])
-	var ink := Color(SHADOW, 0.56)
-	var faded := Color(SHADOW, 0.0)
+	var ink := Color(SHADOW, 0.94)
+	var faded := Color(SHADOW, 0.78)
 	control.draw_polygon(points, PackedColorArray([ink, ink, faded, faded, ink, ink]))
+	control.draw_polyline(points, Color(BRASS, 0.38), 1.0)
 
 
 func _draw_medal() -> void:
@@ -334,6 +339,8 @@ func _refresh_hud() -> void:
 
 
 func _update_weapons(player: Node) -> void:
+	ammo.self_modulate.a = 0.0 if player.campaign_hybrid else 1.0
+	loadout_hint.visible = player.campaign_hybrid
 	if player.campaign_hybrid:
 		weapon_key = Vector3i(-1, -1, -1)
 		slot_label.text = ["DESARMADO", "PRINCIPAL", "SECUNDARIA", "ARMA BLANCA"][player.hybrid.mode]
@@ -344,7 +351,9 @@ func _update_weapons(player: Node) -> void:
 		weapon_icon.texture = player.weapon_texture()
 		secondary_icon.texture = null
 		var ready: bool = player.combat_energy >= 0.95 and player.ability_left <= 0.0
-		secondary_weapon_label.text = "%d%%%s" % [roundi(player.combat_energy * 100), " · DEF. LISTA" if ready else ""]
+		secondary_weapon_label.text = "%d%%%s" % [roundi(player.combat_energy * 100), " · TÉCNICA LISTA" if ready else ""]
+		var cycle := "RB" if player.controls.using_pad else OS.get_keycode_string(Campaign.key_for(&"weapon_cycle"))
+		loadout_hint.text = "%s Equipo · ↓+%s Recarga" % [cycle, cycle]
 		return
 	slot_label.text = "PRINCIPAL"
 	slot_detail_label.text = "SECUNDARIA"
@@ -431,8 +440,9 @@ func _update_health(player: Node) -> void:
 	if is_equal_approx(health, previous_health) and health_fill.max_value == maximum:
 		return
 	health_fill.max_value = maximum
-	var amount := str(int(health)) if is_equal_approx(health, roundf(health)) else String.num(health, 1)
-	health_text.text = "%s / %d" % [amount, maximum]
+	var amount := str(roundi(health)) if is_equal_approx(health, roundf(health)) else String.num(health, 1)
+	health_text.text = "VIDA   %s / %d" % [amount, maximum]
+	health_fill.add_theme_stylebox_override("fill", _style(Color("#ef756f") if health <= 1.5 else Color("#80d5a9"), Color.TRANSPARENT))
 	var resting := Color.WHITE if health > 0.0 else Color("#746879")
 	if previous_health < 0.0:
 		health_fill.value = health
@@ -455,6 +465,8 @@ func _flash_portrait(color: Color, resting: Color) -> void:
 
 
 func _update_ability(player: Node) -> void:
+	var shortcut := "Y" if player.controls.using_pad else OS.get_keycode_string(Campaign.key_for(&"ability"))
+	ability_binding.text = "HABILIDAD · %s" % shortcut
 	var state: String = player.ability_status()
 	var active := state.begins_with("Activo")
 	var ready: bool = player.ability_left <= 0.0
