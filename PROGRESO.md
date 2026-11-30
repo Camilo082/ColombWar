@@ -709,3 +709,5 @@ R8 jugable y evidencias en Entrega_R8 y Evidencia_R8. Estado breve en R8_PROGRES
 R8: combate aéreo verificado y seis clips recuperados. Detalles y límites en R8_PROGRESO.md.
 
 R8: nueve clips de arma blanca recuperados y dos armas secundarias integradas. Registro en R8_PROGRESO.md.
+
+R8: recargas R7 recuperadas, dos armas nuevas y HUD corregido. Detalles en R8_PROGRESO.md.

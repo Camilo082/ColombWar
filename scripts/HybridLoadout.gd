@@ -5,16 +5,20 @@ const PRIMARY := 1
 const SECONDARY := 2
 const BLADE := 3
 const EXTRA := {
+	3: {"id": 3, "title": "LANZACOHETES", "capacity": 2, "reserve": 6, "reload": 1.28, "cadence": 0.88, "damage": 1.0, "speed": 420.0, "flight": 0.64, "art": "lanzacohetes", "barrel": Vector2(324, 48), "recovery": 0.35, "mobility": 0.75, "explosive": 43.0},
 	9: {"id": 9, "title": "ROTATORIA", "capacity": 22, "reserve": 44, "reload": 1.20, "cadence": 0.15, "damage": 0.4, "speed": 650.0, "flight": 0.39, "art": "rotatoria", "barrel": Vector2(334, 55), "recovery": 0.14, "automatic": true, "mobility": 0.82, "ink": Color("#ffd074")},
 	2: {"id": 2, "title": "AMETRALLADORA", "capacity": 16, "reserve": 32, "reload": 1.18, "cadence": 0.24, "damage": 0.4, "speed": 760.0, "flight": 0.47, "art": "ametralladora_ligera", "barrel": Vector2(309, 41), "recovery": 0.16, "automatic": true},
 	1: {"id": 1, "title": "ESCOPETA", "capacity": 4, "reserve": 12, "reload": 1.05, "cadence": 0.68, "damage": 0.4, "speed": 600.0, "flight": 0.32, "spread": [-0.15, 0.0, 0.15], "art": "escopeta", "barrel": Vector2(323, 24), "recovery": 0.32},
 	8: {"id": 8, "title": "SUBFUSIL", "capacity": 12, "reserve": 36, "reload": 0.95, "cadence": 0.17, "damage": 0.4, "speed": 720.0, "flight": 0.39, "spread": [0.0], "art": "subfusil_oliva", "barrel": Vector2(230, 59), "recovery": 0.13},
 }
 const SIDEARMS := {
+	12: {"id": 12, "title": "CRIO", "capacity": 6, "reserve": 18, "reload": 0.90, "cadence": 0.42, "damage": 0.4, "speed": 530.0, "flight": 0.49, "art": "compacta", "barrel": Vector2(154, 32), "recovery": 0.24, "ink": Color("#b9eaff"), "slow": 2.0},
 	10: {"id": 10, "title": "ENERGÍA", "capacity": 5, "reserve": 15, "reload": 0.94, "cadence": 0.49, "damage": 0.8, "speed": 690.0, "flight": 0.55, "art": "pistola_energia", "barrel": Vector2(184, 37), "recovery": 0.24, "ink": Color("#7fe3ff"), "pierce": 1},
 	14: {"id": 14, "title": "TRICOLOR", "capacity": 6, "reserve": 18, "reload": 1.08, "cadence": 0.52, "damage": 0.4, "speed": 580.0, "flight": 0.35, "art": "pistola_triple", "barrel": Vector2(198, 32), "recovery": 0.27, "ink": Color("#ffcd65"), "spread": [-0.16, 0.0, 0.16]},
 }
 const ICONS := {
+	3: preload("res://assets/r8_modular/weapons/principales/lanzacohetes.png"),
+	12: preload("res://assets/r8_modular/weapons/secundarias/compacta.png"),
 	10: preload("res://assets/r8_modular/weapons/secundarias/pistola_energia.png"),
 	14: preload("res://assets/r8_modular/weapons/secundarias/pistola_triple.png"),
 	9: preload("res://assets/r8_modular/weapons/principales/rotatoria.png"),
@@ -130,5 +134,5 @@ func restore(packet: Array) -> void:
 	for slot in [PRIMARY, SECONDARY]:
 		magazines[slot] = clampi(int(packet[1][slot]), 0, int(spec(slot)["capacity"]))
 		reserves[slot] = clampi(int(packet[2][slot]), 0, int(spec(slot)["reserve"]))
-	reload_left = clampf(float(packet[3]), 0.0, 1.2)
+	reload_left = clampf(float(packet[3]), 0.0, 1.28)
 	cooldown = clampf(float(packet[4]), 0.0, 1.0)

@@ -3,6 +3,11 @@ extends Node
 ## Colocar como hijo de Player y llamar configure() después de inicializar R7.
 const Renderer := preload("res://scripts/R8ModularArt.gd")
 const NAMES := {0: "abelardo", 1: "petro", 2: "uribe", 4: "duque", 5: "cepeda"}
+const AIMED_AIR_POSES := {
+	"duque": ["p_air_rise", "corta_apunta_arriba"],
+	"cepeda": ["p_air_fall", "corta_apunta_diagonal_baja"],
+	"uribe": ["p_air_fall", "corta_apunta_abajo"],
+}
 var actor: Node
 var sprite: AnimatedSprite2D
 var art
@@ -77,9 +82,9 @@ func sync_pose() -> void:
 	if source_clip in ["p_shoot", "p_air_rise", "p_air_fall"]:
 		var heading: Vector2 = actor.shot_direction
 		if heading.y != 0.0:
-			if fighter_name == "duque" and source_clip == "p_air_rise" and heading.is_equal_approx(Vector2.UP):
-				# Ascenso original con el brazo por encima de la cabeza.
-				clip = "corta_apunta_arriba"
+			var pose_override: Array = AIMED_AIR_POSES.get(fighter_name, [])
+			if not pose_override.is_empty() and source_clip == pose_override[0] and _uses_authored_aim(fighter_name, heading):
+				clip = pose_override[1]
 				frame = 0
 			elif source_clip == "p_shoot":
 				clip = "p_idle"
@@ -89,7 +94,7 @@ func sync_pose() -> void:
 	if pose != _last_pose and not art.show_candidate(fighter_name, clip, frame, weapon, sprite.flip_h, angle):
 		# El atlas compuesto R7 lleva el rifle. Para otra arma conserva su silueta
 		# en la postura de porte cuando falta una celda modular compatible.
-		if weapon == approved_weapon or not art.show_candidate(fighter_name, "r_idle" if actor.hybrid.mode == 1 else "p_idle", 0, weapon, sprite.flip_h):
+		if weapon == approved_weapon or not _show_supported_idle(fighter_name, weapon):
 			_restore()
 			return
 	# El hijo hereda la escala del sprite R6/R7, no su flip_h ni self_modulate.
@@ -101,3 +106,18 @@ func sync_pose() -> void:
 	art.self_modulate = Color(sprite.self_modulate.r, sprite.self_modulate.g, sprite.self_modulate.b)
 	_last_pose = pose
 	art.show()
+
+func _show_supported_idle(fighter: String, weapon: String) -> bool:
+	var idle := "r_idle" if actor.hybrid.mode == 1 else "p_idle"
+	var sequence: Dictionary = art.catalog.get("characters", {}).get(fighter, {}).get("clips", {}).get(idle, {})
+	for frame in sequence.get("frames", []).size():
+		if art.show_candidate(fighter, idle, frame, weapon, sprite.flip_h):
+			return true
+	return false
+
+func _uses_authored_aim(fighter: String, heading: Vector2) -> bool:
+	match fighter:
+		"duque": return heading.is_equal_approx(Vector2.UP)
+		"uribe": return heading.is_equal_approx(Vector2.DOWN)
+		"cepeda": return heading.y > 0.0 and not is_zero_approx(heading.x)
+	return false

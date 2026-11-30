@@ -417,7 +417,8 @@ func _weapon_stats(index: int) -> String:
 	var slot := Kit.slot_for_catalog(index)
 	if slot != Kit.HANDS:
 		var data: Dictionary = Kit.catalog_spec(index)
-		return "%d cargador · %d reserva\n%.2f s recarga · %.2f s cadencia\n%d créditos" % [data.capacity, data.reserve, data.reload, data.cadence, WeaponCatalog.PRICES.get(index, 0)]
+		var impact := "Explosión" if data.has("explosive") else ("Ralentiza %.0f s" % data.slow if data.has("slow") else "Daño %.1f" % data.damage)
+		return "%d cargador · %d reserva\n%.2f s recarga · %.2f s cadencia\n%s · %d créditos" % [data.capacity, data.reserve, data.reload, data.cadence, impact, WeaponCatalog.PRICES.get(index, 0)]
 	return "%s\n%s · %s" % [WeaponCatalog.DETAILS[index], cadence, ammunition]
 
 

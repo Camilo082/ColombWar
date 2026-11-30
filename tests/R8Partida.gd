@@ -7,8 +7,8 @@ func check(ok: bool, label: String) -> void:
 	print(("PASS " if ok else "FAIL ") + label)
 	fails += int(not ok)
 
-func tap(actor: Node, mask: int) -> void:
-	actor.controls.receive(0.0, 0.0, mask, mask)
+func tap(actor: Node, mask: int, aim := 0.0) -> void:
+	actor.controls.receive(0.0, aim, mask, mask)
 	await create_timer(0.07).timeout
 	actor.controls.receive(0.0, 0.0, 0, 0)
 
@@ -48,6 +48,16 @@ func run() -> void:
 					await RenderingServer.frame_post_draw
 					root.get_texture().get_image().save_png("res://Evidencia_R8/pistola-r7-revisada-%d.png" % id)
 			await create_timer(0.55).timeout
+		if id in [0,5]:
+			await tap(a, 8, 1.0)
+			await create_timer(0.08 if id == 0 else 0.22).timeout
+			var reload_bridge = a.get_node("R8VisualBridge")
+			reload_bridge.sync_pose()
+			check(a.sprite.animation == &"p_reload" and reload_bridge._was_active, "%d recarga con capas R7" % id)
+			if graphical:
+				await RenderingServer.frame_post_draw
+				root.get_texture().get_image().save_png("res://Evidencia_R8/recarga-r7-%d.png" % id)
+			await create_timer(0.63).timeout
 		await tap(a,8)
 		await create_timer(0.2).timeout
 		check(a.hybrid.mode == 3 and a.hybrid.status() == "CUCHILLO", "%d ranura blanca" % id)
@@ -80,10 +90,17 @@ func run() -> void:
 		if id == 5:
 			check(a.resonance_pulses > 0 and a.resonance_center != a.global_position, "Cepeda deja una zona de ralentización")
 		await create_timer(1.0).timeout
+		if id == 4:
+			a.ability_left = 0
+			await tap(a,4)
+			check(a.shield_left > 0.9, "Duque activa un escudo propio")
+			await create_timer(0.8).timeout
 		a.ability_left = 0
 		a.combat_energy = 1
 		await tap(a,16 | 4)
 		check(a.combat_energy < 0.1 and a.ability_left > 0,"%d definitiva" % id)
+		if id == 4:
+			check(a.bastion_center.distance_to(a.global_position) < 8 and a.shield_left > 0.0, "Bastión de Duque conserva el punto de activación")
 		await create_timer(1.2).timeout
 		print("Secuencia ",id," pulsos ",a.ultimate_pulses," estado ",current_scene.state," hp ",b.health)
 		check(a.ultimate_pulses == 0,"%d termina la secuencia de impactos" % id)

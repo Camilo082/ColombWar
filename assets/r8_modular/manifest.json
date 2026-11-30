@@ -4014,6 +4014,25 @@
           "status": "recuperado_atlas_r6",
           "body_atlas": "assets/r8_modular/characters/cepeda/porte_r6_cuerpo.png",
           "hands_atlas": "assets/r8_modular/characters/cepeda/porte_r6_manos.png"
+        },
+        "p32": {
+          "region": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            146,
+            149
+          ],
+          "secondary": null,
+          "source": "R7",
+          "source_cell": 32,
+          "status": "recuperado_atlas_r7",
+          "body_atlas": "assets/r8_modular/characters/cepeda/pistola_recarga_r7_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/cepeda/pistola_recarga_r7_manos.png",
+          "weapon_angle": -0.63
         }
       },
       "clips": {
@@ -4491,13 +4510,21 @@
             "p33",
             "p29"
           ],
-          "missing": [
-            "p32"
-          ],
+          "missing": [],
           "fps": 6,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R7"
+        },
+        "corta_apunta_diagonal_baja": {
+          "frames": [
+            "b52"
+          ],
+          "missing": [],
+          "fps": 10,
+          "loop": false,
+          "status": "candidata_revision",
+          "source": "R6"
         }
       },
       "reference_r6": {
@@ -8855,6 +8882,16 @@
           "loop": false,
           "status": "candidata_revision",
           "source": "R7"
+        },
+        "corta_apunta_abajo": {
+          "frames": [
+            "b58"
+          ],
+          "missing": [],
+          "fps": 10,
+          "loop": false,
+          "status": "candidata_revision",
+          "source": "R6"
         }
       },
       "reference_r6": {
@@ -10423,6 +10460,25 @@
           "status": "recuperado_atlas_r6",
           "body_atlas": "assets/r8_modular/characters/abelardo/porte_r6_cuerpo.png",
           "hands_atlas": "assets/r8_modular/characters/abelardo/porte_r6_manos.png"
+        },
+        "p31": {
+          "region": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "primary": [
+            153,
+            137
+          ],
+          "secondary": null,
+          "source": "R7",
+          "source_cell": 31,
+          "status": "recuperado_atlas_r7",
+          "body_atlas": "assets/r8_modular/characters/abelardo/pistola_recarga_r7_cuerpo.png",
+          "hands_atlas": "assets/r8_modular/characters/abelardo/pistola_recarga_r7_manos.png",
+          "weapon_angle": -0.14
         }
       },
       "clips": {
@@ -10914,12 +10970,10 @@
             "p33",
             "p29"
           ],
-          "missing": [
-            "p31"
-          ],
+          "missing": [],
           "fps": 6,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R7"
         }
       },

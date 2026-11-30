@@ -22,7 +22,7 @@ foreach($fighter in $poses.Keys){
     if($pixel.A -eq 0){continue}
     # Los arcos están fundidos con el fondo de estas celdas. Quitar solo la
     # región exterior a la silueta articulada, con margen junto al puño.
-    if($fighter -eq 'cepeda' -and $cell -eq 52 -and (($x -gt 212 -and $y -gt 110) -or ($x -gt 157 -and $y -gt 190))){continue}
+    if($fighter -eq 'cepeda' -and $cell -eq 52 -and (($x -gt 212 -and $y -gt 110) -or ($x -ge 175 -and $y -ge 178) -or ($x -ge 134 -and $y -ge 200) -or ($x -ge 202 -and $y -le 144))){continue}
     if($fighter -eq 'uribe' -and $cell -eq 58 -and $x -gt 178 -and $y -gt 93){continue}
     # Remove effects outside the silhouette, preserving the fist and sleeves.
     $edge = switch ("$fighter/$cell") {

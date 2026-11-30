@@ -58,7 +58,7 @@ func _physics_process(delta: float) -> void:
 	var hit := get_world_2d().direct_space_state.intersect_ray(ray)
 	if not hit.is_empty():
 		if explosive_radius > 0.0:
-			_explode(hit["position"])
+			_explode(hit["position"], hit["normal"])
 			return
 		_impact_flash(hit["position"], hit["normal"])
 		if plasma_impact:
@@ -87,6 +87,8 @@ func _physics_process(delta: float) -> void:
 		elif enemy != null and owner_slot >= 0 and enemy.has_method(&"apply_rival_hit"):
 			if enemy.call(&"apply_rival_hit", owner_slot, damage, false, damage_scale):
 				_record_hit()
+				if slow_seconds > 0.0 and enemy.has_method(&"apply_rival_slow"):
+					enemy.call(&"apply_rival_slow", slow_seconds, hit["position"].x, false, false)
 		else:
 			var dust := Color("#c7b4a8").lerp(weapon_ink, 0.18)
 			CombatEffect.burst(get_parent(), hit["position"], dust, 4, 11.0)
@@ -97,8 +99,8 @@ func _physics_process(delta: float) -> void:
 	global_position = next_position
 
 
-func _explode(at: Vector2) -> void:
-	if CombatArea.damage(get_world_2d().direct_space_state, at, explosive_radius, damage, excluded, owner_slot, damage_scale) > 0:
+func _explode(at: Vector2, normal := Vector2.ZERO) -> void:
+	if CombatArea.damage(get_world_2d().direct_space_state, at + normal * 2.0, explosive_radius, damage, excluded, owner_slot, damage_scale, true) > 0:
 		_record_hit()
 	CombatEffect.explosion(get_parent(), at, explosive_radius)
 	queue_free()

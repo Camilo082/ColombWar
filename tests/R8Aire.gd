@@ -46,6 +46,12 @@ func run() -> void:
 			var bridge = player.get_node("R8VisualBridge")
 			bridge.sync_pose()
 			check(bridge._was_active, "%d capas de pistola aérea %s" % [id, aim])
+			if (id == 2 and aim == Vector2.DOWN) or (id == 5 and aim == Vector2(-1,1)):
+				var expected := "corta_apunta_abajo" if id == 2 else "corta_apunta_diagonal_baja"
+				check(bridge._last_pose.size() >= 2 and bridge._last_pose[1] == expected, "%d postura original %s" % [id, expected])
+				if DisplayServer.get_name() != "headless":
+					await RenderingServer.frame_post_draw
+					root.get_texture().get_image().save_png("res://Evidencia_R8/%s-%d.png" % [expected, id])
 			if id == 4 and aim == Vector2.UP:
 				check(bridge._last_pose[1] == "corta_apunta_arriba", "Duque eleva el brazo en el disparo vertical aéreo")
 				if DisplayServer.get_name() != "headless":
@@ -69,7 +75,7 @@ func run() -> void:
 	await create_timer(1.45).timeout
 	player = current_scene.crew[0]
 	player.controls.remote = true
-	for index in [0,1,2,8,9]:
+	for index in [0,1,2,8,9,3]:
 		player.hybrid.set_principal(index)
 		player.hybrid.mode = 1
 		headings.clear()

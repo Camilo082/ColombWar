@@ -54,6 +54,13 @@ func _run() -> void:
 		_check(Campaign.equipped_secondary_index() == 14, "Equipa Tricolor en la ranura secundaria")
 		Campaign.load_progress()
 		_check(Campaign.equipped_secondary_index() == 14, "Conserva la secundaria equipada al recargar progreso")
+		market._show_page("Armas")
+		market.purchase_at = -500
+		market.weapon_cards[3].button.pressed.emit()
+		_check(Campaign.owns_primary(3), "Adquiere el lanzacohetes en la armería")
+		market.purchase_at = -500
+		market.weapon_cards[3].button.pressed.emit()
+		_check(Campaign.equipped_primary_index() == 3 and Campaign.equipped_secondary_index() == 14, "Las ranuras mantienen sus armas por separado")
 	var back := InputEventJoypadButton.new()
 	back.button_index = JOY_BUTTON_B
 	back.pressed = true

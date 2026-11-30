@@ -59,7 +59,7 @@ func show_candidate(character: String, clip: String, index: int, weapon_id: Stri
 	var p := _vec(f["primary"])
 	var g := _vec(w["grip"])
 	var s := float(w["preview_scale"])
-	var a := one_hand_angle if w.get("support") == null else 0.0
+	var a := one_hand_angle + float(f.get("weapon_angle", 0.0)) if w.get("support") == null else 0.0
 	if w.get("support") != null:
 		if f.get("secondary") == null:
 			return false

@@ -30,6 +30,8 @@ var weapon_status: Label
 var weapon_icon: TextureRect
 var health_fill: ProgressBar
 var shown_profile := -1
+var slot_label: Label
+var slot_detail_label: Label
 var primary_label: Label
 var secondary_weapon_label: Label
 var secondary_icon: TextureRect
@@ -101,8 +103,8 @@ func _install_hud() -> void:
 	secondary_icon = _icon(left, "weapon", Rect2(179, 61, 33, 17))
 	for icon in [weapon_icon, secondary_icon]:
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_label(left, "PRINCIPAL", Rect2(39, 55, 130, 13), 9)
-	_label(left, "SECUNDARIA", Rect2(217, 55, 140, 13), 9)
+	slot_label = _label(left, "PRINCIPAL", Rect2(39, 55, 130, 13), 9)
+	slot_detail_label = _label(left, "SECUNDARIA", Rect2(217, 55, 140, 13), 9)
 	primary_label = _label(left, "", Rect2(39, 68, 138, 16), 12)
 	secondary_weapon_label = _label(left, "", Rect2(217, 68, 140, 16), 12)
 	primary_label.clip_text = true
@@ -334,13 +336,18 @@ func _refresh_hud() -> void:
 func _update_weapons(player: Node) -> void:
 	if player.campaign_hybrid:
 		weapon_key = Vector3i(-1, -1, -1)
+		slot_label.text = ["DESARMADO", "PRINCIPAL", "SECUNDARIA", "ARMA BLANCA"][player.hybrid.mode]
+		slot_detail_label.text = "ENERGÍA"
 		primary_label.text = player.weapon_title()
 		primary_label.tooltip_text = primary_label.text
 		primary_label.modulate = Color.WHITE
 		weapon_icon.texture = player.weapon_texture()
 		secondary_icon.texture = null
-		secondary_weapon_label.text = "Energía %d%%" % roundi(player.combat_energy * 100)
+		var ready: bool = player.combat_energy >= 0.95 and player.ability_left <= 0.0
+		secondary_weapon_label.text = "%d%%%s" % [roundi(player.combat_energy * 100), " · DEF. LISTA" if ready else ""]
 		return
+	slot_label.text = "PRINCIPAL"
+	slot_detail_label.text = "SECUNDARIA"
 	var secondary: int = -1
 	if player.special_weapon > 0:
 		secondary = Weapons.MARKET_SECONDARY[player.special_weapon - 1]

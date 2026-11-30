@@ -3,7 +3,7 @@ extends RefCounted
 const CombatEffect := preload("res://scripts/CombatEffect.gd")
 
 
-static func damage(space: PhysicsDirectSpaceState2D, at: Vector2, radius: float, amount: int, excluded: Array[RID] = [], owner_slot: int = -1, damage_scale: float = 1.0) -> int:
+static func damage(space: PhysicsDirectSpaceState2D, at: Vector2, radius: float, amount: int, excluded: Array[RID] = [], owner_slot: int = -1, damage_scale: float = 1.0, solid_cover := false) -> int:
 	var circle := CircleShape2D.new()
 	circle.radius = radius
 	var query := PhysicsShapeQueryParameters2D.new()
@@ -18,6 +18,10 @@ static func damage(space: PhysicsDirectSpaceState2D, at: Vector2, radius: float,
 		if seen.has(target):
 			continue
 		seen[target] = true
+		if solid_cover:
+			var sight := PhysicsRayQueryParameters2D.create(at, target.global_position, 1, excluded)
+			if not space.intersect_ray(sight).is_empty():
+				continue
 		if target.has_method(&"take_projectile_hit"):
 			CombatEffect.enemy_hit(target, scaled_points(target, amount, damage_scale), target.global_position)
 			hits += 1

@@ -34,9 +34,11 @@ func run() -> void:
 	check(actor.campaign_hybrid and actor.sprite.sprite_frames == preload("res://scripts/DuelMasterArt.gd").frames_for(actor.profile_index), "Campaña inicia con el kit híbrido y el atlas de versus")
 	actor.hybrid.mode = 1
 	var shots: Array[Vector2] = []
+	var physics_profiles: Array[Vector2] = []
 	node_added.connect(func(node: Node):
 		if node.scene_file_path == "res://scenes/Projectile.tscn" and node.source_player == actor:
-			shots.append(Vector2(node.direction, node.vertical_speed / node.SPEED)))
+			shots.append(Vector2(node.direction, node.vertical_speed / node.SPEED))
+			physics_profiles.append(Vector2(node.explosive_radius, node.slow_seconds)))
 	for aim: Vector2 in [Vector2.RIGHT, Vector2.LEFT, Vector2.UP, Vector2.DOWN, Vector2(1,-1), Vector2(-1,-1), Vector2(1,1), Vector2(-1,1)]:
 		actor.hybrid.magazines[1] = 6
 		actor.controls.receive(aim.x, aim.y, 2, 2)
@@ -47,27 +49,31 @@ func run() -> void:
 			await RenderingServer.frame_post_draw
 			root.get_texture().get_image().save_png("res://Evidencia_R8/ajuste-campana-%d-%d.png" % [aim.x, aim.y])
 		await create_timer(0.65).timeout
-	for index in [1,8,2,9]:
+	for index in [1,8,2,9,3]:
 		actor.hybrid.set_principal(index)
 		shots.clear()
 		actor.controls.receive(1,0,2,2)
 		await create_timer(0.065).timeout
 		actor.controls.receive(0,0,0,0)
 		check(shots.size() == (3 if index == 1 else 1), "Patrón del arma %d" % index)
+		if index == 3:
+			check(physics_profiles.back().x == 43.0, "El lanzacohetes crea explosión propia")
 		var bridge = actor.get_node("R8VisualBridge")
 		check(bridge._was_active, "Arma modular %d en el disparo" % index)
 		var kit = actor.hybrid.get_script().new()
 		kit.restore(actor.hybrid.snapshot())
-		check(kit.principal == index and kit.magazines[1] == {1: 3, 8: 11, 2: 15, 9: 21}[index], "Guarda arma y munición %d" % index)
+		check(kit.principal == index and kit.magazines[1] == {1: 3, 8: 11, 2: 15, 9: 21, 3: 1}[index], "Guarda arma y munición %d" % index)
 		await create_timer(0.9).timeout
 	actor.hybrid.mode = 2
-	for index in [10,14]:
+	for index in [10,14,12]:
 		actor.hybrid.set_secondary(index)
 		shots.clear()
 		actor.controls.receive(1,0,2,2)
 		await create_timer(0.065).timeout
 		actor.controls.receive(0,0,0,0)
 		check(shots.size() == (3 if index == 14 else 1), "Patrón de la secundaria %d" % index)
+		if index == 12:
+			check(physics_profiles.back().y == 2.0, "Crio transporta ralentización")
 		var bridge = actor.get_node("R8VisualBridge")
 		check(bridge._was_active, "Secundaria %d con capas modulares" % index)
 		var kit = actor.hybrid.get_script().new()

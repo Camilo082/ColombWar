@@ -138,6 +138,7 @@ var energy_counter_left := 0.0
 var resonance_pulses := 0
 var resonance_delay := 0.0
 var resonance_center := Vector2.ZERO
+var bastion_center := Vector2.ZERO
 var ultimate_pulses := 0
 var ultimate_delay := 0.0
 var alternate_power := false
@@ -623,10 +624,12 @@ func apply_rival_hit(attacker: int, points: int, allow_counter := true, damage_s
 	return false
 
 
-func apply_rival_slow(seconds: float, from_x: float, pull := false) -> void:
+func apply_rival_slow(seconds: float, from_x: float, pull := false, impulse := true) -> void:
 	if not duel or health <= 0 or dodge_guard_left > 0.0:
 		return
 	duel_slow_left = maxf(duel_slow_left, seconds)
+	if not impulse:
+		return
 	var push := signf(global_position.x - from_x)
 	if push == 0.0:
 		push = -facing
@@ -1423,6 +1426,8 @@ func _try_hybrid_fire() -> void:
 		shot.damage = 1
 		shot.damage_scale = data.damage
 		shot.pierce_left = data.get("pierce", 0)
+		shot.slow_seconds = data.get("slow", 0.0)
+		shot.explosive_radius = data.get("explosive", 0.0)
 		shot.volley = volley
 		shot.weapon_ink = data.get("ink", Color("#ffd099") if data.id == 1 else Color("#efcf95"))
 		if data.id == WeaponCatalog.TRICOLOR:
@@ -1624,9 +1629,8 @@ func activate_ability() -> void:
 			bolt.scale = Vector2(1.8, 1.4)
 			_play_action(&"shoot")
 		5:
-			shield_left = 0.85
-			impact_push = facing * 340.0
-			_blast(global_position + Vector2(40.0 * facing, 0.0), 36.0, 1, profile.accent)
+			shield_left = 1.35
+			$Shield.show()
 			_play_action(&"special")
 		6:
 			_blast(global_position + Vector2(62.0 * facing, 0.0), 49.0, 1, profile.accent)
@@ -1639,7 +1643,11 @@ func _activate_ultimate() -> bool:
 	alternate_power = true
 	combat_energy = 0.0
 	ability_left = profile.cooldown
-	if profile_index in [2, 4]:
+	if profile_index == 4:
+		bastion_center = global_position
+		shield_left = 0.82
+		$Shield.show()
+	elif profile_index == 2:
 		shield_left = 1.1
 		impact_push = facing * 420.0
 	elif profile_index == 5:
@@ -1671,7 +1679,7 @@ func _tick_ability(delta: float) -> void:
 			ultimate_pulses -= 1
 			ultimate_delay = 0.33
 			var reach := 48.0 if profile_index in [2, 4] else 76.0
-			var center := global_position if profile_index == 4 else global_position + Vector2(facing * reach, 0)
+			var center := bastion_center if profile_index == 4 else global_position + Vector2(facing * reach, 0)
 			_blast(center, reach, 1 if profile_index in [2, 5] else 2, profile.accent)
 	if firmes_left > 0.0:
 		firmes_left = maxf(0.0, firmes_left - delta)
