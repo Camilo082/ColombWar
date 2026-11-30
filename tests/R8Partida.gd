@@ -41,7 +41,7 @@ func run() -> void:
 				root.get_texture().get_image().save_png("res://Evidencia_R8/%d-arma-%d.png" % [id,mode])
 			var before: int = a.shots_fired
 			await tap(a,2)
-			check(a.shots_fired == before+1 and not bridge._was_active,"%d disparo compuesto %d" % [id,mode])
+			check(a.shots_fired == before+1,"%d disparo con munición %d" % [id,mode])
 			await create_timer(0.55).timeout
 		await tap(a,8)
 		await create_timer(0.2).timeout

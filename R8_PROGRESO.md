@@ -2,3 +2,5 @@
 Cuatro ranuras y cinco combatientes verificados. El kit híbrido se activa en campaña con arriba + cambio. Mercado y entrenamiento comparten rifle y pistola. LAN de campaña y versus verificó rifle y cargador en el cliente. La compilación Windows incluye el PCK probado. Pendientes de validación artística: 68 clips incompletos y variantes adicionales del catálogo.
 Cambio táctico durante la recarga comprobado en partida. Mantiene el cargador y la reserva.
 Mercado: filtros de principales, secundarias y adquiridas comprobados en Godot.
+
+Campaña inicia con el kit híbrido y conserva su munición al guardar. Disparo híbrido en ocho direcciones, con poses laterales disponibles y clips modulares habilitados cuando pasan la validación de celdas y anclajes. El mercado muestra una vista del personaje con el rifle o la pistola cuando existe un clip compatible.

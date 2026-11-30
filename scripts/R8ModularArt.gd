@@ -86,6 +86,10 @@ func show_candidate(character: String, clip: String, index: int, weapon_id: Stri
 	queue_redraw()
 	return true
 
+func weapon_point(pixel: Vector2) -> Vector2:
+	var point := _placement * (pixel - _grip)
+	return to_global(point * Vector2(_direction, 1) * _source_scale)
+
 func _draw() -> void:
 	if not _visible_pose:
 		return

@@ -277,9 +277,6 @@ func _physics_process(delta: float) -> void:
 		return
 
 	controls.sample()
-	var toggle_kit := not duel and controls.aim < -0.5 and controls.just_pressed(&"weapon_cycle") and not _action_busy()
-	if toggle_kit:
-		set_campaign_hybrid(not campaign_hybrid)
 	if hybrid_combat():
 		# Guardar entradas incluso durante la breve pausa de impacto.
 		if controls.just_pressed(&"melee") or (not hybrid.armed() and controls.just_pressed(&"shoot")):
@@ -289,8 +286,7 @@ func _physics_process(delta: float) -> void:
 			duel_hit_pause = maxf(0.0, duel_hit_pause - delta)
 			return
 		_tick_duel_combat(delta)
-		if not toggle_kit:
-			_tick_hybrid(delta)
+		_tick_hybrid(delta)
 	dodge_left = maxf(0.0, dodge_left - delta)
 	dodge_guard_left = maxf(0.0, dodge_guard_left - delta)
 	duel_slow_left = maxf(0.0, duel_slow_left - delta)
@@ -332,7 +328,7 @@ func _physics_process(delta: float) -> void:
 		_tick_duel_attack(delta)
 		return
 
-	if not toggle_kit and controls.just_pressed(&"weapon_cycle"):
+	if controls.just_pressed(&"weapon_cycle"):
 		_cycle_weapon()
 		fire_buffer_left = 0.0
 	if controls.just_pressed(&"ability") and not guarding:
@@ -1369,9 +1365,9 @@ func _begin_hybrid_reload() -> void:
 
 
 func _try_hybrid_fire() -> void:
-	if not hybrid.armed() or hybrid.reload_left > 0.0 or hybrid_shot_left > 0.0 or absf(controls.aim) > 0.5:
+	if not hybrid.armed() or hybrid.reload_left > 0.0 or hybrid_shot_left > 0.0:
 		return
-	# El piloto solo tiene poses de disparo horizontal. Pistola desde suelo.
+	# La pistola conserva su restricción terrestre.
 	if hybrid.mode == HybridLoadout.SECONDARY and not is_on_floor():
 		return
 	if hybrid.magazines[hybrid.mode] <= 0:
@@ -1379,6 +1375,7 @@ func _try_hybrid_fire() -> void:
 		return
 	if not hybrid.spend():
 		return
+	var direction := _shot_vector()
 	var data: Dictionary = HybridLoadout.DATA[hybrid.mode]
 	var clip := &"p_shoot" if hybrid.mode == HybridLoadout.SECONDARY else (&"r_shoot" if is_on_floor() else &"r_air_shoot")
 	_play_action(clip)
@@ -1391,7 +1388,9 @@ func _try_hybrid_fire() -> void:
 	shot.source_player = self
 	shot.owner_slot = player_slot if duel else -1
 	shot.muzzle_origin = global_position + Vector2(0, -8)
-	shot.direction = facing
+	shot.direction = direction.x
+	shot.vertical_speed = direction.y * Projectile.SPEED
+	shot.rotation = direction.angle()
 	shot.damage = 1
 	shot.damage_scale = float(data["damage"])
 	shot.weapon_ink = Color("#efcf95")
@@ -1401,7 +1400,16 @@ func _try_hybrid_fire() -> void:
 		if not duel or member == self or member.duel_team == duel_team:
 			shot.excluded.append(member.get_rid())
 	get_parent().add_child(shot)
-	shot.global_position = DuelMasterArt.muzzle_global(self, clip)
+	shot.global_position = DuelMasterArt.muzzle_global(self, clip) if direction.y == 0.0 else shot.muzzle_origin + direction * 21.0
+	var bridge := get_node_or_null("R8VisualBridge")
+	if bridge:
+		bridge.sync_pose()
+		if bridge._was_active:
+			var barrel := Vector2(345, 70) if hybrid.mode == HybridLoadout.PRIMARY else Vector2(177, 45)
+			var origin: Vector2 = bridge.art.weapon_point(barrel)
+			shot.global_position = origin if direction.y == 0.0 else shot.muzzle_origin + direction * 21.0
+	if direction.y != 0.0 or (bridge and bridge._was_active):
+		CombatEffect.burst(get_parent(), shot.global_position, shot.weapon_ink, 4, 12.0)
 	shots_fired += 1
 	Sound.play(WeaponCatalog.ENTRIES[int(data["id"])].shot_cue)
 

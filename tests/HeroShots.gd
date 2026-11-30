@@ -21,6 +21,8 @@ func _run() -> void:
 	add_child(stage)
 	await get_tree().create_timer(0.36).timeout
 	var hero = stage.player
+	# Esta suite prueba el armamento clásico. R8Campana cubre la ruta híbrida por defecto.
+	hero.set_campaign_hybrid(false)
 	hero.set_physics_process(false)
 	hero.controls.remote = true
 	hero.base_weapon = 1 # Ejecuta los cinco perdigones de la escopeta, incluso con armería inicial.
@@ -74,6 +76,8 @@ func _abelardo() -> void:
 	add_child(stage)
 	await get_tree().create_timer(0.34).timeout
 	var hero = stage.player
+	# Esta suite prueba el armamento clásico. R8Campana cubre la ruta híbrida por defecto.
+	hero.set_campaign_hybrid(false)
 	var stills: SpriteFrames = hero.sprite.sprite_frames
 	var clean := true
 	for frame in stills.get_frame_count(&"shoot"):
@@ -129,6 +133,8 @@ func _airborne(slot: int) -> void:
 	add_child(stage)
 	await get_tree().create_timer(0.34).timeout
 	var hero = stage.player
+	# Esta suite prueba el armamento clásico. R8Campana cubre la ruta híbrida por defecto.
+	hero.set_campaign_hybrid(false)
 	hero.set_physics_process(false)
 	hero.controls.remote = true
 	var start: Vector2 = hero.position + Vector2(210, -105)
@@ -185,6 +191,8 @@ func _impact() -> void:
 	add_child(stage)
 	await get_tree().create_timer(0.34).timeout
 	var hero = stage.player
+	# Esta suite prueba el armamento clásico. R8Campana cubre la ruta híbrida por defecto.
+	hero.set_campaign_hybrid(false)
 	hero.controls.remote = true
 	hero.controls.remote_aim = 1.0
 	hero.controls.remote_tick = Time.get_ticks_msec()

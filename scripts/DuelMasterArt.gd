@@ -51,10 +51,12 @@ static func enable(member: Node) -> void:
 		bridge.name = "R8VisualBridge"
 		member.add_child(bridge)
 		var fighter_name: String = bridge.NAMES[member.profile_index]
-		var clips := {"%s/rifle_dorado/r_idle" % fighter_name: true}
+		var clips := {}
+		for clip: String in ["r_idle", "r_walk", "r_run", "r_shoot", "r_air_shoot", "r_reload"]:
+			clips["%s/rifle_dorado/%s" % [fighter_name, clip]] = true
+		for clip: String in ["p_idle", "p_shoot", "p_reload"]:
+			clips["%s/pistola/%s" % [fighter_name, clip]] = true
 		clips["%s/cuchillo/blanca_idle" % fighter_name] = true
-		if member.profile_index != 2:
-			clips["%s/pistola/p_idle" % fighter_name] = true
 		bridge.configure(member, clips)
 	member.get_node("Shadow").show()
 	member.get_node("Muzzle").hide()

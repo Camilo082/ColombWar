@@ -34,6 +34,9 @@ func _exit_tree() -> void:
 		art.queue_free()
 
 func _process(_delta: float) -> void:
+	sync_pose()
+
+func sync_pose() -> void:
 	if not is_instance_valid(actor) or not is_instance_valid(sprite) or not is_instance_valid(art):
 		return
 	if not actor.hybrid_combat() or actor.hybrid.mode == 0 or not NAMES.has(actor.profile_index):

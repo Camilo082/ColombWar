@@ -28,18 +28,21 @@ func run() -> void:
 	await create_timer(1.4).timeout
 	var actor = current_scene.player
 	actor.controls.remote = true
-	var old_frames = actor.sprite.sprite_frames
-	var old_hp: int = actor.health
-	var old_base: int = actor.base_weapon
-	await tap(actor,8,-1)
-	check(actor.campaign_hybrid and actor.sprite.sprite_frames != old_frames, "Activa atlas y controlador híbrido en campaña")
-	await tap(actor,8)
-	var shots: int = actor.shots_fired
-	await tap(actor,2)
-	check(actor.shots_fired > shots and actor.hybrid.magazines[1] == 5, "Rifle de campaña consume munición")
-	check(actor.weapon_title().contains("5/18") and actor.weapon_texture() != null, "HUD de campaña presenta equipo y munición activos")
-	await create_timer(0.6).timeout
-	await tap(actor,8,-1)
-	check(not actor.campaign_hybrid and actor.sprite.sprite_frames == old_frames and actor.base_weapon == old_base and actor.health == old_hp,"Recupera equipo y salud de campaña")
+	check(actor.campaign_hybrid and actor.sprite.sprite_frames == preload("res://scripts/DuelMasterArt.gd").frames_for(actor.profile_index), "Campaña inicia con el kit híbrido y el atlas de versus")
+	actor.hybrid.mode = 1
+	var shots: Array[Vector2] = []
+	node_added.connect(func(node: Node):
+		if node.scene_file_path == "res://scenes/Projectile.tscn" and node.source_player == actor:
+			shots.append(Vector2(node.direction, node.vertical_speed / node.SPEED)))
+	for aim: Vector2 in [Vector2.RIGHT, Vector2.LEFT, Vector2.UP, Vector2.DOWN, Vector2(1,-1), Vector2(-1,-1), Vector2(1,1), Vector2(-1,1)]:
+		actor.hybrid.magazines[1] = 6
+		actor.controls.receive(aim.x, aim.y, 2, 2)
+		await create_timer(0.05).timeout
+		actor.controls.receive(0,0,0,0)
+		check(not shots.is_empty() and shots.pop_front().is_equal_approx(aim.normalized()), "Dirección %s" % aim)
+		if DisplayServer.get_name() != "headless":
+			await RenderingServer.frame_post_draw
+			root.get_texture().get_image().save_png("res://Evidencia_R8/ajuste-campana-%d-%d.png" % [aim.x, aim.y])
+		await create_timer(0.65).timeout
 	print("R8_CAMPANA_FAILS ",fails)
 	quit(int(fails>0))
