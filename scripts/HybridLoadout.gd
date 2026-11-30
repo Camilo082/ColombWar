@@ -4,7 +4,13 @@ const HANDS := 0
 const PRIMARY := 1
 const SECONDARY := 2
 const BLADE := 3
+const EXTRA := {
+	1: {"id": 1, "title": "ESCOPETA", "capacity": 4, "reserve": 12, "reload": 1.05, "cadence": 0.68, "damage": 0.4, "speed": 600.0, "flight": 0.32, "spread": [-0.15, 0.0, 0.15], "art": "escopeta", "barrel": Vector2(323, 24), "recovery": 0.32},
+	8: {"id": 8, "title": "SUBFUSIL", "capacity": 12, "reserve": 36, "reload": 0.95, "cadence": 0.17, "damage": 0.4, "speed": 720.0, "flight": 0.39, "spread": [0.0], "art": "subfusil_oliva", "barrel": Vector2(230, 59), "recovery": 0.13},
+}
 const ICONS := {
+	1: preload("res://assets/r8_modular/weapons/principales/escopeta.png"),
+	8: preload("res://assets/r8_modular/weapons/principales/subfusil_oliva.png"),
 	0: preload("res://assets/r8_modular/weapons/principales/rifle_dorado.png"),
 	7: preload("res://assets/r8_modular/weapons/secundarias/pistola.png"),
 }
@@ -12,6 +18,7 @@ const DATA := {
 	PRIMARY: {"id": 0, "title": "RIFLE", "capacity": 6, "reserve": 18, "reload": 0.85, "cadence": 0.38, "damage": 0.6},
 	SECONDARY: {"id": 7, "title": "PISTOLA", "capacity": 8, "reserve": 24, "reload": 0.70, "cadence": 0.29, "damage": 0.4},
 }
+var principal := 0
 var mode: int = HANDS
 var magazines: Array[int] = [0, 6, 8]
 var reserves: Array[int] = [0, 18, 24]
@@ -19,10 +26,25 @@ var reload_left := 0.0
 var cooldown := 0.0
 
 static func slot_for_catalog(index: int) -> int:
+	if EXTRA.has(index):
+		return PRIMARY
 	for slot: int in DATA:
 		if DATA[slot].id == index:
 			return slot
 	return HANDS
+
+func set_principal(index: int) -> void:
+	var chosen := index if EXTRA.has(index) else 0
+	if principal == chosen:
+		return
+	principal = chosen
+	magazines[PRIMARY] = int(spec(PRIMARY).capacity)
+	reserves[PRIMARY] = int(spec(PRIMARY).reserve)
+	cancel_reload()
+	cooldown = 0.0
+
+func spec(slot: int) -> Dictionary:
+	return EXTRA[principal] if slot == PRIMARY and principal != 0 else DATA[slot]
 
 func armed() -> bool:
 	return mode in [PRIMARY, SECONDARY]
@@ -39,13 +61,13 @@ func spend() -> bool:
 	if not can_fire():
 		return false
 	magazines[mode] -= 1
-	cooldown = float(DATA[mode]["cadence"])
+	cooldown = float(spec(mode)["cadence"])
 	return true
 
 func start_reload() -> bool:
-	if not armed() or reload_left > 0.0 or reserves[mode] <= 0 or magazines[mode] >= int(DATA[mode]["capacity"]):
+	if not armed() or reload_left > 0.0 or reserves[mode] <= 0 or magazines[mode] >= int(spec(mode)["capacity"]):
 		return false
-	reload_left = float(DATA[mode]["reload"])
+	reload_left = float(spec(mode)["reload"])
 	return true
 
 func cancel_reload() -> void:
@@ -57,7 +79,7 @@ func tick(delta: float) -> void:
 		return
 	reload_left = maxf(0.0, reload_left - delta)
 	if reload_left <= 0.0 and armed():
-		var amount := mini(reserves[mode], int(DATA[mode]["capacity"]) - magazines[mode])
+		var amount := mini(reserves[mode], int(spec(mode)["capacity"]) - magazines[mode])
 		magazines[mode] += amount
 		reserves[mode] -= amount
 
@@ -66,17 +88,19 @@ func status() -> String:
 		return "CUCHILLO"
 	if not armed():
 		return "PUÑOS"
-	return "%s %d/%d%s" % [DATA[mode]["title"], magazines[mode], reserves[mode], " REC." if reload_left > 0.0 else ""]
+	return "%s %d/%d%s" % [spec(mode)["title"], magazines[mode], reserves[mode], " REC." if reload_left > 0.0 else ""]
 
 func snapshot() -> Array:
-	return [mode, magazines.duplicate(), reserves.duplicate(), reload_left, cooldown]
+	return [mode, magazines.duplicate(), reserves.duplicate(), reload_left, cooldown, principal]
 
 func restore(packet: Array) -> void:
-	if packet.size() != 5 or not packet[1] is Array or not packet[2] is Array or packet[1].size() != 3 or packet[2].size() != 3:
+	if packet.size() not in [5, 6] or not packet[1] is Array or not packet[2] is Array or packet[1].size() != 3 or packet[2].size() != 3:
 		return
+	if packet.size() == 6:
+		set_principal(int(packet[5]))
 	mode = clampi(int(packet[0]), HANDS, BLADE)
 	for slot in [PRIMARY, SECONDARY]:
-		magazines[slot] = clampi(int(packet[1][slot]), 0, int(DATA[slot]["capacity"]))
-		reserves[slot] = clampi(int(packet[2][slot]), 0, int(DATA[slot]["reserve"]))
-	reload_left = clampf(float(packet[3]), 0.0, 1.0)
+		magazines[slot] = clampi(int(packet[1][slot]), 0, int(spec(slot)["capacity"]))
+		reserves[slot] = clampi(int(packet[2][slot]), 0, int(spec(slot)["reserve"]))
+	reload_left = clampf(float(packet[3]), 0.0, 1.2)
 	cooldown = clampf(float(packet[4]), 0.0, 1.0)

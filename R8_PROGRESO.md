@@ -4,3 +4,5 @@ Cambio táctico durante la recarga comprobado en partida. Mantiene el cargador y
 Mercado: filtros de principales, secundarias y adquiridas comprobados en Godot.
 
 Campaña inicia con el kit híbrido y conserva su munición al guardar. Disparo híbrido en ocho direcciones, con poses laterales disponibles y clips modulares habilitados cuando pasan la validación de celdas y anclajes. El mercado muestra una vista del personaje con el rifle o la pistola cuando existe un clip compatible.
+
+Escopeta y subfusil del catálogo integrados con sprites independientes, munición persistente y perfiles de tiro. Armería en madera con vitrinas grandes, estadísticas y vista animada. HUD separa equipo y habilidades. Cepeda deja una zona de ralentización. Encuadre de campaña acercado 6 %. Continúan pendientes las poses corporales en ocho direcciones, el catálogo restante y la campaña completa de principio a fin.

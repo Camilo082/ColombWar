@@ -53,14 +53,25 @@ func sync_pose() -> void:
 	elif not ((actor.hybrid.mode == 1 and clip.begins_with("r_")) or (actor.hybrid.mode == 2 and clip.begins_with("p_"))):
 		_restore()
 		return
-	if not approved.get("%s/%s/%s" % [fighter_name, weapon, clip], false):
+	var approved_weapon := weapon
+	if actor.hybrid.mode == 1:
+		weapon = actor.hybrid.spec(1).get("art", weapon)
+	if not approved.get("%s/%s/%s" % [fighter_name, approved_weapon, clip], false):
 		_restore()
 		return
 	var seq: Dictionary = art.catalog.get("characters", {}).get(fighter_name, {}).get("clips", {}).get(clip, {})
 	if seq.get("frames", []).size() != sprite.sprite_frames.get_frame_count(source_clip):
 		_restore()
 		return
-	if not art.show_candidate(fighter_name, clip, sprite.frame, weapon, sprite.flip_h):
+	var angle := 0.0
+	var frame := sprite.frame
+	if clip == "p_shoot":
+		var heading: Vector2 = actor.shot_direction
+		if heading.y != 0.0:
+			clip = "p_idle"
+			frame %= 2
+			angle = Vector2(absf(heading.x), heading.y).angle()
+	if not art.show_candidate(fighter_name, clip, frame, weapon, sprite.flip_h, angle):
 		_restore()
 		return
 	# El hijo hereda la escala del sprite R6/R7, no su flip_h ni self_modulate.

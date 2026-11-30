@@ -59,6 +59,7 @@ func _ready() -> void:
 		member.duel = true
 		DuelMasterArt.enable(member)
 		if Campaign.duel_training and slot == 0:
+			member.hybrid.set_principal(Campaign.equipped_primary_index())
 			member.hybrid.mode = member.hybrid.slot_for_catalog(Campaign.equipped_primary_index())
 		member.duel_team = Campaign.duel_teams[slot] if Campaign.duel_team_mode else slot
 		member.collision_layer = 3
@@ -192,6 +193,7 @@ func _lock_players(locked: bool) -> void:
 		member.duel_damage_locked = locked
 		if locked:
 			member.ultimate_pulses = 0
+			member.resonance_pulses = 0
 			member.muzzle.hide()
 			member.get_node("EquippedWeapon").hide()
 		else:

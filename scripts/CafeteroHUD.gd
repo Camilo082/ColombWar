@@ -27,7 +27,7 @@ func _draw() -> void:
 	if crew.is_empty():
 		return
 	var middle := floorf(size.x * 0.5)
-	var plate := Rect2(middle - 52, 10, 104, 66)
+	var plate := Rect2(middle - 52, 10, 104, 81)
 	draw_rect(plate.grow(2), Color("#624e35"))
 	draw_rect(plate, INK)
 	_center("RONDA %d" % round_number, plate, 25, 11, GOLD)
@@ -40,7 +40,7 @@ func _draw() -> void:
 		var column := slot if from_left else slot - per_side
 		var right_count := crew.size() - per_side
 		var x := 12.0 + column * (card_width + 6) if from_left else size.x - 12.0 - right_count * (card_width + 6) + 6.0 + column * (card_width + 6)
-		_fighter(slot, Rect2(x, 12, card_width, 64), from_left)
+		_fighter(slot, Rect2(x, 12, card_width, 80), from_left)
 
 func _wins() -> int:
 	var total := 0
@@ -73,22 +73,18 @@ func _fighter(slot: int, card: Rect2, from_left: bool) -> void:
 	var status := "LISTA" if member.ability_left <= 0 else "%ds" % ceili(member.ability_left)
 	if member.firmes_left > 0.0:
 		status = "%ds ACT." % ceili(member.firmes_left)
-	var caption := "DEF. LISTA" if member.combat_energy >= 0.95 and member.ability_left <= 0.0 else "HAB. " + status
-	if member.hybrid.mode != 0:
-		caption = member.hybrid.status() + ("  ★" if member.combat_energy >= 0.95 and member.ability_left <= 0 else "")
+	var equipment: String = member.hybrid.status()
+	var combat := "DEF. LISTA" if member.combat_energy >= 0.95 and member.ability_left <= 0.0 else "HAB. " + status
 	if member.guarding:
-		caption = "GUARDIA"
+		combat += " · GUARDIA"
 	elif member.duel_combo_display >= 2 and member.duel_combo_display_left > 0.0:
-		caption = "COMBO x%d" % member.duel_combo_display
-	elif member.duel_attack_left > 0.0:
-		caption = ["", "GOLPE", "FUERTE", "AÉREO", "LANZADOR", "REMATE"][clampi(member.duel_attack_kind, 0, 5)]
-	elif member.duel_stun_left > 0.0:
-		caption = "ATURDIDO"
+		combat += " · x%d" % member.duel_combo_display
+	draw_string(get_theme_default_font(), Vector2(x, 68), equipment, HORIZONTAL_ALIGNMENT_LEFT, width, 11, PAPER)
 	var status_width := maxf(10.0, width - mini(Campaign.duel_round_target, 5) * 7 - 6)
-	draw_string(get_theme_default_font(), Vector2(x, 69), caption, HORIZONTAL_ALIGNMENT_LEFT, status_width, 10, color)
+	draw_string(get_theme_default_font(), Vector2(x, 84), combat, HORIZONTAL_ALIGNMENT_LEFT, status_width, 10, color)
 	var wins: int = Campaign.duel_round_wins[side] if side >= 0 and side < Campaign.duel_round_wins.size() else 0
 	for pip in mini(Campaign.duel_round_target, 5):
-		draw_rect(Rect2(x + width - 5 - pip * 7, 61, 5, 5), color if pip < wins else Color("#52635a"))
+		draw_rect(Rect2(x + width - 5 - pip * 7, 78, 5, 5), color if pip < wins else Color("#52635a"))
 
 func _meter(rect: Rect2, fraction: float, fill: Color, from_left: bool) -> void:
 	draw_rect(rect, Color("#354441"))

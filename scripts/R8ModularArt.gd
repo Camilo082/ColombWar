@@ -34,7 +34,7 @@ func clear_pose() -> void:
 	queue_redraw()
 
 ## Solo para revisión explícita. false significa que no debe reemplazarse el arte anterior.
-func show_candidate(character: String, clip: String, index: int, weapon_id: String, facing_left: bool = false) -> bool:
+func show_candidate(character: String, clip: String, index: int, weapon_id: String, facing_left: bool = false, one_hand_angle := 0.0) -> bool:
 	clear_pose()
 	var chars: Dictionary = catalog.get("characters", {})
 	var info: Dictionary = chars.get(character, {})
@@ -59,7 +59,7 @@ func show_candidate(character: String, clip: String, index: int, weapon_id: Stri
 	var p := _vec(f["primary"])
 	var g := _vec(w["grip"])
 	var s := float(w["preview_scale"])
-	var a := 0.0
+	var a := one_hand_angle if w.get("support") == null else 0.0
 	if w.get("support") != null:
 		if f.get("secondary") == null:
 			return false

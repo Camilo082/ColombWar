@@ -134,6 +134,9 @@ var burst_delay: float = 0.0
 var stomp_pending: bool = false
 var coop: bool = false
 const CharacterSpecialAdapterScript := preload("res://scripts/CharacterSpecialAdapter.gd")
+var resonance_pulses := 0
+var resonance_delay := 0.0
+var resonance_center := Vector2.ZERO
 var ultimate_pulses := 0
 var ultimate_delay := 0.0
 var alternate_power := false
@@ -412,7 +415,8 @@ func _move_player(delta: float) -> void:
 		variable_jump = false
 
 	var direction := _bounded_direction(controls.move)
-	if hybrid_combat() and (duel_stun_left > 0.0 or (grounded and (hybrid_shot_left > 0.0 or hybrid.reload_left > 0.0))):
+	var mobile_shot: bool = hybrid.armed() and hybrid.spec(hybrid.mode).id == WeaponCatalog.SUBFUSIL
+	if hybrid_combat() and (duel_stun_left > 0.0 or (grounded and ((hybrid_shot_left > 0.0 and not mobile_shot) or hybrid.reload_left > 0.0))):
 		direction = 0.0
 	var speed_limit := move_speed * (0.36 if guarding else 1.0) * (0.62 if duel and duel_slow_left > 0.0 else 1.0)
 	if hybrid_combat() and duel_attack_left > 0.0:
@@ -708,6 +712,7 @@ func resume_at_checkpoint(remaining_health: int) -> void:
 
 
 func _respawn(remaining_health: int) -> void:
+	resonance_pulses = 0
 	ultimate_pulses = 0
 	_clear_drop_floor()
 	global_position = respawn_point.global_position if is_instance_valid(respawn_point) else spawn_position
@@ -1149,7 +1154,7 @@ func weapon_texture() -> Texture2D:
 		if hybrid.mode == HybridLoadout.BLADE:
 			return preload("res://assets/r8_modular/weapons/blancas/cuchillo.png")
 		if hybrid.armed():
-			return HybridLoadout.ICONS[HybridLoadout.DATA[hybrid.mode].id]
+			return HybridLoadout.ICONS[hybrid.spec(hybrid.mode).id]
 		return null
 	return WeaponCatalog.ENTRIES[_weapon_art_index()].texture
 
@@ -1376,40 +1381,48 @@ func _try_hybrid_fire() -> void:
 	if not hybrid.spend():
 		return
 	var direction := _shot_vector()
-	var data: Dictionary = HybridLoadout.DATA[hybrid.mode]
+	shot_direction = direction
+	var data: Dictionary = hybrid.spec(hybrid.mode)
 	var clip := &"p_shoot" if hybrid.mode == HybridLoadout.SECONDARY else (&"r_shoot" if is_on_floor() else &"r_air_shoot")
 	_play_action(clip)
 	# La segunda pose incluye el destello; sincronizarla con el disparo.
 	sprite.set_frame_and_progress(1, 0.0)
-	hybrid_shot_left = 0.23
-	if is_on_floor():
+	hybrid_shot_left = data.get("recovery", 0.23)
+	if is_on_floor() and data.id != WeaponCatalog.SUBFUSIL:
 		velocity.x = 0.0
-	var shot := PROJECTILE_SCENE.instantiate() as Projectile
-	shot.source_player = self
-	shot.owner_slot = player_slot if duel else -1
-	shot.muzzle_origin = global_position + Vector2(0, -8)
-	shot.direction = direction.x
-	shot.vertical_speed = direction.y * Projectile.SPEED
-	shot.rotation = direction.angle()
-	shot.damage = 1
-	shot.damage_scale = float(data["damage"])
-	shot.weapon_ink = Color("#efcf95")
-	shot.speed = 680.0 if hybrid.mode == HybridLoadout.PRIMARY else 560.0
-	shot.time_left = 0.55 if hybrid.mode == HybridLoadout.PRIMARY else 0.39
-	for member in get_tree().get_nodes_in_group(&"crew"):
-		if not duel or member == self or member.duel_team == duel_team:
-			shot.excluded.append(member.get_rid())
-	get_parent().add_child(shot)
-	shot.global_position = DuelMasterArt.muzzle_global(self, clip) if direction.y == 0.0 else shot.muzzle_origin + direction * 21.0
 	var bridge := get_node_or_null("R8VisualBridge")
+	var origin := DuelMasterArt.muzzle_global(self, clip)
 	if bridge:
 		bridge.sync_pose()
 		if bridge._was_active:
-			var barrel := Vector2(345, 70) if hybrid.mode == HybridLoadout.PRIMARY else Vector2(177, 45)
-			var origin: Vector2 = bridge.art.weapon_point(barrel)
-			shot.global_position = origin if direction.y == 0.0 else shot.muzzle_origin + direction * 21.0
-	if direction.y != 0.0 or (bridge and bridge._was_active):
-		CombatEffect.burst(get_parent(), shot.global_position, shot.weapon_ink, 4, 12.0)
+			var barrel: Vector2 = data.get("barrel", Vector2(350, 45) if hybrid.mode == HybridLoadout.PRIMARY else Vector2(181, 28))
+			origin = bridge.art.weapon_point(barrel)
+	var body_origin := global_position + Vector2(0, -8)
+	if direction.y != 0 and not (bridge and bridge._was_active and hybrid.mode == HybridLoadout.SECONDARY):
+		origin = body_origin + direction * 21.0
+	var volley: Dictionary = {}
+	for radians: float in data.get("spread", [0.0]):
+		var shot := PROJECTILE_SCENE.instantiate() as Projectile
+		var heading := direction.rotated(radians)
+		shot.source_player = self
+		shot.owner_slot = player_slot if duel else -1
+		shot.muzzle_origin = body_origin
+		shot.direction = heading.x
+		shot.vertical_speed = heading.y * Projectile.SPEED
+		shot.rotation = heading.angle()
+		shot.damage = 1
+		shot.damage_scale = data.damage
+		shot.volley = volley
+		shot.weapon_ink = Color("#ffd099") if data.id == 1 else Color("#efcf95")
+		shot.speed = data.get("speed", 680.0 if hybrid.mode == HybridLoadout.PRIMARY else 560.0)
+		shot.time_left = data.get("flight", 0.55 if hybrid.mode == HybridLoadout.PRIMARY else 0.39)
+		for member in get_tree().get_nodes_in_group(&"crew"):
+			if not duel or member == self or member.duel_team == duel_team:
+				shot.excluded.append(member.get_rid())
+		get_parent().add_child(shot)
+		shot.global_position = origin
+	if direction.y != 0 or data.has("art") or (bridge and bridge._was_active):
+		CombatEffect.burst(get_parent(), origin, Color("#efcf95"), 7 if data.id == 1 else 4, 12.0)
 	shots_fired += 1
 	Sound.play(WeaponCatalog.ENTRIES[int(data["id"])].shot_cue)
 
@@ -1545,7 +1558,11 @@ func _activate_secondary_power() -> void:
 			for peer in get_tree().get_nodes_in_group(&"crew"):
 				if duel and peer != self and peer.duel_team != duel_team and global_position.distance_to(peer.global_position) <= 84 and peer.dodge_guard_left <= 0:
 					peer.impact_push = signf(peer.global_position.x - global_position.x) * 300
-		1, 5:
+		5:
+			resonance_pulses = 4
+			resonance_delay = 0.0
+			resonance_center = global_position + Vector2(facing * 54, 0)
+		1:
 			CharacterSpecialAdapterScript.wave_from(self)
 			CombatEffect.burst(get_parent(), global_position, profile.accent, 12, 95)
 		2:
@@ -1627,6 +1644,13 @@ func _activate_ultimate() -> bool:
 
 
 func _tick_ability(delta: float) -> void:
+	if resonance_pulses > 0:
+		resonance_delay -= delta
+		if resonance_delay <= 0.0:
+			resonance_pulses -= 1
+			resonance_delay = 0.36
+			CharacterSpecialAdapterScript.wave_at(self, resonance_center, 65.0, 0.65)
+			CombatEffect.burst(get_parent(), resonance_center, profile.accent, 10, 52.0)
 	if ultimate_pulses > 0:
 		ultimate_delay -= delta
 		if ultimate_delay <= 0:

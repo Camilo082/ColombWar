@@ -37,6 +37,8 @@ func _reframe() -> void:
 	# Expand the UI, but cap the world visible along either axis.
 	var aspect_scale := maxf(extent.x / COMBAT_FRAME.x, extent.y / COMBAT_FRAME.y)
 	zoom = scene_zoom * maxf(1.0, aspect_scale)
+	if not duel_framing and not coffee_framing:
+		zoom *= 1.06
 	follow_position = _clamp_center(global_position)
 	global_position = follow_position.round()
 	force_update_scroll()

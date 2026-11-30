@@ -385,7 +385,7 @@ func _snapshot() -> Array:
 			member.shots_fired, member.shots_hit, member.boost_left, member.muzzle.position, member.muzzle.rotation,
 			member.shot_art, member.firmes_left, member.partial_damage_fifths,
 			member.skill_adapter.active_left if is_instance_valid(member.skill_adapter) else 0.0, member.combat_energy,
-			member.guarding, member.duel_combo_display, member.duel_combo_display_left, member.duel_attack_kind, member.duel_attack_left, member.duel_stun_left, member.hybrid.snapshot(), member.campaign_hybrid, member.alternate_power])
+			member.guarding, member.duel_combo_display, member.duel_combo_display_left, member.duel_attack_kind, member.duel_attack_left, member.duel_stun_left, member.hybrid.snapshot(), member.campaign_hybrid, member.alternate_power, member.shot_direction])
 	var actors: Dictionary = {}
 	for path in static_actors:
 		var actor = static_actors[path]
@@ -450,6 +450,8 @@ func _apply_player_states(states: Array) -> void:
 		var state: Array = states[index]
 		var member = stage.crew[index]
 		_position(member, state[0])
+		if state.size() > 33:
+			member.shot_direction = state[33]
 		if state.size() > 32:
 			member.alternate_power = state[32]
 		if state.size() > 31 and not member.duel:

@@ -44,5 +44,18 @@ func run() -> void:
 			await RenderingServer.frame_post_draw
 			root.get_texture().get_image().save_png("res://Evidencia_R8/ajuste-campana-%d-%d.png" % [aim.x, aim.y])
 		await create_timer(0.65).timeout
+	for index in [1,8]:
+		actor.hybrid.set_principal(index)
+		shots.clear()
+		actor.controls.receive(1,0,2,2)
+		await create_timer(0.065).timeout
+		actor.controls.receive(0,0,0,0)
+		check(shots.size() == (3 if index == 1 else 1), "Patrón del arma %d" % index)
+		var bridge = actor.get_node("R8VisualBridge")
+		check(bridge._was_active, "Arma modular %d en el disparo" % index)
+		var kit = actor.hybrid.get_script().new()
+		kit.restore(actor.hybrid.snapshot())
+		check(kit.principal == index and kit.magazines[1] == (3 if index == 1 else 11), "Guarda arma y munición %d" % index)
+		await create_timer(0.9).timeout
 	print("R8_CAMPANA_FAILS ",fails)
 	quit(int(fails>0))

@@ -176,11 +176,14 @@ func _wave() -> void:
 	wave_from(member)
 
 static func wave_from(member: Node) -> void:
+	wave_at(member, member.global_position, WaveRadius, SlowSeconds)
+
+static func wave_at(member: Node, center: Vector2, radius: float, duration: float) -> void:
 	var circle := CircleShape2D.new()
-	circle.radius = WaveRadius
+	circle.radius = radius
 	var query := PhysicsShapeQueryParameters2D.new()
 	query.shape = circle
-	query.transform = Transform2D(0, member.global_position)
+	query.transform = Transform2D(0, center)
 	query.collision_mask = 2
 	query.exclude = [member.get_rid()]
 	var seen := {}
@@ -192,21 +195,21 @@ static func wave_from(member: Node) -> void:
 		if member.duel and actor is CharacterBody2D and actor != member and actor.has_method(&"apply_rival_slow"):
 			if member.duel_team >= 0 and actor.duel_team == member.duel_team:
 				continue
-			var sight := PhysicsRayQueryParameters2D.create(member.global_position, actor.global_position, 1, [member.get_rid()])
+			var sight := PhysicsRayQueryParameters2D.create(center, actor.global_position, 1, [member.get_rid()])
 			var blocking: Dictionary = member.get_world_2d().direct_space_state.intersect_ray(sight)
 			if not blocking.is_empty() and blocking.get("collider") != actor:
 				continue
-			actor.call(&"apply_rival_slow", SlowSeconds, member.global_position.x)
+			actor.call(&"apply_rival_slow", duration, center.x)
 			CombatEffect.burst(member.get_parent(), actor.global_position, Color("#83adff"), 6, 18.0)
 			continue
 		var body := actor as AnimatableBody2D
 		if body == null or not body.has_method(&"apply_skill_slow"):
 			continue
-		var ray := PhysicsRayQueryParameters2D.create(member.global_position, body.global_position, 1, [member.get_rid()])
+		var ray := PhysicsRayQueryParameters2D.create(center, body.global_position, 1, [member.get_rid()])
 		var blocking_enemy: Dictionary = member.get_world_2d().direct_space_state.intersect_ray(ray)
 		if not blocking_enemy.is_empty() and blocking_enemy.get("collider") != body:
 			continue
-		body.call(&"apply_skill_slow", SlowSeconds)
+		body.call(&"apply_skill_slow", duration)
 		if not body.has_node("SlowGlint"):
 			var glint := Aura.new()
 			glint.name = "SlowGlint"
@@ -216,7 +219,7 @@ static func wave_from(member: Node) -> void:
 		CombatEffect.burst(member.get_parent(), body.global_position, Color("#83adff"), 4, 13.0)
 		if body.has_node("HealthBar"):
 			continue
-		var direction := signf(body.global_position.x - member.global_position.x)
+		var direction := signf(body.global_position.x - center.x)
 		var impulse := Vector2(38.0 * (direction if direction != 0 else float(member.facing)), 0)
 		if body.call(&"_has_ground_ahead", impulse) and not body.test_move(body.global_transform, impulse):
 			body.global_position += impulse

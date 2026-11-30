@@ -175,10 +175,13 @@ func _setup_crew(state: Dictionary, resumed: bool) -> void:
 				member.base_weapon = selected_primary
 				member.starter_loadout = true
 		member.set_campaign_hybrid(true)
+		member.hybrid.set_principal(member.base_weapon)
 		member.hybrid.mode = member.hybrid.slot_for_catalog(member.base_weapon)
 		var saved_hybrid = saved.get("hybrid", [])
 		if saved_hybrid is Array:
 			member.hybrid.restore(saved_hybrid)
+			if not LanSession.playing and Campaign.equipped_primary_index() >= 0:
+				member.hybrid.set_principal(Campaign.equipped_primary_index())
 		if resumed:
 			member.health = clampi(int(saved.get("health", member.max_health)), 1, member.max_health)
 			member.shots_fired = int(saved.get("shots_fired", 0))

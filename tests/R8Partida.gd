@@ -57,6 +57,8 @@ func run() -> void:
 		await create_timer(0.07).timeout
 		a.controls.receive(0,0,0,0)
 		check(a.ability_left > 0 and a.combat_energy < 0.8,"%d especial secundario" % id)
+		if id == 5:
+			check(a.resonance_pulses > 0 and a.resonance_center != a.global_position, "Cepeda deja una zona de ralentización")
 		await create_timer(1.0).timeout
 		a.ability_left = 0
 		a.combat_energy = 1
@@ -65,6 +67,17 @@ func run() -> void:
 		await create_timer(1.2).timeout
 		print("Secuencia ",id," pulsos ",a.ultimate_pulses," estado ",current_scene.state," hp ",b.health)
 		check(a.ultimate_pulses == 0,"%d termina la secuencia de impactos" % id)
+	var four: Array[int] = [0, 1, 2, 4]
+	campaign.duel_devices.assign([-1, -1, -1, -1])
+	campaign.start_duel(four, 90)
+	await scene_changed
+	await create_timer(1.7).timeout
+	check(current_scene.crew.size() == 4, "Cuatro jugadores en pantalla")
+	for index in 4:
+		current_scene.crew[index].hybrid.mode = index
+	if graphical:
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("res://Evidencia_R8/hud-cuatro-r8.png")
 	if OS.has_environment("R8_RECIBO"):
 		var receipt := FileAccess.open(OS.get_environment("R8_RECIBO"), FileAccess.WRITE)
 		if receipt:
