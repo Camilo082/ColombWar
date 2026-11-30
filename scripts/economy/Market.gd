@@ -21,6 +21,9 @@ var was_paused := false
 var previous_focus: Control
 var panel: PanelContainer
 var scroll: ScrollContainer
+var arsenal_filter: Button
+var filter_index := 0
+const FILTERS := ["Todas", "Principales", "Secundarias", "Adquiridas"]
 var grid: GridContainer
 var balance: Label
 var history: Label
@@ -98,6 +101,7 @@ func _ready() -> void:
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tabs[key] = tab
 
+	arsenal_filter = _action(stack, "Mostrar: Todas", Action.Symbol.INVENTORY, _cycle_filter)
 	scroll = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -178,10 +182,17 @@ func _action(parent: Control, caption: String, symbol: Action.Symbol, callback: 
 	return button
 
 
+func _cycle_filter() -> void:
+	filter_index = (filter_index + 1) % FILTERS.size()
+	arsenal_filter.text = "Mostrar: " + FILTERS[filter_index]
+	_show_page("Armas")
+	arsenal_filter.grab_focus()
+
 func _show_page(tab: String) -> void:
 	if page != tab:
 		notice.text = ""
 	page = tab
+	arsenal_filter.visible = tab == "Armas"
 	for key in tabs:
 		tabs[key].set_pressed_no_signal(key == tab)
 	for child in grid.get_children():
@@ -204,6 +215,12 @@ func _show_page(tab: String) -> void:
 			_stat("Nivel %d · Récord" % level, str(Campaign.records[level]))
 	elif page == "Armas":
 		for index: int in WeaponCatalog.MARKET_PRIMARY + WeaponCatalog.MARKET_SECONDARY:
+			if filter_index == 1 and index not in WeaponCatalog.MARKET_PRIMARY:
+				continue
+			if filter_index == 2 and index not in WeaponCatalog.MARKET_SECONDARY:
+				continue
+			if filter_index == 3 and not _owns_weapon(index):
+				continue
 			_weapon_card(index)
 	else:
 		if page == "Inventario" and (Campaign.starter_armory or Campaign.equipped_primary_index() >= 0 or Campaign.equipped_secondary_index() >= 0 or WeaponCatalog.MARKET_SECONDARY.any(Campaign.owns_secondary)):

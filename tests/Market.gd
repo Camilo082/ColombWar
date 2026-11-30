@@ -32,6 +32,14 @@ func _run() -> void:
 	_check(market.get("grid") is GridContainer and market.get("scroll") is ScrollContainer, "Cuadrícula de tarjetas y desplazamiento")
 	if failures == 0:
 		await _exercise(market)
+		market._show_page("Armas")
+		var all_count: int = market.weapon_cards.size()
+		market.arsenal_filter.pressed.emit()
+		_check(market.weapon_cards.size() < all_count and market.weapon_cards.has(7), "Filtro de principales")
+		market.arsenal_filter.pressed.emit()
+		_check(not market.weapon_cards.has(7) and market.weapon_cards.has(4), "Filtro de secundarias")
+		market.arsenal_filter.pressed.emit()
+		_check(market.weapon_cards.keys().all(market._owns_weapon), "Filtro de armas adquiridas")
 	var back := InputEventJoypadButton.new()
 	back.button_index = JOY_BUTTON_B
 	back.pressed = true
