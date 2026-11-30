@@ -20,7 +20,8 @@ static func damage(space: PhysicsDirectSpaceState2D, at: Vector2, radius: float,
 		seen[target] = true
 		if solid_cover:
 			var sight := PhysicsRayQueryParameters2D.create(at, target.global_position, 1, excluded)
-			if not space.intersect_ray(sight).is_empty():
+			var obstruction := space.intersect_ray(sight)
+			if not obstruction.is_empty() and obstruction.collider != target:
 				continue
 		if target.has_method(&"take_projectile_hit"):
 			CombatEffect.enemy_hit(target, scaled_points(target, amount, damage_scale), target.global_position)
@@ -34,6 +35,7 @@ static func damage(space: PhysicsDirectSpaceState2D, at: Vector2, radius: float,
 static func scaled_points(target: Node, amount: int, multiplier: float) -> int:
 	if multiplier == 1.0:
 		return amount
-	var quarters := roundi(amount * (multiplier - 1.0) * 4.0) + int(target.get_meta(&"bonus_damage_quarters", 0))
+	var remainder := int(target.get_meta(&"bonus_damage_quarters", 0))
+	var quarters := roundi(amount * multiplier * 4.0) + remainder
 	target.set_meta(&"bonus_damage_quarters", quarters % 4)
-	return amount + (quarters >> 2)
+	return quarters >> 2
