@@ -22,6 +22,8 @@ const MAX_MULTIPLIER: int = 5
 @export var mission_text: String = "Alcanza la bandera"
 @export var arena_entry_x: float = -1.0
 @export var arena_objective: String = "Derrota al guardián de la plaza"
+@export var checkpoint_layout: String = ""
+@export var legacy_checkpoints: Dictionary[String, String] = {}
 
 var entry_score := 0
 var score: int = 0
@@ -58,6 +60,11 @@ func _ready() -> void:
 	Sound.play_stage(level_number)
 	var entry := Campaign.entry_for(level_number)
 	var resume := Campaign.take_resume()
+	if not resume.is_empty() and not checkpoint_layout.is_empty() and resume.get("checkpoint_layout", "") != checkpoint_layout:
+		# Preserve the crew and campaign progress when the route itself is replaced.
+		for key in ["removed", "boss_hp", "secondary_medals", "medals_collected", "side_mission_progress"]:
+			resume.erase(key)
+		resume["checkpoint"] = legacy_checkpoints.get(str(resume.get("checkpoint", "")), "SpawnPoint")
 	var state := resume if not resume.is_empty() else entry
 	score = int(state.get("score", 0))
 	entry_score = int(state.get("entry_score", score))
@@ -455,6 +462,8 @@ func _checkpoint_data() -> Dictionary:
 	resume["medals_collected"] = medals_collected
 	resume["side_mission_progress"] = side_mission.progress
 	resume["checkpoint"] = str(get_path_to(player.respawn_point))
+	if not checkpoint_layout.is_empty():
+		resume["checkpoint_layout"] = checkpoint_layout
 	if is_instance_valid(finish_enemy):
 		resume["boss_hp"] = maxi(finish_enemy.hit_points, 1)
 	return resume
@@ -465,7 +474,6 @@ func _restore_checkpoint(resume: Dictionary) -> void:
 	if marker != null and marker.get_parent().has_method(&"activate"):
 		marker.get_parent().call(&"activate", player)
 	elif marker != null:
-		# R9: keep legacy SpawnPoint and the new entry marker valid on resume.
 		for member in crew:
 			member.respawn_point = marker
 	if not resume.has("crew"):

@@ -396,7 +396,8 @@ func _move_player(delta: float) -> void:
 	coyote_left = coyote_time if grounded else maxf(0.0, coyote_left - delta)
 	jump_buffer_left = maxf(0.0, jump_buffer_left - delta)
 	var jump_pressed := free_to_move and (not duel or not guarding) and controls.just_pressed(&"jump")
-	if jump_pressed and grounded and controls.aim > 0.5 and _try_drop_floor():
+	var dropping := jump_pressed and grounded and controls.aim > 0.5 and _try_drop_floor()
+	if dropping:
 		jump_pressed = false
 		grounded = false
 	if jump_pressed:
@@ -409,7 +410,7 @@ func _move_player(delta: float) -> void:
 		air_jump_ready = true
 	if free_to_move and (not duel or not guarding) and (grounded or coyote_left > 0.0) and (jump_pressed or jump_buffer_left > 0.0):
 		_start_jump()
-	elif hybrid_combat() and controls.just_pressed(&"jump") and not grounded and duel_stun_left <= 0.0 and not _priority_pose() and air_jump_ready and combat_energy >= 0.22:
+	elif hybrid_combat() and not dropping and controls.just_pressed(&"jump") and not grounded and duel_stun_left <= 0.0 and not _priority_pose() and air_jump_ready and combat_energy >= 0.22:
 		air_jump_ready = false
 		combat_energy -= 0.22
 		_start_jump()
@@ -790,6 +791,15 @@ func restore_loadout(rounds: int, weapon: int) -> void:
 	if special_ammo == 0:
 		special_selected = false
 	special_ammo_changed.emit(special_ammo, special_weapon)
+
+
+func grant_campaign_ammo(rounds: int) -> int:
+	var added := 0
+	for slot in [HybridLoadout.PRIMARY, HybridLoadout.SECONDARY]:
+		var top_up := mini(rounds, maxi(0, int(hybrid.spec(slot).reserve) - hybrid.reserves[slot]))
+		hybrid.reserves[slot] += top_up
+		added += top_up
+	return added
 
 
 func grant_special_ammo(rounds: int, weapon: int = Weapon.POWER) -> int:

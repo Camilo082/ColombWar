@@ -7,111 +7,79 @@ func _initialize() -> void:
 
 func run() -> void:
 	var campaign := root.get_node("Campaign")
-	campaign.save_path = "user://r9-ruta-%d-%d.cfg" % [OS.get_process_id(), Time.get_ticks_usec()]
-	campaign.load_progress()
-	var graphical := DisplayServer.get_name() != "headless" and DirAccess.dir_exists_absolute("res://Evidencia_R9")
-	var cooperative := "coop" in OS.get_cmdline_user_args()
-	var geometry := "geo" in OS.get_cmdline_user_args()
-	var checkpoints := "checkpoints" in OS.get_cmdline_user_args()
+	campaign.save_path = "user://r9-camara-%d-%d.cfg" % [OS.get_process_id(), Time.get_ticks_usec()]
 	for level in range(1, 8):
-		var roster: Array = [{"profile": 4}]
-		if cooperative:
-			roster.append({"profile": 5})
-		campaign._load_level(level, {"crew": roster})
-		await scene_changed
-		await create_timer(0.20).timeout
-		var stage = current_scene
-		if geometry:
-			for child in stage.get_children():
-				if str(child.name).begins_with("R9Enemigo"):
-					child.queue_free()
-			await process_frame
-		var p = stage.crew[0]
-		var original: float = p.position.x
-		var checkpoint := original + 20
-		var shot_count: int = p.shots_fired
-		for actor in stage.crew:
-			actor.controls.remote = true
-			actor.hybrid.mode = 1
-		if graphical:
-			await RenderingServer.frame_post_draw
-			root.get_texture().get_image().save_png("res://Evidencia_R9/nivel-%d-inicio.png" % level)
-		var furthest := original
-		var stall := 0
-		var double_used := false
-		var jumps := 0
-		var jump_hold := 0
-		var jump_retry := 0
-		var captured := false
-		var ticks := 0
-		for tick in 3400:
-			ticks = tick
-			if not is_instance_valid(stage) or current_scene != stage or p.health == 0:
-				break
-			if p.position.x >= 120 and p.is_on_floor() and (not cooperative or stage.crew[1].position.x >= 55):
-				break
-			if p.position.x > checkpoint:
-				checkpoint = p.position.x + 28
-				stall = 0
-			else:
-				stall += 1
-			var buttons := 0
-			var pressed := 0
-			var aim := 0.0
-			if not geometry and tick % 32 == 3:
-				buttons |= 2
-				pressed |= 2
-			if not geometry and tick % 57 == 11 and p.hybrid.magazines[1] < 3:
-				buttons |= 8
-				pressed |= 8
-				aim = 1.0
-			jump_retry = maxi(0, jump_retry - 1)
-			if jump_retry == 0 and (stall > 24 or p.is_on_wall()) and (p.is_on_floor() or p.air_jump_ready):
-				jump_hold = 24
-				jump_retry = 26
-				pressed |= 1
-				jumps += 1
-			if jump_hold > 0:
-				jump_hold -= 1
-				buttons |= 1
-			if not p.air_jump_ready and not p.is_on_floor():
-				double_used = true
-			p.controls.receive(1.0, aim, buttons, pressed)
-			if cooperative:
-				var partner = stage.crew[1]
-				if partner.health > 0:
-					var gap: float = p.position.x - partner.position.x
-					var move := 1.0 if gap > -5.0 else 0.0
-					partner.controls.receive(move, aim, buttons, pressed)
-			furthest = maxf(furthest, p.position.x)
-			if graphical and not captured and p.position.x > original * 0.49:
-				await RenderingServer.frame_post_draw
-				root.get_texture().get_image().save_png("res://Evidencia_R9/nivel-%d-ruta.png" % level)
-				captured = true
+		for coop in [false, true]:
+			var roster: Array = [{"profile": 1}]
+			if coop:
+				roster.append({"profile": 4})
+			campaign._load_level(level, {"crew": roster})
+			await scene_changed
 			await physics_frame
-		var passed: bool = is_instance_valid(p) and p.position.x >= 120 and p.is_on_floor()
-		if cooperative:
-			passed = passed and stage.crew.size() == 2 and stage.crew[1].health > 0 and stage.crew[1].position.x >= 55
-		var camera := stage.get_node("LevelCamera") as Camera2D
-		passed = passed and camera.get_screen_center_position().distance_to(p.global_position) < 560
-		var end_position: Vector2 = p.position if is_instance_valid(p) else Vector2.ZERO
-		var seconds: float = stage.mission_time if is_instance_valid(stage) else ticks / 60.0
-		print("R9_RUTA nivel=%d modo=%s ok=%s segundos=%.2f alcance=%.0f posicion=%s saltos=%d doble=%s disparos=%d hp=%d" % [level, "coop" if cooperative else "solo", passed, seconds, furthest, end_position, jumps, double_used, p.shots_fired - shot_count if is_instance_valid(p) else 0, p.health if is_instance_valid(p) else 0])
-		if graphical:
-			await RenderingServer.frame_post_draw
-			root.get_texture().get_image().save_png("res://Evidencia_R9/nivel-%d-salida.png" % level)
-		failures += int(not passed)
-		if checkpoints:
-			for checkpoint_path in ["SpawnPoint", "R9Checkpoint1/SpawnPoint"]:
-				var resume := {"checkpoint": checkpoint_path, "mission_time": 31.5, "health": 2}
-				campaign._load_level(level, {"crew": roster}, resume)
-				await scene_changed
-				stage = current_scene
-				var marker := stage.get_node_or_null(checkpoint_path) as Marker2D
-				var restored: bool = marker != null and stage.player.health == 2 and stage.mission_time >= 31.5
-				for actor in stage.crew:
-					restored = restored and actor.respawn_point == marker and actor.global_position.distance_to(marker.global_position) < 100
-				print("R9_PUNTO nivel=%d ruta=%s restaurado=%s" % [level, checkpoint_path, restored])
-				failures += int(not restored)
-	print("R9_RUTA_FAILS ",failures)
+			var stage := current_scene
+			var camera := stage.get_node("LevelCamera") as Camera2D
+			var player = stage.get_node("Player")
+			var origin: Vector2 = player.position
+			var base_zoom := camera.zoom
+			var jump_reached := false
+			var landed := false
+			var step_peak := 0.0
+			var vertical_peak := 0.0
+			var previous := camera.global_position
+			for tick in 115:
+				var buttons := 1 if tick >= 5 and tick < 28 else 0
+				player.controls.remote = true
+				player.controls.receive(1.0 if tick < 65 else 0.0, 0, buttons, 0)
+				if coop:
+					var partner = stage.crew[1]
+					partner.controls.remote = true
+					partner.controls.receive(1 if tick < 30 else 0, 0, 0, 0)
+				await physics_frame
+				step_peak = maxf(step_peak, absf(camera.global_position.x - previous.x))
+				vertical_peak = maxf(vertical_peak, absf(camera.global_position.y - previous.y))
+				previous = camera.global_position
+				jump_reached = jump_reached or player.position.y < origin.y - 25.0
+				landed = landed or (jump_reached and player.is_on_floor())
+			var zoom_ok := camera.zoom.is_equal_approx(base_zoom) if not coop else camera.zoom.x <= base_zoom.x and camera.zoom.x >= base_zoom.x * 0.55 - 0.01
+			var view := camera.get_viewport_rect().size / camera.zoom
+			var visible := Rect2(camera.get_screen_center_position() - view * 0.5, view).grow(1)
+			var crew_visible: bool = stage.crew.all(func(actor: Node2D) -> bool: return visible.has_point(actor.global_position))
+			var travelled: bool = player.position.x - origin.x > 80.0
+			var ok: bool = jump_reached and landed and travelled and zoom_ok and crew_visible and step_peak <= 16.0 and vertical_peak < 10.0
+			print("R9_CAMARA nivel=%d coop=%s ok=%s salto=%s suelo=%s avance=%.0f visibles=%s paso_x=%.1f paso_y=%.1f zoom=%.2f" % [
+				level, coop, ok, jump_reached, landed, player.position.x-origin.x, crew_visible, step_peak, vertical_peak, camera.zoom.x])
+			failures += int(not ok)
+			var checkpoint = stage.get_node("R9Checkpoint1/SpawnPoint")
+			player.global_position = checkpoint.global_position
+			player.velocity = Vector2.ZERO
+			player.controls.receive(0, 0, 0, 0)
+			for frame in 4:
+				await physics_frame
+			var saved: Dictionary = campaign.saved_run.duplicate(true)
+			var saved_ok: bool = saved.get("checkpoint") == "R9Checkpoint1/SpawnPoint" and saved.get("checkpoint_layout") == "r9_arte_cierre"
+			campaign.load_progress()
+			var read_ok: bool = campaign.saved_run.get("checkpoint") == saved.get("checkpoint")
+			campaign._load_level(level, {"crew": roster}, saved)
+			await scene_changed
+			await physics_frame
+			player = current_scene.get_node("Player")
+			var marker := current_scene.get_node("R9Checkpoint1/SpawnPoint") as Marker2D
+			var restored: bool = current_scene.mission_time >= saved.get("mission_time", INF) and player.global_position.distance_to(marker.global_position) < 20.0
+			failures += int(not (saved_ok and read_ok and restored))
+			print("R9_PUNTO nivel=%d coop=%s guardado=%s leido=%s restaurado=%s" % [level, coop, saved_ok, read_ok, restored])
+	await check_legacy_resume(campaign)
+	print("R9_CAMARA_FAILS ", failures)
 	quit(int(failures > 0))
+
+
+func check_legacy_resume(campaign: Node) -> void:
+	var roster := [{"profile": 1, "health": 2}]
+	var old_save := {"checkpoint": "Checkpoint/SpawnPoint", "score": 740, "lives": 2, "crew": roster, "removed": ["Boss"], "boss_hp": 2}
+	campaign._load_level(1, {"crew": roster}, old_save)
+	await scene_changed
+	await physics_frame
+	var stage = current_scene
+	var restored: bool = stage.player.respawn_point == stage.get_node("R9Checkpoint1/SpawnPoint") and stage.player.health == 2 and stage.score == 740 and stage.lives == 2
+	var encounter_intact: bool = is_instance_valid(stage.finish_enemy) and not stage.finish_enemy.is_queued_for_deletion() and stage.finish_enemy.hit_points == stage.finish_enemy.max_health
+	failures += int(not (restored and encounter_intact))
+	print("R9_GUARDADO_ANTERIOR equipo=%s encuentro=%s" % [restored, encounter_intact])

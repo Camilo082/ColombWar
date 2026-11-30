@@ -7,6 +7,7 @@ const CombatEffect = preload("res://scripts/CombatEffect.gd")
 const MissionPickupArt = preload("res://scripts/MissionPickupArt.gd")
 @export_range(1, 20) var rounds: int = 10
 @export_enum("Potente:1", "Triple:2", "Rápida:3") var weapon: int = Player.Weapon.POWER
+@export var refill_campaign_loadout := false
 
 var collected: bool = false
 
@@ -21,7 +22,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if player == null or player.health <= 0 or collected:
 		return
 
-	var added := player.grant_special_ammo(rounds, weapon)
+	var added := player.grant_campaign_ammo(rounds) if refill_campaign_loadout and player.hybrid_combat() else player.grant_special_ammo(rounds, weapon)
 	if added == 0:
 		return
 

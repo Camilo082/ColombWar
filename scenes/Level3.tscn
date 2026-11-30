@@ -1,1437 +1,3631 @@
-[gd_scene load_steps=64 format=3]
+[gd_scene load_steps=153 format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/Silletera.tscn" id="c2_actor"]
-[ext_resource type="PackedScene" path="res://scenes/Cableador.tscn" id="cableador"]
-[ext_resource type="Script" path="res://scripts/MedayorkPresentation.gd" id="campaign_level_art"]
-[ext_resource type="PackedScene" path="res://scenes/Pregonero.tscn" id="pregonero"]
-[ext_resource type="PackedScene" path="res://scenes/Guardagujas.tscn" id="guardagujas"]
-[ext_resource type="PackedScene" path="res://scenes/Farolero.tscn" id="farolero"]
+[ext_resource type="Script" path="res://scripts/LevelState.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/r9_extensos/R9ExtCamera.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/r9_extensos/R9ExtBackground.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/horizonte.png" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/StageHUD.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/LevelGoal.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/Checkpoint.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/AmmoBox.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/Pickup.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/SenadorEterno.tscn" id="11"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/material_borde.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/material_muro.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/material_plataforma.png" id="14"]
+[ext_resource type="PackedScene" path="res://scenes/SoldadoDetallado.tscn" id="23"]
+[ext_resource type="PackedScene" path="res://scenes/Cableador.tscn" id="24"]
+[ext_resource type="PackedScene" path="res://scenes/FastEnemy.tscn" id="25"]
+[ext_resource type="PackedScene" path="res://scenes/FusileroElite.tscn" id="26"]
+[ext_resource type="PackedScene" path="res://scenes/FlyingEnemy.tscn" id="27"]
 
-[ext_resource type="Script" path="res://scripts/MissionBackdrop.gd" id="mission_art"]
-[ext_resource type="Script" path="res://scripts/StageAtmosphere.gd" id="stage_ambient"]
-[ext_resource type="PackedScene" path="res://scenes/FlyingEnemy.tscn" id="flying"]
-[ext_resource type="Script" path="res://scripts/SurfaceArt.gd" id="surface_art"]
-[ext_resource type="Script" path="res://scripts/LevelState.gd" id="state"]
-[ext_resource type="Script" path="res://scripts/LevelCamera.gd" id="camera"]
-[ext_resource type="Script" path="res://scripts/NightSkyline.gd" id="sky"]
-[ext_resource type="Script" path="res://scripts/NightRain.gd" id="rain"]
-[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="player"]
-[ext_resource type="PackedScene" path="res://scenes/StageHUD.tscn" id="hud"]
-[ext_resource type="PackedScene" path="res://scenes/Checkpoint.tscn" id="checkpoint"]
-[ext_resource type="PackedScene" path="res://scenes/LevelGoal.tscn" id="goal"]
-[ext_resource type="PackedScene" path="res://scenes/Enemy.tscn" id="enemy"]
-[ext_resource type="PackedScene" path="res://scenes/NightGuard.tscn" id="armored"]
-[ext_resource type="PackedScene" path="res://scenes/TacticalEnemy.tscn" id="tactical"]
-[ext_resource type="PackedScene" path="res://scenes/SenadorEterno.tscn" id="boss"]
-[ext_resource type="PackedScene" path="res://scenes/MovingPlatform.tscn" id="moving"]
-[ext_resource type="PackedScene" path="res://scenes/Pickup.tscn" id="pickup"]
-[ext_resource type="PackedScene" path="res://scenes/AmmoBox.tscn" id="ammo"]
-[ext_resource type="PackedScene" path="res://scenes/Breakable.tscn" id="prop"]
-[ext_resource type="PackedScene" path="res://scenes/BreakableBarrel.tscn" id="barrel"]
-[ext_resource type="PackedScene" path="res://scenes/BreakableBarricade.tscn" id="barricade"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/dec_arbol.png" id="28"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/dec_farol.png" id="29"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/dec_caja.png" id="30"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/dec_maceta.png" id="31"]
+[ext_resource type="Script" path="res://scripts/r9_extensos/R9ExtAmbient.gd" id="32"]
 
-[ext_resource type="Texture2D" path="res://assets/levels/r9/nivel_03_01.png" id="r9_pan_0"]
-[ext_resource type="Texture2D" path="res://assets/levels/r9/nivel_03_02.png" id="r9_pan_1"]
-[ext_resource type="PackedScene" path="res://scenes/Farolero.tscn" id="r9_enemy"]
-[ext_resource type="PackedScene" path="res://scenes/Checkpoint.tscn" id="r9_checkpoint"]
-[ext_resource type="Texture2D" path="res://assets/levels/congreso_art/pieces/stone.png" id="r9_connector"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/casa_ladrillo.png" id="33"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/casa_montana.png" id="34"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/casa_mural_nueva.png" id="35"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/teleferico.png" id="36"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/estacion_metro.png" id="37"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/metro_nuevo.png" id="38"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/terminal_jaguar.png" id="39"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/soporte_regional.png" id="40"]
 
-[sub_resource type="RectangleShape2D" id="GroundShape"]
-size = Vector2(9280, 96)
 
-[sub_resource type="RectangleShape2D" id="BoundaryShape"]
-size = Vector2(32, 540)
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_1_00.png" id="WallNew0"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_1_01.png" id="WallNew1"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_1_02.png" id="WallNew2"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_1_03.png" id="WallNew3"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_1_04.png" id="WallNew4"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_1_05.png" id="WallNew5"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_1_06.png" id="WallNew6"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_1_07.png" id="WallNew7"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_2_08.png" id="WallNew8"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_2_09.png" id="WallNew9"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_2_10.png" id="WallNew10"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_2_11.png" id="WallNew11"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_2_12.png" id="WallNew12"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_2_13.png" id="WallNew13"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_3_14.png" id="WallNew14"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_3_15.png" id="WallNew15"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_3_16.png" id="WallNew16"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_3_17.png" id="WallNew17"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_3_18.png" id="WallNew18"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_3_19.png" id="WallNew19"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_4_20.png" id="WallNew20"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_4_21.png" id="WallNew21"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_4_22.png" id="WallNew22"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_4_23.png" id="WallNew23"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_4_24.png" id="WallNew24"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_4_25.png" id="WallNew25"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_4_26.png" id="WallNew26"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_4_27.png" id="WallNew27"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_5_28.png" id="WallNew28"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_5_29.png" id="WallNew29"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_5_30.png" id="WallNew30"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_5_31.png" id="WallNew31"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_5_32.png" id="WallNew32"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_5_33.png" id="WallNew33"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_5_34.png" id="WallNew34"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_5_35.png" id="WallNew35"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_6_36.png" id="WallNew36"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_6_37.png" id="WallNew37"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_6_38.png" id="WallNew38"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_6_39.png" id="WallNew39"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_6_40.png" id="WallNew40"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/muro_distrito_6_41.png" id="WallNew41"]
 
-[sub_resource type="RectangleShape2D" id="Shape_BarrierA"]
-size = Vector2(64, 49)
+[ext_resource type="PackedScene" path="res://scenes/Breakable.tscn" id="Crate"]
+[ext_resource type="Texture2D" path="res://assets/levels/r9_extensos/medayork/dec_caja.png" id="CrateArt"]
 
-[sub_resource type="RectangleShape2D" id="Shape_BalconyA"]
-size = Vector2(171, 17)
+[sub_resource type="RectangleShape2D" id="CrateShape"]
+size = Vector2(54.19, 46.0)
 
-[sub_resource type="RectangleShape2D" id="Shape_BalconyB"]
-size = Vector2(182, 17)
+[sub_resource type="RectangleShape2D" id="Shape_0"]
+size = Vector2(955, 206)
 
-[sub_resource type="RectangleShape2D" id="Shape_PlanterA"]
-size = Vector2(62, 53)
+[sub_resource type="RectangleShape2D" id="Shape_1"]
+size = Vector2(956, 242)
 
-[sub_resource type="RectangleShape2D" id="Shape_RoofStepA"]
-size = Vector2(175, 16)
+[sub_resource type="RectangleShape2D" id="Shape_2"]
+size = Vector2(417, 278)
 
-[sub_resource type="RectangleShape2D" id="Shape_RoofStepB"]
-size = Vector2(181, 16)
+[sub_resource type="RectangleShape2D" id="Shape_3"]
+size = Vector2(120, 242)
 
-[sub_resource type="RectangleShape2D" id="Shape_RoofWatch"]
-size = Vector2(234, 16)
+[sub_resource type="RectangleShape2D" id="Shape_4"]
+size = Vector2(418, 278)
 
-[sub_resource type="RectangleShape2D" id="Shape_BarrierB"]
-size = Vector2(70, 56)
+[sub_resource type="RectangleShape2D" id="Shape_5"]
+size = Vector2(956, 314)
 
-[sub_resource type="RectangleShape2D" id="Shape_BalconyC"]
-size = Vector2(178, 18)
+[sub_resource type="RectangleShape2D" id="Shape_6"]
+size = Vector2(955, 278)
 
-[sub_resource type="RectangleShape2D" id="Shape_BalconyD"]
-size = Vector2(195, 18)
+[sub_resource type="RectangleShape2D" id="Shape_7"]
+size = Vector2(956, 206)
 
-[sub_resource type="RectangleShape2D" id="Shape_Stall"]
-size = Vector2(80, 64)
+[sub_resource type="RectangleShape2D" id="Shape_8"]
+size = Vector2(955, 206)
 
-[sub_resource type="RectangleShape2D" id="Shape_BalconyE"]
-size = Vector2(195, 18)
+[sub_resource type="RectangleShape2D" id="Shape_9"]
+size = Vector2(956, 230)
 
-[sub_resource type="RectangleShape2D" id="Shape_BarrierC"]
-size = Vector2(72, 59)
+[sub_resource type="RectangleShape2D" id="Shape_10"]
+size = Vector2(955, 254)
 
-[sub_resource type="RectangleShape2D" id="Shape_RoofStepC"]
-size = Vector2(186, 18)
+[sub_resource type="RectangleShape2D" id="Shape_11"]
+size = Vector2(956, 230)
 
-[sub_resource type="RectangleShape2D" id="Shape_RoofStepD"]
-size = Vector2(164, 18)
+[sub_resource type="RectangleShape2D" id="Shape_12"]
+size = Vector2(955, 206)
 
-[sub_resource type="RectangleShape2D" id="Shape_PlanterB"]
-size = Vector2(66, 46)
+[sub_resource type="RectangleShape2D" id="Shape_13"]
+size = Vector2(956, 206)
 
-[sub_resource type="RectangleShape2D" id="Shape_RoofStepE"]
-size = Vector2(188, 16)
+[sub_resource type="RectangleShape2D" id="Shape_14"]
+size = Vector2(955, 206)
 
-[sub_resource type="RectangleShape2D" id="Shape_RoofStepF"]
-size = Vector2(163, 16)
+[sub_resource type="RectangleShape2D" id="Shape_15"]
+size = Vector2(956, 206)
 
-[sub_resource type="RectangleShape2D" id="Shape_RoofWatchB"]
-size = Vector2(255, 16)
+[sub_resource type="RectangleShape2D" id="Shape_16"]
+size = Vector2(955, 242)
 
-[sub_resource type="RectangleShape2D" id="Shape_BarrierD"]
-size = Vector2(60, 57)
+[sub_resource type="RectangleShape2D" id="Shape_17"]
+size = Vector2(956, 278)
 
-[sub_resource type="RectangleShape2D" id="Shape_ShopAwning"]
-size = Vector2(188, 18)
+[sub_resource type="RectangleShape2D" id="Shape_18"]
+size = Vector2(955, 242)
 
-[sub_resource type="RectangleShape2D" id="Shape_RoofStepG"]
-size = Vector2(204, 18)
+[sub_resource type="RectangleShape2D" id="Shape_19"]
+size = Vector2(956, 206)
 
-[sub_resource type="RectangleShape2D" id="Shape_StallB"]
-size = Vector2(72, 59)
+[sub_resource type="RectangleShape2D" id="Shape_20"]
+size = Vector2(955, 206)
 
-[sub_resource type="RectangleShape2D" id="Shape_RoofStepH"]
-size = Vector2(181, 18)
+[sub_resource type="RectangleShape2D" id="Shape_21"]
+size = Vector2(956, 242)
 
-[sub_resource type="RectangleShape2D" id="Shape_RoofStepI"]
-size = Vector2(173, 18)
+[sub_resource type="RectangleShape2D" id="Shape_22"]
+size = Vector2(955, 278)
 
-[sub_resource type="RectangleShape2D" id="Shape_BarrierE"]
-size = Vector2(63, 53)
+[sub_resource type="RectangleShape2D" id="Shape_23"]
+size = Vector2(418, 242)
 
-[sub_resource type="RectangleShape2D" id="Shape_ArenaAwning"]
-size = Vector2(186, 17)
+[sub_resource type="RectangleShape2D" id="Shape_24"]
+size = Vector2(120, 206)
 
-[sub_resource type="RectangleShape2D" id="Shape_ArenaRoof"]
-size = Vector2(155, 17)
+[sub_resource type="RectangleShape2D" id="Shape_25"]
+size = Vector2(418, 242)
 
-[sub_resource type="RectangleShape2D" id="Shape_CableLanding"]
-size = Vector2(194, 16)
+[sub_resource type="RectangleShape2D" id="Shape_26"]
+size = Vector2(955, 278)
 
-[node name="Level3" type="Node2D"]
-script = ExtResource("state")
+[sub_resource type="RectangleShape2D" id="Shape_27"]
+size = Vector2(956, 206)
+
+[sub_resource type="RectangleShape2D" id="Shape_28"]
+size = Vector2(955, 206)
+
+[sub_resource type="RectangleShape2D" id="Shape_29"]
+size = Vector2(956, 224)
+
+[sub_resource type="RectangleShape2D" id="Shape_30"]
+size = Vector2(417, 242)
+
+[sub_resource type="RectangleShape2D" id="Shape_31"]
+size = Vector2(120, 206)
+
+[sub_resource type="RectangleShape2D" id="Shape_32"]
+size = Vector2(418, 242)
+
+[sub_resource type="RectangleShape2D" id="Shape_33"]
+size = Vector2(956, 224)
+
+[sub_resource type="RectangleShape2D" id="Shape_34"]
+size = Vector2(955, 206)
+
+[sub_resource type="RectangleShape2D" id="Shape_35"]
+size = Vector2(956, 206)
+
+[sub_resource type="RectangleShape2D" id="Shape_36"]
+size = Vector2(955, 206)
+
+[sub_resource type="RectangleShape2D" id="Shape_37"]
+size = Vector2(956, 224)
+
+[sub_resource type="RectangleShape2D" id="Shape_38"]
+size = Vector2(956, 242)
+
+[sub_resource type="RectangleShape2D" id="Shape_39"]
+size = Vector2(956, 224)
+
+[sub_resource type="RectangleShape2D" id="Shape_40"]
+size = Vector2(956, 206)
+
+[sub_resource type="RectangleShape2D" id="Shape_41"]
+size = Vector2(956, 206)
+
+[sub_resource type="RectangleShape2D" id="Shape_42"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_43"]
+size = Vector2(172, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_44"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_45"]
+size = Vector2(180, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_46"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_47"]
+size = Vector2(172, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_48"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_49"]
+size = Vector2(172, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_50"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_51"]
+size = Vector2(172, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_52"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_53"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_54"]
+size = Vector2(172, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_55"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_56"]
+size = Vector2(172, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_57"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_58"]
+size = Vector2(172, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_59"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_60"]
+size = Vector2(180, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_61"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_62"]
+size = Vector2(172, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_63"]
+size = Vector2(180, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_64"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_65"]
+size = Vector2(172, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_66"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_67"]
+size = Vector2(172, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_68"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_69"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_70"]
+size = Vector2(172, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_71"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_72"]
+size = Vector2(172, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_73"]
+size = Vector2(32, 1150)
+
+[sub_resource type="RectangleShape2D" id="Shape_74"]
+size = Vector2(32, 1150)
+
+[node name="R9_medayork" type="Node2D"]
+script = ExtResource("1")
 level_number = 3
+checkpoint_layout = "r9_arte_cierre"
+legacy_checkpoints = Dictionary[String, String]({
+"CheckpointMarket/SpawnPoint": "R9Checkpoint1/SpawnPoint",
+"CheckpointRooftops/SpawnPoint": "R9Checkpoint3/SpawnPoint",
+"CheckpointArena/SpawnPoint": "R9ArenaCheckpoint/SpawnPoint"
+})
 finish_enemy_path = NodePath("Boss")
 mission_text = "Cruza Medayork hasta la torre"
-arena_entry_x = 8200.0
+arena_entry_x = 33400.0
 arena_objective = "Derrota a Senador Eterno"
 
-[node name="Sky" type="Polygon2D" parent="."]
-z_index = -5
-polygon = PackedVector2Array(0, -24, 9280, -24, 9280, 444, 0, 444)
-vertex_colors = PackedColorArray(0.055, 0.085, 0.145, 1, 0.055, 0.085, 0.145, 1, 0.22, 0.31, 0.39, 1, 0.22, 0.31, 0.39, 1)
-
-[node name="DistantSkyline" type="Node2D" parent="."]
-z_index = -4
-script = ExtResource("sky")
-distant = true
-depth = 0.54
-
-[node name="NearSkyline" type="Node2D" parent="."]
-z_index = -3
-script = ExtResource("sky")
-depth = 0.24
-
-[node name="Lights" type="Node2D" parent="."]
-z_index = -1
-
-[node name="Glow0" type="Polygon2D" parent="Lights"]
-color = Color(1, 0.70, 0.33, 0.115)
-polygon = PackedVector2Array(277, 344, 295, 344, 351, 444, 221, 444)
-
-[node name="Post0" type="Polygon2D" parent="Lights"]
-color = Color(0.24, 0.31, 0.37, 1)
-polygon = PackedVector2Array(283, 343, 289, 343, 289, 444, 283, 444)
-
-[node name="Lamp0" type="Polygon2D" parent="Lights"]
-color = Color(0.97, 0.80, 0.48, 1)
-polygon = PackedVector2Array(275, 337, 297, 337, 297, 345, 275, 345)
-
-[node name="Glow1" type="Polygon2D" parent="Lights"]
-color = Color(1, 0.70, 0.33, 0.115)
-polygon = PackedVector2Array(971, 344, 989, 344, 1045, 444, 915, 444)
-
-[node name="Post1" type="Polygon2D" parent="Lights"]
-color = Color(0.24, 0.31, 0.37, 1)
-polygon = PackedVector2Array(977, 343, 983, 343, 983, 444, 977, 444)
-
-[node name="Lamp1" type="Polygon2D" parent="Lights"]
-color = Color(0.97, 0.80, 0.48, 1)
-polygon = PackedVector2Array(969, 337, 991, 337, 991, 345, 969, 345)
-
-[node name="Glow2" type="Polygon2D" parent="Lights"]
-color = Color(1, 0.70, 0.33, 0.115)
-polygon = PackedVector2Array(1701, 344, 1719, 344, 1775, 444, 1645, 444)
-
-[node name="Post2" type="Polygon2D" parent="Lights"]
-color = Color(0.24, 0.31, 0.37, 1)
-polygon = PackedVector2Array(1707, 343, 1713, 343, 1713, 444, 1707, 444)
-
-[node name="Lamp2" type="Polygon2D" parent="Lights"]
-color = Color(0.97, 0.80, 0.48, 1)
-polygon = PackedVector2Array(1699, 337, 1721, 337, 1721, 345, 1699, 345)
-
-[node name="Glow3" type="Polygon2D" parent="Lights"]
-color = Color(1, 0.70, 0.33, 0.115)
-polygon = PackedVector2Array(2431, 344, 2449, 344, 2505, 444, 2375, 444)
-
-[node name="Post3" type="Polygon2D" parent="Lights"]
-color = Color(0.24, 0.31, 0.37, 1)
-polygon = PackedVector2Array(2437, 343, 2443, 343, 2443, 444, 2437, 444)
-
-[node name="Lamp3" type="Polygon2D" parent="Lights"]
-color = Color(0.97, 0.80, 0.48, 1)
-polygon = PackedVector2Array(2429, 337, 2451, 337, 2451, 345, 2429, 345)
-
-[node name="Glow4" type="Polygon2D" parent="Lights"]
-color = Color(1, 0.70, 0.33, 0.115)
-polygon = PackedVector2Array(3231, 344, 3249, 344, 3305, 444, 3175, 444)
-
-[node name="Post4" type="Polygon2D" parent="Lights"]
-color = Color(0.24, 0.31, 0.37, 1)
-polygon = PackedVector2Array(3237, 343, 3243, 343, 3243, 444, 3237, 444)
-
-[node name="Lamp4" type="Polygon2D" parent="Lights"]
-color = Color(0.97, 0.80, 0.48, 1)
-polygon = PackedVector2Array(3229, 337, 3251, 337, 3251, 345, 3229, 345)
-
-[node name="Glow5" type="Polygon2D" parent="Lights"]
-color = Color(1, 0.70, 0.33, 0.115)
-polygon = PackedVector2Array(3956, 344, 3974, 344, 4030, 444, 3900, 444)
-
-[node name="Post5" type="Polygon2D" parent="Lights"]
-color = Color(0.24, 0.31, 0.37, 1)
-polygon = PackedVector2Array(3962, 343, 3968, 343, 3968, 444, 3962, 444)
-
-[node name="Lamp5" type="Polygon2D" parent="Lights"]
-color = Color(0.97, 0.80, 0.48, 1)
-polygon = PackedVector2Array(3954, 337, 3976, 337, 3976, 345, 3954, 345)
-
-[node name="Glow6" type="Polygon2D" parent="Lights"]
-color = Color(1, 0.70, 0.33, 0.115)
-polygon = PackedVector2Array(4651, 344, 4669, 344, 4725, 444, 4595, 444)
-
-[node name="Post6" type="Polygon2D" parent="Lights"]
-color = Color(0.24, 0.31, 0.37, 1)
-polygon = PackedVector2Array(4657, 343, 4663, 343, 4663, 444, 4657, 444)
-
-[node name="Lamp6" type="Polygon2D" parent="Lights"]
-color = Color(0.97, 0.80, 0.48, 1)
-polygon = PackedVector2Array(4649, 337, 4671, 337, 4671, 345, 4649, 345)
-
-[node name="Glow7" type="Polygon2D" parent="Lights"]
-color = Color(1, 0.70, 0.33, 0.115)
-polygon = PackedVector2Array(5351, 344, 5369, 344, 5425, 444, 5295, 444)
-
-[node name="Post7" type="Polygon2D" parent="Lights"]
-color = Color(0.24, 0.31, 0.37, 1)
-polygon = PackedVector2Array(5357, 343, 5363, 343, 5363, 444, 5357, 444)
-
-[node name="Lamp7" type="Polygon2D" parent="Lights"]
-color = Color(0.97, 0.80, 0.48, 1)
-polygon = PackedVector2Array(5349, 337, 5371, 337, 5371, 345, 5349, 345)
-
-[node name="Glow8" type="Polygon2D" parent="Lights"]
-color = Color(1, 0.70, 0.33, 0.115)
-polygon = PackedVector2Array(6061, 344, 6079, 344, 6135, 444, 6005, 444)
-
-[node name="Post8" type="Polygon2D" parent="Lights"]
-color = Color(0.24, 0.31, 0.37, 1)
-polygon = PackedVector2Array(6067, 343, 6073, 343, 6073, 444, 6067, 444)
-
-[node name="Lamp8" type="Polygon2D" parent="Lights"]
-color = Color(0.97, 0.80, 0.48, 1)
-polygon = PackedVector2Array(6059, 337, 6081, 337, 6081, 345, 6059, 345)
-
-[node name="Glow9" type="Polygon2D" parent="Lights"]
-color = Color(1, 0.70, 0.33, 0.115)
-polygon = PackedVector2Array(6781, 344, 6799, 344, 6855, 444, 6725, 444)
-
-[node name="Post9" type="Polygon2D" parent="Lights"]
-color = Color(0.24, 0.31, 0.37, 1)
-polygon = PackedVector2Array(6787, 343, 6793, 343, 6793, 444, 6787, 444)
-
-[node name="Lamp9" type="Polygon2D" parent="Lights"]
-color = Color(0.97, 0.80, 0.48, 1)
-polygon = PackedVector2Array(6779, 337, 6801, 337, 6801, 345, 6779, 345)
-
-[node name="Glow10" type="Polygon2D" parent="Lights"]
-color = Color(1, 0.70, 0.33, 0.115)
-polygon = PackedVector2Array(7441, 344, 7459, 344, 7515, 444, 7385, 444)
-
-[node name="Post10" type="Polygon2D" parent="Lights"]
-color = Color(0.24, 0.31, 0.37, 1)
-polygon = PackedVector2Array(7447, 343, 7453, 343, 7453, 444, 7447, 444)
-
-[node name="Lamp10" type="Polygon2D" parent="Lights"]
-color = Color(0.97, 0.80, 0.48, 1)
-polygon = PackedVector2Array(7439, 337, 7461, 337, 7461, 345, 7439, 345)
-
-[node name="Glow11" type="Polygon2D" parent="Lights"]
-color = Color(1, 0.70, 0.33, 0.115)
-polygon = PackedVector2Array(8071, 344, 8089, 344, 8145, 444, 8015, 444)
-
-[node name="Post11" type="Polygon2D" parent="Lights"]
-color = Color(0.24, 0.31, 0.37, 1)
-polygon = PackedVector2Array(8077, 343, 8083, 343, 8083, 444, 8077, 444)
-
-[node name="Lamp11" type="Polygon2D" parent="Lights"]
-color = Color(0.97, 0.80, 0.48, 1)
-polygon = PackedVector2Array(8069, 337, 8091, 337, 8091, 345, 8069, 345)
-
-[node name="Glow12" type="Polygon2D" parent="Lights"]
-color = Color(1, 0.70, 0.33, 0.115)
-polygon = PackedVector2Array(8471, 344, 8489, 344, 8545, 444, 8415, 444)
-
-[node name="Post12" type="Polygon2D" parent="Lights"]
-color = Color(0.24, 0.31, 0.37, 1)
-polygon = PackedVector2Array(8477, 343, 8483, 343, 8483, 444, 8477, 444)
-
-[node name="Lamp12" type="Polygon2D" parent="Lights"]
-color = Color(0.97, 0.80, 0.48, 1)
-polygon = PackedVector2Array(8469, 337, 8491, 337, 8491, 345, 8469, 345)
-
-[node name="Glow13" type="Polygon2D" parent="Lights"]
-color = Color(1, 0.70, 0.33, 0.115)
-polygon = PackedVector2Array(8781, 344, 8799, 344, 8855, 444, 8725, 444)
-
-[node name="Post13" type="Polygon2D" parent="Lights"]
-color = Color(0.24, 0.31, 0.37, 1)
-polygon = PackedVector2Array(8787, 343, 8793, 343, 8793, 444, 8787, 444)
-
-[node name="Lamp13" type="Polygon2D" parent="Lights"]
-color = Color(0.97, 0.80, 0.48, 1)
-polygon = PackedVector2Array(8779, 337, 8801, 337, 8801, 345, 8779, 345)
-
-[node name="Glow14" type="Polygon2D" parent="Lights"]
-color = Color(1, 0.70, 0.33, 0.115)
-polygon = PackedVector2Array(9091, 344, 9109, 344, 9165, 444, 9035, 444)
-
-[node name="Post14" type="Polygon2D" parent="Lights"]
-color = Color(0.24, 0.31, 0.37, 1)
-polygon = PackedVector2Array(9097, 343, 9103, 343, 9103, 444, 9097, 444)
-
-[node name="Lamp14" type="Polygon2D" parent="Lights"]
-color = Color(0.97, 0.80, 0.48, 1)
-polygon = PackedVector2Array(9089, 337, 9111, 337, 9111, 345, 9089, 345)
-
-[node name="Calle13" type="Label" parent="Lights"]
-visible = false
-offset_left = 95.0
-offset_top = 332.0
-offset_right = 334.0
-offset_bottom = 363.0
-mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.86, 0.59, 1)
-theme_override_colors/font_outline_color = Color(0.08, 0.12, 0.17, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 19
-text = "Calle 13 · Centro"
-
-[node name="Panaderia" type="Label" parent="Lights"]
-visible = false
-offset_left = 1180.0
-offset_top = 332.0
-offset_right = 1419.0
-offset_bottom = 363.0
-mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.86, 0.59, 1)
-theme_override_colors/font_outline_color = Color(0.08, 0.12, 0.17, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 19
-text = "Panadería"
-
-[node name="Plazoleta" type="Label" parent="Lights"]
-visible = false
-offset_left = 3350.0
-offset_top = 332.0
-offset_right = 3589.0
-offset_bottom = 363.0
-mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.86, 0.59, 1)
-theme_override_colors/font_outline_color = Color(0.08, 0.12, 0.17, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 19
-text = "Plazoleta"
-
-[node name="Mirador" type="Label" parent="Lights"]
-visible = false
-offset_left = 5155.0
-offset_top = 332.0
-offset_right = 5394.0
-offset_bottom = 363.0
-mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.86, 0.59, 1)
-theme_override_colors/font_outline_color = Color(0.08, 0.12, 0.17, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 19
-text = "Paso a las azoteas"
-
-[node name="Taller" type="Label" parent="Lights"]
-visible = false
-offset_left = 6700.0
-offset_top = 332.0
-offset_right = 6939.0
-offset_bottom = 363.0
-mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.86, 0.59, 1)
-theme_override_colors/font_outline_color = Color(0.08, 0.12, 0.17, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 19
-text = "Taller"
-
-[node name="Arena" type="Label" parent="Lights"]
-visible = false
-offset_left = 8210.0
-offset_top = 332.0
-offset_right = 8449.0
-offset_bottom = 363.0
-mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.86, 0.59, 1)
-theme_override_colors/font_outline_color = Color(0.08, 0.12, 0.17, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 19
-text = "Plaza de los Faroles"
-
-[node name="FarAtmosphere" type="Node2D" parent="."]
-z_index = -4
-script = ExtResource("stage_ambient")
-palette = 2
-level_width = 9280
-
-[node name="NearAtmosphere" type="Node2D" parent="."]
-z_index = -1
-script = ExtResource("stage_ambient")
-palette = 2
-level_width = 9280
-foreground = true
-
-[node name="Street" type="Node2D" parent="."]
-
-[node name="Ground" type="StaticBody2D" parent="Street"]
-position = Vector2(4640, 492)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/Ground"]
-shape = SubResource("GroundShape")
-
-[node name="Asphalt" type="Polygon2D" parent="Street"]
-color = Color(0.13, 0.19, 0.25, 1)
-polygon = PackedVector2Array(0, 444, 9280, 444, 9280, 540, 0, 540)
-
-[node name="Curb" type="Polygon2D" parent="Street"]
-color = Color(0.35, 0.50, 0.58, 1)
-polygon = PackedVector2Array(0, 444, 9280, 444, 9280, 450, 0, 450)
-
-[node name="RainStripe" type="Polygon2D" parent="Street"]
-color = Color(0.26, 0.34, 0.39, 1)
-polygon = PackedVector2Array(0, 480, 9280, 480, 9280, 483, 0, 483)
-
-[node name="Boundaries" type="StaticBody2D" parent="Street"]
-
-[node name="Left" type="CollisionShape2D" parent="Street/Boundaries"]
-position = Vector2(-3110.56, 270)
-shape = SubResource("BoundaryShape")
-
-[node name="Right" type="CollisionShape2D" parent="Street/Boundaries"]
-position = Vector2(9296, 270)
-shape = SubResource("BoundaryShape")
-
-[node name="BarrierA" type="StaticBody2D" parent="Street"]
-position = Vector2(630, 395)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/BarrierA"]
-position = Vector2(32, 24.5)
-shape = SubResource("Shape_BarrierA")
-
-[node name="Body" type="Polygon2D" parent="Street/BarrierA"]
-color = Color(0.38, 0.30, 0.29, 1)
-polygon = PackedVector2Array(0, 0, 64, 0, 64, 49, 0, 49)
-
-[node name="Edge" type="Polygon2D" parent="Street/BarrierA"]
-color = Color(0.72, 0.55, 0.36, 1)
-polygon = PackedVector2Array(0, 0, 64, 0, 64, 5, 0, 5)
-
-[node name="BalconyA" type="StaticBody2D" parent="Street"]
-position = Vector2(790, 376)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/BalconyA"]
-position = Vector2(85.5, 8.5)
-shape = SubResource("Shape_BalconyA")
+[node name="Horizonte" type="Sprite2D" parent="."]
+z_index = -10
+centered = false
+texture_filter = 1
+texture = ExtResource("4")
+script = ExtResource("3")
+world_width = 34400.0
+
+[node name="Ground0" type="StaticBody2D" parent="."]
+position = Vector2(477.5, 547.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground0"]
+shape = SubResource("Shape_0")
+
+[node name="GroundEdge0" type="Sprite2D" parent="."]
+position = Vector2(0.00, 444.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1002.7500, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall0" type="Sprite2D" parent="."]
+position = Vector2(0.00, 464.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew0")
+region_enabled = true
+region_rect = Rect2(0, 0, 955, 186)
+scale = Vector2(1, 1)
+
+[node name="Ground1" type="StaticBody2D" parent="."]
+position = Vector2(1433.0, 529.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground1"]
+shape = SubResource("Shape_1")
+
+[node name="GroundEdge1" type="Sprite2D" parent="."]
+position = Vector2(955.00, 408.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1003.8000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall1" type="Sprite2D" parent="."]
+position = Vector2(955.00, 428.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew1")
+region_enabled = true
+region_rect = Rect2(0, 0, 956, 222)
+scale = Vector2(1, 1)
+
+[node name="Ground2" type="StaticBody2D" parent="."]
+position = Vector2(2119.5, 511.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground2"]
+shape = SubResource("Shape_2")
+
+[node name="GroundEdge2" type="Sprite2D" parent="."]
+position = Vector2(1911.00, 372.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 437.8500, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall2" type="Sprite2D" parent="."]
+position = Vector2(1911.00, 392.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew2")
+region_enabled = true
+region_rect = Rect2(0, 0, 417, 258)
+scale = Vector2(1, 1)
+
+[node name="Ground3" type="StaticBody2D" parent="."]
+position = Vector2(2388.0, 529.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground3"]
+shape = SubResource("Shape_3")
+
+[node name="GroundEdge3" type="Sprite2D" parent="."]
+position = Vector2(2328.00, 408.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 126.0000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall3" type="Sprite2D" parent="."]
+position = Vector2(2328.00, 428.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew3")
+region_enabled = true
+region_rect = Rect2(0, 0, 120, 222)
+scale = Vector2(1, 1)
+
+[node name="Ground4" type="StaticBody2D" parent="."]
+position = Vector2(2657.0, 511.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground4"]
+shape = SubResource("Shape_4")
+
+[node name="GroundEdge4" type="Sprite2D" parent="."]
+position = Vector2(2448.00, 372.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 438.9000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall4" type="Sprite2D" parent="."]
+position = Vector2(2448.00, 392.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew4")
+region_enabled = true
+region_rect = Rect2(0, 0, 418, 258)
+scale = Vector2(1, 1)
+
+[node name="Ground5" type="StaticBody2D" parent="."]
+position = Vector2(3344.0, 493.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground5"]
+shape = SubResource("Shape_5")
+
+[node name="GroundEdge5" type="Sprite2D" parent="."]
+position = Vector2(2866.00, 336.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1003.8000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall5" type="Sprite2D" parent="."]
+position = Vector2(2866.00, 356.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew5")
+region_enabled = true
+region_rect = Rect2(0, 0, 956, 294)
+scale = Vector2(1, 1)
+
+[node name="Ground6" type="StaticBody2D" parent="."]
+position = Vector2(4299.5, 511.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground6"]
+shape = SubResource("Shape_6")
+
+[node name="GroundEdge6" type="Sprite2D" parent="."]
+position = Vector2(3822.00, 372.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1002.7500, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall6" type="Sprite2D" parent="."]
+position = Vector2(3822.00, 392.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew6")
+region_enabled = true
+region_rect = Rect2(0, 0, 955, 258)
+scale = Vector2(1, 1)
+
+[node name="Ground7" type="StaticBody2D" parent="."]
+position = Vector2(5255.0, 547.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground7"]
+shape = SubResource("Shape_7")
+
+[node name="GroundEdge7" type="Sprite2D" parent="."]
+position = Vector2(4777.00, 444.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1003.8000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall7" type="Sprite2D" parent="."]
+position = Vector2(4777.00, 464.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew7")
+region_enabled = true
+region_rect = Rect2(0, 0, 956, 186)
+scale = Vector2(1, 1)
+
+[node name="Ground8" type="StaticBody2D" parent="."]
+position = Vector2(6210.5, 547.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground8"]
+shape = SubResource("Shape_8")
+
+[node name="GroundEdge8" type="Sprite2D" parent="."]
+position = Vector2(5733.00, 444.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1002.7500, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall8" type="Sprite2D" parent="."]
+position = Vector2(5733.00, 464.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew8")
+region_enabled = true
+region_rect = Rect2(0, 0, 955, 186)
+scale = Vector2(1, 1)
+
+[node name="Ground9" type="StaticBody2D" parent="."]
+position = Vector2(7166.0, 535.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground9"]
+shape = SubResource("Shape_9")
+
+[node name="GroundEdge9" type="Sprite2D" parent="."]
+position = Vector2(6688.00, 420.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1003.8000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall9" type="Sprite2D" parent="."]
+position = Vector2(6688.00, 440.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew9")
+region_enabled = true
+region_rect = Rect2(0, 0, 956, 210)
+scale = Vector2(1, 1)
+
+[node name="Ground10" type="StaticBody2D" parent="."]
+position = Vector2(8121.5, 523.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground10"]
+shape = SubResource("Shape_10")
+
+[node name="GroundEdge10" type="Sprite2D" parent="."]
+position = Vector2(7644.00, 396.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1002.7500, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall10" type="Sprite2D" parent="."]
+position = Vector2(7644.00, 416.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew10")
+region_enabled = true
+region_rect = Rect2(0, 0, 955, 234)
+scale = Vector2(1, 1)
+
+[node name="Ground11" type="StaticBody2D" parent="."]
+position = Vector2(9077.0, 535.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground11"]
+shape = SubResource("Shape_11")
+
+[node name="GroundEdge11" type="Sprite2D" parent="."]
+position = Vector2(8599.00, 420.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1003.8000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall11" type="Sprite2D" parent="."]
+position = Vector2(8599.00, 440.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew11")
+region_enabled = true
+region_rect = Rect2(0, 0, 956, 210)
+scale = Vector2(1, 1)
+
+[node name="Ground12" type="StaticBody2D" parent="."]
+position = Vector2(10032.5, 547.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground12"]
+shape = SubResource("Shape_12")
+
+[node name="GroundEdge12" type="Sprite2D" parent="."]
+position = Vector2(9555.00, 444.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1002.7500, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall12" type="Sprite2D" parent="."]
+position = Vector2(9555.00, 464.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew12")
+region_enabled = true
+region_rect = Rect2(0, 0, 955, 186)
+scale = Vector2(1, 1)
+
+[node name="Ground13" type="StaticBody2D" parent="."]
+position = Vector2(10988.0, 547.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground13"]
+shape = SubResource("Shape_13")
+
+[node name="GroundEdge13" type="Sprite2D" parent="."]
+position = Vector2(10510.00, 444.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1003.8000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall13" type="Sprite2D" parent="."]
+position = Vector2(10510.00, 464.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew13")
+region_enabled = true
+region_rect = Rect2(0, 0, 956, 186)
+scale = Vector2(1, 1)
+
+[node name="Ground14" type="StaticBody2D" parent="."]
+position = Vector2(11943.5, 547.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground14"]
+shape = SubResource("Shape_14")
+
+[node name="GroundEdge14" type="Sprite2D" parent="."]
+position = Vector2(11466.00, 444.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1002.7500, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall14" type="Sprite2D" parent="."]
+position = Vector2(11466.00, 464.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew14")
+region_enabled = true
+region_rect = Rect2(0, 0, 955, 186)
+scale = Vector2(1, 1)
+
+[node name="Ground15" type="StaticBody2D" parent="."]
+position = Vector2(12899.0, 547.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground15"]
+shape = SubResource("Shape_15")
+
+[node name="GroundEdge15" type="Sprite2D" parent="."]
+position = Vector2(12421.00, 444.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1003.8000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall15" type="Sprite2D" parent="."]
+position = Vector2(12421.00, 464.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew15")
+region_enabled = true
+region_rect = Rect2(0, 0, 956, 186)
+scale = Vector2(1, 1)
+
+[node name="Ground16" type="StaticBody2D" parent="."]
+position = Vector2(13854.5, 529.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground16"]
+shape = SubResource("Shape_16")
+
+[node name="GroundEdge16" type="Sprite2D" parent="."]
+position = Vector2(13377.00, 408.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1002.7500, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall16" type="Sprite2D" parent="."]
+position = Vector2(13377.00, 428.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew16")
+region_enabled = true
+region_rect = Rect2(0, 0, 955, 222)
+scale = Vector2(1, 1)
+
+[node name="Ground17" type="StaticBody2D" parent="."]
+position = Vector2(14810.0, 511.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground17"]
+shape = SubResource("Shape_17")
+
+[node name="GroundEdge17" type="Sprite2D" parent="."]
+position = Vector2(14332.00, 372.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1003.8000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall17" type="Sprite2D" parent="."]
+position = Vector2(14332.00, 392.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew17")
+region_enabled = true
+region_rect = Rect2(0, 0, 956, 258)
+scale = Vector2(1, 1)
+
+[node name="Ground18" type="StaticBody2D" parent="."]
+position = Vector2(15765.5, 529.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground18"]
+shape = SubResource("Shape_18")
+
+[node name="GroundEdge18" type="Sprite2D" parent="."]
+position = Vector2(15288.00, 408.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1002.7500, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall18" type="Sprite2D" parent="."]
+position = Vector2(15288.00, 428.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew18")
+region_enabled = true
+region_rect = Rect2(0, 0, 955, 222)
+scale = Vector2(1, 1)
+
+[node name="Ground19" type="StaticBody2D" parent="."]
+position = Vector2(16721.0, 547.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground19"]
+shape = SubResource("Shape_19")
+
+[node name="GroundEdge19" type="Sprite2D" parent="."]
+position = Vector2(16243.00, 444.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1003.8000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall19" type="Sprite2D" parent="."]
+position = Vector2(16243.00, 464.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew19")
+region_enabled = true
+region_rect = Rect2(0, 0, 956, 186)
+scale = Vector2(1, 1)
+
+[node name="Ground20" type="StaticBody2D" parent="."]
+position = Vector2(17676.5, 547.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground20"]
+shape = SubResource("Shape_20")
+
+[node name="GroundEdge20" type="Sprite2D" parent="."]
+position = Vector2(17199.00, 444.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1002.7500, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall20" type="Sprite2D" parent="."]
+position = Vector2(17199.00, 464.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew20")
+region_enabled = true
+region_rect = Rect2(0, 0, 955, 186)
+scale = Vector2(1, 1)
+
+[node name="Ground21" type="StaticBody2D" parent="."]
+position = Vector2(18632.0, 529.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground21"]
+shape = SubResource("Shape_21")
+
+[node name="GroundEdge21" type="Sprite2D" parent="."]
+position = Vector2(18154.00, 408.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1003.8000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall21" type="Sprite2D" parent="."]
+position = Vector2(18154.00, 428.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew21")
+region_enabled = true
+region_rect = Rect2(0, 0, 956, 222)
+scale = Vector2(1, 1)
+
+[node name="Ground22" type="StaticBody2D" parent="."]
+position = Vector2(19587.5, 511.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground22"]
+shape = SubResource("Shape_22")
+
+[node name="GroundEdge22" type="Sprite2D" parent="."]
+position = Vector2(19110.00, 372.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1002.7500, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall22" type="Sprite2D" parent="."]
+position = Vector2(19110.00, 392.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew22")
+region_enabled = true
+region_rect = Rect2(0, 0, 955, 258)
+scale = Vector2(1, 1)
+
+[node name="Ground23" type="StaticBody2D" parent="."]
+position = Vector2(20274.0, 529.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground23"]
+shape = SubResource("Shape_23")
+
+[node name="GroundEdge23" type="Sprite2D" parent="."]
+position = Vector2(20065.00, 408.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 438.9000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall23" type="Sprite2D" parent="."]
+position = Vector2(20065.00, 428.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew23")
+region_enabled = true
+region_rect = Rect2(0, 0, 418, 222)
+scale = Vector2(1, 1)
+
+[node name="Ground24" type="StaticBody2D" parent="."]
+position = Vector2(20543.0, 547.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground24"]
+shape = SubResource("Shape_24")
+
+[node name="GroundEdge24" type="Sprite2D" parent="."]
+position = Vector2(20483.00, 444.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 126.0000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall24" type="Sprite2D" parent="."]
+position = Vector2(20483.00, 464.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew24")
+region_enabled = true
+region_rect = Rect2(0, 0, 120, 186)
+scale = Vector2(1, 1)
+
+[node name="Ground25" type="StaticBody2D" parent="."]
+position = Vector2(20812.0, 529.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground25"]
+shape = SubResource("Shape_25")
+
+[node name="GroundEdge25" type="Sprite2D" parent="."]
+position = Vector2(20603.00, 408.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 438.9000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall25" type="Sprite2D" parent="."]
+position = Vector2(20603.00, 428.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew25")
+region_enabled = true
+region_rect = Rect2(0, 0, 418, 222)
+scale = Vector2(1, 1)
+
+[node name="Ground26" type="StaticBody2D" parent="."]
+position = Vector2(21498.5, 511.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground26"]
+shape = SubResource("Shape_26")
+
+[node name="GroundEdge26" type="Sprite2D" parent="."]
+position = Vector2(21021.00, 372.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1002.7500, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall26" type="Sprite2D" parent="."]
+position = Vector2(21021.00, 392.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew26")
+region_enabled = true
+region_rect = Rect2(0, 0, 955, 258)
+scale = Vector2(1, 1)
+
+[node name="Ground27" type="StaticBody2D" parent="."]
+position = Vector2(22454.0, 547.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground27"]
+shape = SubResource("Shape_27")
+
+[node name="GroundEdge27" type="Sprite2D" parent="."]
+position = Vector2(21976.00, 444.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1003.8000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall27" type="Sprite2D" parent="."]
+position = Vector2(21976.00, 464.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew27")
+region_enabled = true
+region_rect = Rect2(0, 0, 956, 186)
+scale = Vector2(1, 1)
+
+[node name="Ground28" type="StaticBody2D" parent="."]
+position = Vector2(23409.5, 547.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground28"]
+shape = SubResource("Shape_28")
+
+[node name="GroundEdge28" type="Sprite2D" parent="."]
+position = Vector2(22932.00, 444.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1002.7500, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall28" type="Sprite2D" parent="."]
+position = Vector2(22932.00, 464.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew28")
+region_enabled = true
+region_rect = Rect2(0, 0, 955, 186)
+scale = Vector2(1, 1)
+
+[node name="Ground29" type="StaticBody2D" parent="."]
+position = Vector2(24365.0, 538.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground29"]
+shape = SubResource("Shape_29")
+
+[node name="GroundEdge29" type="Sprite2D" parent="."]
+position = Vector2(23887.00, 426.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1003.8000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall29" type="Sprite2D" parent="."]
+position = Vector2(23887.00, 446.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew29")
+region_enabled = true
+region_rect = Rect2(0, 0, 956, 204)
+scale = Vector2(1, 1)
+
+[node name="Ground30" type="StaticBody2D" parent="."]
+position = Vector2(25051.5, 529.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground30"]
+shape = SubResource("Shape_30")
+
+[node name="GroundEdge30" type="Sprite2D" parent="."]
+position = Vector2(24843.00, 408.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 437.8500, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall30" type="Sprite2D" parent="."]
+position = Vector2(24843.00, 428.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew30")
+region_enabled = true
+region_rect = Rect2(0, 0, 417, 222)
+scale = Vector2(1, 1)
+
+[node name="Ground31" type="StaticBody2D" parent="."]
+position = Vector2(25320.0, 547.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground31"]
+shape = SubResource("Shape_31")
+
+[node name="GroundEdge31" type="Sprite2D" parent="."]
+position = Vector2(25260.00, 444.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 126.0000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall31" type="Sprite2D" parent="."]
+position = Vector2(25260.00, 464.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew31")
+region_enabled = true
+region_rect = Rect2(0, 0, 120, 186)
+scale = Vector2(1, 1)
+
+[node name="Ground32" type="StaticBody2D" parent="."]
+position = Vector2(25589.0, 529.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground32"]
+shape = SubResource("Shape_32")
+
+[node name="GroundEdge32" type="Sprite2D" parent="."]
+position = Vector2(25380.00, 408.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 438.9000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall32" type="Sprite2D" parent="."]
+position = Vector2(25380.00, 428.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew32")
+region_enabled = true
+region_rect = Rect2(0, 0, 418, 222)
+scale = Vector2(1, 1)
+
+[node name="Ground33" type="StaticBody2D" parent="."]
+position = Vector2(26276.0, 538.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground33"]
+shape = SubResource("Shape_33")
+
+[node name="GroundEdge33" type="Sprite2D" parent="."]
+position = Vector2(25798.00, 426.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1003.8000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall33" type="Sprite2D" parent="."]
+position = Vector2(25798.00, 446.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew33")
+region_enabled = true
+region_rect = Rect2(0, 0, 956, 204)
+scale = Vector2(1, 1)
+
+[node name="Ground34" type="StaticBody2D" parent="."]
+position = Vector2(27231.5, 547.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground34"]
+shape = SubResource("Shape_34")
+
+[node name="GroundEdge34" type="Sprite2D" parent="."]
+position = Vector2(26754.00, 444.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1002.7500, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall34" type="Sprite2D" parent="."]
+position = Vector2(26754.00, 464.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew34")
+region_enabled = true
+region_rect = Rect2(0, 0, 955, 186)
+scale = Vector2(1, 1)
+
+[node name="Ground35" type="StaticBody2D" parent="."]
+position = Vector2(28187.0, 547.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground35"]
+shape = SubResource("Shape_35")
+
+[node name="GroundEdge35" type="Sprite2D" parent="."]
+position = Vector2(27709.00, 444.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1003.8000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall35" type="Sprite2D" parent="."]
+position = Vector2(27709.00, 464.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew35")
+region_enabled = true
+region_rect = Rect2(0, 0, 956, 186)
+scale = Vector2(1, 1)
+
+[node name="Ground36" type="StaticBody2D" parent="."]
+position = Vector2(29142.5, 547.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground36"]
+shape = SubResource("Shape_36")
+
+[node name="GroundEdge36" type="Sprite2D" parent="."]
+position = Vector2(28665.00, 444.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1002.7500, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall36" type="Sprite2D" parent="."]
+position = Vector2(28665.00, 464.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew36")
+region_enabled = true
+region_rect = Rect2(0, 0, 955, 186)
+scale = Vector2(1, 1)
+
+[node name="Ground37" type="StaticBody2D" parent="."]
+position = Vector2(30098.0, 538.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground37"]
+shape = SubResource("Shape_37")
+
+[node name="GroundEdge37" type="Sprite2D" parent="."]
+position = Vector2(29620.00, 426.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1003.8000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall37" type="Sprite2D" parent="."]
+position = Vector2(29620.00, 446.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew37")
+region_enabled = true
+region_rect = Rect2(0, 0, 956, 204)
+scale = Vector2(1, 1)
+
+[node name="Ground38" type="StaticBody2D" parent="."]
+position = Vector2(31054.0, 529.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground38"]
+shape = SubResource("Shape_38")
+
+[node name="GroundEdge38" type="Sprite2D" parent="."]
+position = Vector2(30576.00, 408.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1003.8000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall38" type="Sprite2D" parent="."]
+position = Vector2(30576.00, 428.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew38")
+region_enabled = true
+region_rect = Rect2(0, 0, 956, 222)
+scale = Vector2(1, 1)
+
+[node name="Ground39" type="StaticBody2D" parent="."]
+position = Vector2(32010.0, 538.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground39"]
+shape = SubResource("Shape_39")
+
+[node name="GroundEdge39" type="Sprite2D" parent="."]
+position = Vector2(31532.00, 426.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1003.8000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall39" type="Sprite2D" parent="."]
+position = Vector2(31532.00, 446.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew39")
+region_enabled = true
+region_rect = Rect2(0, 0, 956, 204)
+scale = Vector2(1, 1)
+
+[node name="Ground40" type="StaticBody2D" parent="."]
+position = Vector2(32966.0, 547.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground40"]
+shape = SubResource("Shape_40")
+
+[node name="GroundEdge40" type="Sprite2D" parent="."]
+position = Vector2(32488.00, 444.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1003.8000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall40" type="Sprite2D" parent="."]
+position = Vector2(32488.00, 464.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew40")
+region_enabled = true
+region_rect = Rect2(0, 0, 956, 186)
+scale = Vector2(1, 1)
+
+[node name="Ground41" type="StaticBody2D" parent="."]
+position = Vector2(33922.0, 547.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground41"]
+shape = SubResource("Shape_41")
+
+[node name="GroundEdge41" type="Sprite2D" parent="."]
+position = Vector2(33444.00, 444.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(0, 0, 1003.8000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="GroundWall41" type="Sprite2D" parent="."]
+position = Vector2(33444.00, 464.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("WallNew41")
+region_enabled = true
+region_rect = Rect2(0, 0, 956, 186)
+scale = Vector2(1, 1)
+
+[node name="Platform0" type="StaticBody2D" parent="."]
+position = Vector2(1177.0, 351.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform0"]
+shape = SubResource("Shape_42")
 one_way_collision = true
 
-[node name="Body" type="Polygon2D" parent="Street/BalconyA"]
-color = Color(0.25, 0.38, 0.48, 1)
-polygon = PackedVector2Array(0, 0, 171, 0, 171, 17, 0, 17)
+[node name="DeckArt0" type="Sprite2D" parent="."]
+position = Vector2(1105.00, 343.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 151.2000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
 
-[node name="Edge" type="Polygon2D" parent="Street/BalconyA"]
-color = Color(0.49, 0.67, 0.72, 1)
-polygon = PackedVector2Array(0, 0, 171, 0, 171, 5, 0, 5)
+[node name="Platform1" type="StaticBody2D" parent="."]
+position = Vector2(1369.0, 305.0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="BalconyB" type="StaticBody2D" parent="Street"]
-position = Vector2(930, 311)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/BalconyB"]
-position = Vector2(91, 8.5)
-shape = SubResource("Shape_BalconyB")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1"]
+shape = SubResource("Shape_43")
 one_way_collision = true
 
-[node name="Body" type="Polygon2D" parent="Street/BalconyB"]
-color = Color(0.25, 0.38, 0.48, 1)
-polygon = PackedVector2Array(0, 0, 182, 0, 182, 17, 0, 17)
+[node name="DeckArt1" type="Sprite2D" parent="."]
+position = Vector2(1283.00, 297.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 180.6000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
 
-[node name="Edge" type="Polygon2D" parent="Street/BalconyB"]
-color = Color(0.49, 0.67, 0.72, 1)
-polygon = PackedVector2Array(0, 0, 182, 0, 182, 5, 0, 5)
+[node name="Platform2" type="StaticBody2D" parent="."]
+position = Vector2(1533.0, 259.0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="PlanterA" type="StaticBody2D" parent="Street"]
-position = Vector2(1420, 391)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/PlanterA"]
-position = Vector2(31, 26.5)
-shape = SubResource("Shape_PlanterA")
-
-[node name="Body" type="Polygon2D" parent="Street/PlanterA"]
-color = Color(0.38, 0.30, 0.29, 1)
-polygon = PackedVector2Array(0, 0, 62, 0, 62, 53, 0, 53)
-
-[node name="Edge" type="Polygon2D" parent="Street/PlanterA"]
-color = Color(0.72, 0.55, 0.36, 1)
-polygon = PackedVector2Array(0, 0, 62, 0, 62, 5, 0, 5)
-
-[node name="RoofStepA" type="StaticBody2D" parent="Street"]
-position = Vector2(1570, 368)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/RoofStepA"]
-position = Vector2(87.5, 8)
-shape = SubResource("Shape_RoofStepA")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2"]
+shape = SubResource("Shape_44")
 one_way_collision = true
 
-[node name="Body" type="Polygon2D" parent="Street/RoofStepA"]
-color = Color(0.25, 0.38, 0.48, 1)
-polygon = PackedVector2Array(0, 0, 175, 0, 175, 16, 0, 16)
+[node name="DeckArt2" type="Sprite2D" parent="."]
+position = Vector2(1461.00, 251.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 151.2000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
 
-[node name="Edge" type="Polygon2D" parent="Street/RoofStepA"]
-color = Color(0.49, 0.67, 0.72, 1)
-polygon = PackedVector2Array(0, 0, 175, 0, 175, 5, 0, 5)
+[node name="Platform3" type="StaticBody2D" parent="."]
+position = Vector2(2388.0, 364.0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="RoofStepB" type="StaticBody2D" parent="Street"]
-position = Vector2(1720, 311)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/RoofStepB"]
-position = Vector2(90.5, 8)
-shape = SubResource("Shape_RoofStepB")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform3"]
+shape = SubResource("Shape_45")
 one_way_collision = true
 
-[node name="Body" type="Polygon2D" parent="Street/RoofStepB"]
-color = Color(0.25, 0.38, 0.48, 1)
-polygon = PackedVector2Array(0, 0, 181, 0, 181, 16, 0, 16)
+[node name="DeckArt3" type="Sprite2D" parent="."]
+position = Vector2(2298.00, 356.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 189.0000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
 
-[node name="Edge" type="Polygon2D" parent="Street/RoofStepB"]
-color = Color(0.49, 0.67, 0.72, 1)
-polygon = PackedVector2Array(0, 0, 181, 0, 181, 5, 0, 5)
+[node name="Platform4" type="StaticBody2D" parent="."]
+position = Vector2(4044.0, 315.0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="RoofWatch" type="StaticBody2D" parent="Street"]
-position = Vector2(1850, 252)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/RoofWatch"]
-position = Vector2(117, 8)
-shape = SubResource("Shape_RoofWatch")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform4"]
+shape = SubResource("Shape_46")
 one_way_collision = true
 
-[node name="Body" type="Polygon2D" parent="Street/RoofWatch"]
-color = Color(0.25, 0.38, 0.48, 1)
-polygon = PackedVector2Array(0, 0, 234, 0, 234, 16, 0, 16)
+[node name="DeckArt4" type="Sprite2D" parent="."]
+position = Vector2(3972.00, 307.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 151.2000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
 
-[node name="Edge" type="Polygon2D" parent="Street/RoofWatch"]
-color = Color(0.49, 0.67, 0.72, 1)
-polygon = PackedVector2Array(0, 0, 234, 0, 234, 5, 0, 5)
+[node name="Platform5" type="StaticBody2D" parent="."]
+position = Vector2(4236.0, 269.0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="BarrierB" type="StaticBody2D" parent="Street"]
-position = Vector2(2210, 388)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/BarrierB"]
-position = Vector2(35, 28)
-shape = SubResource("Shape_BarrierB")
-
-[node name="Body" type="Polygon2D" parent="Street/BarrierB"]
-color = Color(0.38, 0.30, 0.29, 1)
-polygon = PackedVector2Array(0, 0, 70, 0, 70, 56, 0, 56)
-
-[node name="Edge" type="Polygon2D" parent="Street/BarrierB"]
-color = Color(0.72, 0.55, 0.36, 1)
-polygon = PackedVector2Array(0, 0, 70, 0, 70, 5, 0, 5)
-
-[node name="BalconyC" type="StaticBody2D" parent="Street"]
-position = Vector2(2700, 367)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/BalconyC"]
-position = Vector2(89, 9)
-shape = SubResource("Shape_BalconyC")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform5"]
+shape = SubResource("Shape_47")
 one_way_collision = true
 
-[node name="Body" type="Polygon2D" parent="Street/BalconyC"]
-color = Color(0.25, 0.38, 0.48, 1)
-polygon = PackedVector2Array(0, 0, 178, 0, 178, 18, 0, 18)
+[node name="DeckArt5" type="Sprite2D" parent="."]
+position = Vector2(4150.00, 261.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 180.6000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
 
-[node name="Edge" type="Polygon2D" parent="Street/BalconyC"]
-color = Color(0.49, 0.67, 0.72, 1)
-polygon = PackedVector2Array(0, 0, 178, 0, 178, 5, 0, 5)
+[node name="Platform6" type="StaticBody2D" parent="."]
+position = Vector2(7866.0, 339.0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="BalconyD" type="StaticBody2D" parent="Street"]
-position = Vector2(2830, 306)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/BalconyD"]
-position = Vector2(97.5, 9)
-shape = SubResource("Shape_BalconyD")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform6"]
+shape = SubResource("Shape_48")
 one_way_collision = true
 
-[node name="Body" type="Polygon2D" parent="Street/BalconyD"]
-color = Color(0.25, 0.38, 0.48, 1)
-polygon = PackedVector2Array(0, 0, 195, 0, 195, 18, 0, 18)
+[node name="DeckArt6" type="Sprite2D" parent="."]
+position = Vector2(7794.00, 331.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 151.2000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
 
-[node name="Edge" type="Polygon2D" parent="Street/BalconyD"]
-color = Color(0.49, 0.67, 0.72, 1)
-polygon = PackedVector2Array(0, 0, 195, 0, 195, 5, 0, 5)
+[node name="Platform7" type="StaticBody2D" parent="."]
+position = Vector2(8058.0, 293.0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="Stall" type="StaticBody2D" parent="Street"]
-position = Vector2(3150, 380)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/Stall"]
-position = Vector2(40, 32)
-shape = SubResource("Shape_Stall")
-
-[node name="Body" type="Polygon2D" parent="Street/Stall"]
-color = Color(0.38, 0.30, 0.29, 1)
-polygon = PackedVector2Array(0, 0, 80, 0, 80, 64, 0, 64)
-
-[node name="Edge" type="Polygon2D" parent="Street/Stall"]
-color = Color(0.72, 0.55, 0.36, 1)
-polygon = PackedVector2Array(0, 0, 80, 0, 80, 5, 0, 5)
-
-[node name="BalconyE" type="StaticBody2D" parent="Street"]
-position = Vector2(3480, 373)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/BalconyE"]
-position = Vector2(97.5, 9)
-shape = SubResource("Shape_BalconyE")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform7"]
+shape = SubResource("Shape_49")
 one_way_collision = true
 
-[node name="Body" type="Polygon2D" parent="Street/BalconyE"]
-color = Color(0.25, 0.38, 0.48, 1)
-polygon = PackedVector2Array(0, 0, 195, 0, 195, 18, 0, 18)
+[node name="DeckArt7" type="Sprite2D" parent="."]
+position = Vector2(7972.00, 285.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 180.6000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
 
-[node name="Edge" type="Polygon2D" parent="Street/BalconyE"]
-color = Color(0.49, 0.67, 0.72, 1)
-polygon = PackedVector2Array(0, 0, 195, 0, 195, 5, 0, 5)
+[node name="Platform8" type="StaticBody2D" parent="."]
+position = Vector2(12643.0, 387.0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="BarrierC" type="StaticBody2D" parent="Street"]
-position = Vector2(4030, 385)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/BarrierC"]
-position = Vector2(36, 29.5)
-shape = SubResource("Shape_BarrierC")
-
-[node name="Body" type="Polygon2D" parent="Street/BarrierC"]
-color = Color(0.38, 0.30, 0.29, 1)
-polygon = PackedVector2Array(0, 0, 72, 0, 72, 59, 0, 59)
-
-[node name="Edge" type="Polygon2D" parent="Street/BarrierC"]
-color = Color(0.72, 0.55, 0.36, 1)
-polygon = PackedVector2Array(0, 0, 72, 0, 72, 5, 0, 5)
-
-[node name="RoofStepC" type="StaticBody2D" parent="Street"]
-position = Vector2(4200, 366)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/RoofStepC"]
-position = Vector2(93, 9)
-shape = SubResource("Shape_RoofStepC")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform8"]
+shape = SubResource("Shape_50")
 one_way_collision = true
 
-[node name="Body" type="Polygon2D" parent="Street/RoofStepC"]
-color = Color(0.25, 0.38, 0.48, 1)
-polygon = PackedVector2Array(0, 0, 186, 0, 186, 18, 0, 18)
+[node name="DeckArt8" type="Sprite2D" parent="."]
+position = Vector2(12571.00, 379.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 151.2000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
 
-[node name="Edge" type="Polygon2D" parent="Street/RoofStepC"]
-color = Color(0.49, 0.67, 0.72, 1)
-polygon = PackedVector2Array(0, 0, 186, 0, 186, 5, 0, 5)
+[node name="Platform9" type="StaticBody2D" parent="."]
+position = Vector2(12835.0, 341.0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="RoofStepD" type="StaticBody2D" parent="Street"]
-position = Vector2(4340, 306)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/RoofStepD"]
-position = Vector2(82, 9)
-shape = SubResource("Shape_RoofStepD")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform9"]
+shape = SubResource("Shape_51")
 one_way_collision = true
 
-[node name="Body" type="Polygon2D" parent="Street/RoofStepD"]
-color = Color(0.25, 0.38, 0.48, 1)
-polygon = PackedVector2Array(0, 0, 164, 0, 164, 18, 0, 18)
+[node name="DeckArt9" type="Sprite2D" parent="."]
+position = Vector2(12749.00, 333.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 180.6000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
 
-[node name="Edge" type="Polygon2D" parent="Street/RoofStepD"]
-color = Color(0.49, 0.67, 0.72, 1)
-polygon = PackedVector2Array(0, 0, 164, 0, 164, 5, 0, 5)
+[node name="Platform10" type="StaticBody2D" parent="."]
+position = Vector2(12999.0, 295.0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="PlanterB" type="StaticBody2D" parent="Street"]
-position = Vector2(4740, 398)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/PlanterB"]
-position = Vector2(33, 23)
-shape = SubResource("Shape_PlanterB")
-
-[node name="Body" type="Polygon2D" parent="Street/PlanterB"]
-color = Color(0.38, 0.30, 0.29, 1)
-polygon = PackedVector2Array(0, 0, 66, 0, 66, 46, 0, 46)
-
-[node name="Edge" type="Polygon2D" parent="Street/PlanterB"]
-color = Color(0.72, 0.55, 0.36, 1)
-polygon = PackedVector2Array(0, 0, 66, 0, 66, 5, 0, 5)
-
-[node name="RoofStepE" type="StaticBody2D" parent="Street"]
-position = Vector2(5020, 369)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/RoofStepE"]
-position = Vector2(94, 8)
-shape = SubResource("Shape_RoofStepE")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform10"]
+shape = SubResource("Shape_52")
 one_way_collision = true
 
-[node name="Body" type="Polygon2D" parent="Street/RoofStepE"]
-color = Color(0.25, 0.38, 0.48, 1)
-polygon = PackedVector2Array(0, 0, 188, 0, 188, 16, 0, 16)
+[node name="DeckArt10" type="Sprite2D" parent="."]
+position = Vector2(12927.00, 287.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 151.2000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
 
-[node name="Edge" type="Polygon2D" parent="Street/RoofStepE"]
-color = Color(0.49, 0.67, 0.72, 1)
-polygon = PackedVector2Array(0, 0, 188, 0, 188, 5, 0, 5)
+[node name="Platform11" type="StaticBody2D" parent="."]
+position = Vector2(13599.0, 351.0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="RoofStepF" type="StaticBody2D" parent="Street"]
-position = Vector2(5160, 312)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/RoofStepF"]
-position = Vector2(81.5, 8)
-shape = SubResource("Shape_RoofStepF")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform11"]
+shape = SubResource("Shape_53")
 one_way_collision = true
 
-[node name="Body" type="Polygon2D" parent="Street/RoofStepF"]
-color = Color(0.25, 0.38, 0.48, 1)
-polygon = PackedVector2Array(0, 0, 163, 0, 163, 16, 0, 16)
+[node name="DeckArt11" type="Sprite2D" parent="."]
+position = Vector2(13527.00, 343.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 151.2000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
 
-[node name="Edge" type="Polygon2D" parent="Street/RoofStepF"]
-color = Color(0.49, 0.67, 0.72, 1)
-polygon = PackedVector2Array(0, 0, 163, 0, 163, 5, 0, 5)
+[node name="Platform12" type="StaticBody2D" parent="."]
+position = Vector2(13791.0, 305.0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="RoofWatchB" type="StaticBody2D" parent="Street"]
-position = Vector2(5290, 252)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/RoofWatchB"]
-position = Vector2(127.5, 8)
-shape = SubResource("Shape_RoofWatchB")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform12"]
+shape = SubResource("Shape_54")
 one_way_collision = true
 
-[node name="Body" type="Polygon2D" parent="Street/RoofWatchB"]
-color = Color(0.25, 0.38, 0.48, 1)
-polygon = PackedVector2Array(0, 0, 255, 0, 255, 16, 0, 16)
+[node name="DeckArt12" type="Sprite2D" parent="."]
+position = Vector2(13705.00, 297.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 180.6000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
 
-[node name="Edge" type="Polygon2D" parent="Street/RoofWatchB"]
-color = Color(0.49, 0.67, 0.72, 1)
-polygon = PackedVector2Array(0, 0, 255, 0, 255, 5, 0, 5)
+[node name="Platform13" type="StaticBody2D" parent="."]
+position = Vector2(15510.0, 351.0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="BarrierD" type="StaticBody2D" parent="Street"]
-position = Vector2(5690, 387)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/BarrierD"]
-position = Vector2(30, 28.5)
-shape = SubResource("Shape_BarrierD")
-
-[node name="Body" type="Polygon2D" parent="Street/BarrierD"]
-color = Color(0.38, 0.30, 0.29, 1)
-polygon = PackedVector2Array(0, 0, 60, 0, 60, 57, 0, 57)
-
-[node name="Edge" type="Polygon2D" parent="Street/BarrierD"]
-color = Color(0.72, 0.55, 0.36, 1)
-polygon = PackedVector2Array(0, 0, 60, 0, 60, 5, 0, 5)
-
-[node name="ShopAwning" type="StaticBody2D" parent="Street"]
-position = Vector2(5900, 370)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/ShopAwning"]
-position = Vector2(94, 9)
-shape = SubResource("Shape_ShopAwning")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform13"]
+shape = SubResource("Shape_55")
 one_way_collision = true
 
-[node name="Body" type="Polygon2D" parent="Street/ShopAwning"]
-color = Color(0.25, 0.38, 0.48, 1)
-polygon = PackedVector2Array(0, 0, 188, 0, 188, 18, 0, 18)
+[node name="DeckArt13" type="Sprite2D" parent="."]
+position = Vector2(15438.00, 343.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 151.2000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
 
-[node name="Edge" type="Polygon2D" parent="Street/ShopAwning"]
-color = Color(0.49, 0.67, 0.72, 1)
-polygon = PackedVector2Array(0, 0, 188, 0, 188, 5, 0, 5)
+[node name="Platform14" type="StaticBody2D" parent="."]
+position = Vector2(15702.0, 305.0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="RoofStepG" type="StaticBody2D" parent="Street"]
-position = Vector2(6040, 309)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/RoofStepG"]
-position = Vector2(102, 9)
-shape = SubResource("Shape_RoofStepG")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform14"]
+shape = SubResource("Shape_56")
 one_way_collision = true
 
-[node name="Body" type="Polygon2D" parent="Street/RoofStepG"]
-color = Color(0.25, 0.38, 0.48, 1)
-polygon = PackedVector2Array(0, 0, 204, 0, 204, 18, 0, 18)
+[node name="DeckArt14" type="Sprite2D" parent="."]
+position = Vector2(15616.00, 297.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 180.6000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
 
-[node name="Edge" type="Polygon2D" parent="Street/RoofStepG"]
-color = Color(0.49, 0.67, 0.72, 1)
-polygon = PackedVector2Array(0, 0, 204, 0, 204, 5, 0, 5)
+[node name="Platform15" type="StaticBody2D" parent="."]
+position = Vector2(18376.0, 351.0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="StallB" type="StaticBody2D" parent="Street"]
-position = Vector2(6540, 385)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/StallB"]
-position = Vector2(36, 29.5)
-shape = SubResource("Shape_StallB")
-
-[node name="Body" type="Polygon2D" parent="Street/StallB"]
-color = Color(0.38, 0.30, 0.29, 1)
-polygon = PackedVector2Array(0, 0, 72, 0, 72, 59, 0, 59)
-
-[node name="Edge" type="Polygon2D" parent="Street/StallB"]
-color = Color(0.72, 0.55, 0.36, 1)
-polygon = PackedVector2Array(0, 0, 72, 0, 72, 5, 0, 5)
-
-[node name="RoofStepH" type="StaticBody2D" parent="Street"]
-position = Vector2(7040, 370)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/RoofStepH"]
-position = Vector2(90.5, 9)
-shape = SubResource("Shape_RoofStepH")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform15"]
+shape = SubResource("Shape_57")
 one_way_collision = true
 
-[node name="Body" type="Polygon2D" parent="Street/RoofStepH"]
-color = Color(0.25, 0.38, 0.48, 1)
-polygon = PackedVector2Array(0, 0, 181, 0, 181, 18, 0, 18)
+[node name="DeckArt15" type="Sprite2D" parent="."]
+position = Vector2(18304.00, 343.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 151.2000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
 
-[node name="Edge" type="Polygon2D" parent="Street/RoofStepH"]
-color = Color(0.49, 0.67, 0.72, 1)
-polygon = PackedVector2Array(0, 0, 181, 0, 181, 5, 0, 5)
+[node name="Platform16" type="StaticBody2D" parent="."]
+position = Vector2(18568.0, 305.0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="RoofStepI" type="StaticBody2D" parent="Street"]
-position = Vector2(7174, 307)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/RoofStepI"]
-position = Vector2(86.5, 9)
-shape = SubResource("Shape_RoofStepI")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform16"]
+shape = SubResource("Shape_58")
 one_way_collision = true
 
-[node name="Body" type="Polygon2D" parent="Street/RoofStepI"]
-color = Color(0.25, 0.38, 0.48, 1)
-polygon = PackedVector2Array(0, 0, 173, 0, 173, 18, 0, 18)
+[node name="DeckArt16" type="Sprite2D" parent="."]
+position = Vector2(18482.00, 297.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 180.6000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
 
-[node name="Edge" type="Polygon2D" parent="Street/RoofStepI"]
-color = Color(0.49, 0.67, 0.72, 1)
-polygon = PackedVector2Array(0, 0, 173, 0, 173, 5, 0, 5)
+[node name="Platform17" type="StaticBody2D" parent="."]
+position = Vector2(18732.0, 259.0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="BarrierE" type="StaticBody2D" parent="Street"]
-position = Vector2(7670, 391)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/BarrierE"]
-position = Vector2(31.5, 26.5)
-shape = SubResource("Shape_BarrierE")
-
-[node name="Body" type="Polygon2D" parent="Street/BarrierE"]
-color = Color(0.38, 0.30, 0.29, 1)
-polygon = PackedVector2Array(0, 0, 63, 0, 63, 53, 0, 53)
-
-[node name="Edge" type="Polygon2D" parent="Street/BarrierE"]
-color = Color(0.72, 0.55, 0.36, 1)
-polygon = PackedVector2Array(0, 0, 63, 0, 63, 5, 0, 5)
-
-[node name="ArenaAwning" type="StaticBody2D" parent="Street"]
-position = Vector2(7840, 363)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/ArenaAwning"]
-position = Vector2(93, 8.5)
-shape = SubResource("Shape_ArenaAwning")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform17"]
+shape = SubResource("Shape_59")
 one_way_collision = true
 
-[node name="Body" type="Polygon2D" parent="Street/ArenaAwning"]
-color = Color(0.25, 0.38, 0.48, 1)
-polygon = PackedVector2Array(0, 0, 186, 0, 186, 17, 0, 17)
+[node name="DeckArt17" type="Sprite2D" parent="."]
+position = Vector2(18660.00, 251.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 151.2000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
 
-[node name="Edge" type="Polygon2D" parent="Street/ArenaAwning"]
-color = Color(0.49, 0.67, 0.72, 1)
-polygon = PackedVector2Array(0, 0, 186, 0, 186, 5, 0, 5)
+[node name="Platform18" type="StaticBody2D" parent="."]
+position = Vector2(20543.0, 400.0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="ArenaRoof" type="StaticBody2D" parent="Street"]
-position = Vector2(7960, 305)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/ArenaRoof"]
-position = Vector2(77.5, 8.5)
-shape = SubResource("Shape_ArenaRoof")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform18"]
+shape = SubResource("Shape_60")
 one_way_collision = true
 
-[node name="Body" type="Polygon2D" parent="Street/ArenaRoof"]
-color = Color(0.25, 0.38, 0.48, 1)
-polygon = PackedVector2Array(0, 0, 155, 0, 155, 17, 0, 17)
+[node name="DeckArt18" type="Sprite2D" parent="."]
+position = Vector2(20453.00, 392.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 189.0000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
 
-[node name="Edge" type="Polygon2D" parent="Street/ArenaRoof"]
-color = Color(0.49, 0.67, 0.72, 1)
-polygon = PackedVector2Array(0, 0, 155, 0, 155, 5, 0, 5)
+[node name="Platform19" type="StaticBody2D" parent="."]
+position = Vector2(21243.0, 315.0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="CableLanding" type="StaticBody2D" parent="Street"]
-position = Vector2(6520, 301)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Street/CableLanding"]
-position = Vector2(97, 8)
-shape = SubResource("Shape_CableLanding")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform19"]
+shape = SubResource("Shape_61")
 one_way_collision = true
 
-[node name="MarketLift" parent="." instance=ExtResource("moving")]
-position = Vector2(3740, 363)
-travel = Vector2(0, -100)
-trip_duration = 2.6
+[node name="DeckArt19" type="Sprite2D" parent="."]
+position = Vector2(21171.00, 307.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 151.2000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
 
-[node name="RooftopCargo" parent="." instance=ExtResource("moving")]
-position = Vector2(6240, 372)
-travel = Vector2(300, -63)
-trip_duration = 4.2
+[node name="Platform20" type="StaticBody2D" parent="."]
+position = Vector2(21435.0, 269.0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="CollisionShape2D" parent="RooftopCargo" index="0"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform20"]
+shape = SubResource("Shape_62")
 one_way_collision = true
 
-[node name="MissionBackdrop" type="Node2D" parent="."]
-z_index = -2
-script = ExtResource("mission_art")
-motif = 2
-width = 9280
+[node name="DeckArt20" type="Sprite2D" parent="."]
+position = Vector2(21349.00, 261.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 180.6000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
 
-[node name="RouteSign" type="Label" parent="."]
-visible = false
-offset_left = 5210.0
-offset_top = 191.0
-offset_right = 5480.0
-offset_bottom = 214.0
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.99, 0.78, 0.47, 1)
-theme_override_colors/font_outline_color = Color(0.08, 0.11, 0.16, 1)
-theme_override_constants/outline_size = 5
-text = "Salida al Metrocable"
+[node name="Platform21" type="StaticBody2D" parent="."]
+position = Vector2(25320.0, 400.0)
+collision_layer = 1
+collision_mask = 0
 
-[node name="SurfaceArt" type="Node2D" parent="."]
-script = ExtResource("surface_art")
-palette = 2
-level_width = 9280
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform21"]
+shape = SubResource("Shape_63")
+one_way_collision = true
+
+[node name="DeckArt21" type="Sprite2D" parent="."]
+position = Vector2(25230.00, 392.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 189.0000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="Platform22" type="StaticBody2D" parent="."]
+position = Vector2(25065.0, 351.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform22"]
+shape = SubResource("Shape_64")
+one_way_collision = true
+
+[node name="DeckArt22" type="Sprite2D" parent="."]
+position = Vector2(24993.00, 343.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 151.2000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="Platform23" type="StaticBody2D" parent="."]
+position = Vector2(25257.0, 305.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform23"]
+shape = SubResource("Shape_65")
+one_way_collision = true
+
+[node name="DeckArt23" type="Sprite2D" parent="."]
+position = Vector2(25171.00, 297.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 180.6000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="Platform24" type="StaticBody2D" parent="."]
+position = Vector2(29842.0, 369.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform24"]
+shape = SubResource("Shape_66")
+one_way_collision = true
+
+[node name="DeckArt24" type="Sprite2D" parent="."]
+position = Vector2(29770.00, 361.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 151.2000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="Platform25" type="StaticBody2D" parent="."]
+position = Vector2(30034.0, 323.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform25"]
+shape = SubResource("Shape_67")
+one_way_collision = true
+
+[node name="DeckArt25" type="Sprite2D" parent="."]
+position = Vector2(29948.00, 315.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 180.6000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="Platform26" type="StaticBody2D" parent="."]
+position = Vector2(30198.0, 277.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform26"]
+shape = SubResource("Shape_68")
+one_way_collision = true
+
+[node name="DeckArt26" type="Sprite2D" parent="."]
+position = Vector2(30126.00, 269.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 151.2000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="Platform27" type="StaticBody2D" parent="."]
+position = Vector2(30798.0, 351.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform27"]
+shape = SubResource("Shape_69")
+one_way_collision = true
+
+[node name="DeckArt27" type="Sprite2D" parent="."]
+position = Vector2(30726.00, 343.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 151.2000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="Platform28" type="StaticBody2D" parent="."]
+position = Vector2(30990.0, 305.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform28"]
+shape = SubResource("Shape_70")
+one_way_collision = true
+
+[node name="DeckArt28" type="Sprite2D" parent="."]
+position = Vector2(30904.00, 297.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 180.6000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="Platform29" type="StaticBody2D" parent="."]
+position = Vector2(32710.0, 387.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform29"]
+shape = SubResource("Shape_71")
+one_way_collision = true
+
+[node name="DeckArt29" type="Sprite2D" parent="."]
+position = Vector2(32638.00, 379.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 151.2000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="Platform30" type="StaticBody2D" parent="."]
+position = Vector2(32902.0, 341.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform30"]
+shape = SubResource("Shape_72")
+one_way_collision = true
+
+[node name="DeckArt30" type="Sprite2D" parent="."]
+position = Vector2(32816.00, 333.00)
+centered = false
+z_index = 0
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("14")
+region_enabled = true
+region_rect = Rect2(0, 0, 180.6000, 21.0000)
+scale = Vector2(0.952381, 0.952381)
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+position = Vector2(-16.0, 75.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallLeft"]
+shape = SubResource("Shape_73")
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(34416.0, 75.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallRight"]
+shape = SubResource("Shape_74")
 
 [node name="SpawnPoint" type="Marker2D" parent="."]
-position = Vector2(135, 420)
-
-[node name="R9Entrada" type="Node2D" parent="."]
-z_index = 0
-
-[node name="R9Borde" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/R9Borde"]
-polygon = PackedVector2Array(-3119.56, -500, -3094.56, -500, -3094.56, 650, -3119.56, 650)
-
-[node name="R9SpawnPoint" type="Marker2D" parent="."]
-position = Vector2(-3031.66, 289.56)
-
-[node name="Panorama1" type="Sprite2D" parent="R9Entrada"]
-texture_filter = 1
-centered = false
-position = Vector2(-3094.56, -156.34)
-scale = Vector2(0.74, 0.74)
-texture = ExtResource("r9_pan_0")
-
-[node name="Ruta1_1" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta1_1"]
-polygon = PackedVector2Array(-3094.56, 313.56, -3002.06, 313.56, -3002.06, 335.56, -3094.56, 335.56)
-
-[node name="Ruta1_2" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta1_2"]
-polygon = PackedVector2Array(-3002.06, 313.56, -2865.16, 399.4, -2865.16, 421.4, -3002.06, 335.56)
-
-[node name="Ruta1_3" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta1_3"]
-polygon = PackedVector2Array(-2865.16, 399.4, -2184.36, 399.4, -2184.36, 421.4, -2865.16, 421.4)
-
-[node name="Ruta1_4" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta1_4"]
-polygon = PackedVector2Array(-2184.36, 399.4, -1857.28, 399.4, -1857.28, 421.4, -2184.36, 421.4)
-
-[node name="Altura1_1" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura1_1"]
-polygon = PackedVector2Array(-2879.96, 166.3, -2787.46, 166.3, -2787.46, 188.3, -2879.96, 188.3)
-one_way_collision = true
-one_way_collision_margin = 2.0
-
-[node name="Altura1_2" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura1_2"]
-polygon = PackedVector2Array(-2787.46, 198.86, -2535.86, 198.86, -2535.86, 220.86, -2787.46, 220.86)
-one_way_collision = true
-one_way_collision_margin = 2.0
-
-[node name="Altura1_3" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura1_3"]
-polygon = PackedVector2Array(-2358.26, 250.66, -2021.56, 250.66, -2021.56, 272.66, -2358.26, 272.66)
-one_way_collision = true
-one_way_collision_margin = 2.0
-
-[node name="Altura1_4" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura1_4"]
-polygon = PackedVector2Array(-2021.56, 113.76, -1857.28, 113.76, -1857.28, 135.76, -2021.56, 135.76)
-one_way_collision = true
-one_way_collision_margin = 2.0
-
-[node name="R9Enemigo1_1" parent="." instance=ExtResource("r9_enemy")]
-position = Vector2(-2660.92, 375.4)
-patrol_limit = 42.0
-settle_on_terrain = true
-terrain_support_mask = 9
-
-[node name="R9Enemigo1_2" parent="." instance=ExtResource("r9_enemy")]
-position = Vector2(-2388.6, 375.4)
-patrol_limit = 42.0
-settle_on_terrain = true
-terrain_support_mask = 9
-
-[node name="R9Enemigo1_3" parent="." instance=ExtResource("r9_enemy")]
-position = Vector2(-2020.82, 375.4)
-patrol_limit = 42.0
-settle_on_terrain = true
-terrain_support_mask = 9
-
-[node name="Conexion1" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Conexion1"]
-polygon = PackedVector2Array(-1857.28, 399.4, -1597.28, 313.56, -1597.28, 335.56, -1857.28, 421.4)
-
-[node name="Piedra" type="Polygon2D" parent="R9Entrada/Conexion1"]
-texture_filter = 1
-texture_repeat = 2
-texture = ExtResource("r9_connector")
-polygon = PackedVector2Array(-1857.28, 399.4, -1597.28, 313.56, -1597.28, 335.56, -1857.28, 421.4)
-uv = PackedVector2Array(0, 0, 260, 0, 260, 22, 0, 22)
-
-[node name="R9Checkpoint1" parent="." instance=ExtResource("r9_checkpoint")]
-position = Vector2(-1727.28, 356.48)
-
-[node name="Panorama2" type="Sprite2D" parent="R9Entrada"]
-texture_filter = 1
-centered = false
-position = Vector2(-1597.28, -156.34)
-scale = Vector2(0.74, 0.74)
-texture = ExtResource("r9_pan_1")
-
-[node name="Ruta2_1" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta2_1"]
-polygon = PackedVector2Array(-1597.28, 313.56, -1364.18, 313.56, -1364.18, 335.56, -1597.28, 335.56)
-
-[node name="Ruta2_2" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta2_2"]
-polygon = PackedVector2Array(-1364.18, 313.56, -1238.38, 409.76, -1238.38, 431.76, -1364.18, 335.56)
-
-[node name="Ruta2_3" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta2_3"]
-polygon = PackedVector2Array(-1238.38, 409.76, -949.78, 409.76, -949.78, 431.76, -1238.38, 431.76)
-
-[node name="Ruta2_4" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta2_4"]
-polygon = PackedVector2Array(-949.78, 409.76, -879.48, 346.86, -879.48, 368.86, -949.78, 431.76)
-
-[node name="Ruta2_5" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta2_5"]
-polygon = PackedVector2Array(-879.48, 346.86, -775.88, 346.86, -775.88, 368.86, -879.48, 368.86)
-
-[node name="Ruta2_6" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta2_6"]
-polygon = PackedVector2Array(-775.88, 346.86, -731.48, 324.66, -731.48, 346.66, -775.88, 368.86)
-
-[node name="Ruta2_7" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Ruta2_7"]
-polygon = PackedVector2Array(-731.48, 324.66, -360, 324.66, -360, 346.66, -731.48, 346.66)
-
-[node name="Altura2_1" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura2_1"]
-polygon = PackedVector2Array(-1361.96, 302.46, -1086.68, 302.46, -1086.68, 324.46, -1361.96, 324.46)
-one_way_collision = true
-one_way_collision_margin = 2.0
-
-[node name="Altura2_2" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura2_2"]
-polygon = PackedVector2Array(-1086.68, 277.3, -886.88, 277.3, -886.88, 299.3, -1086.68, 299.3)
-one_way_collision = true
-one_way_collision_margin = 2.0
-
-[node name="Altura2_3" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura2_3"]
-polygon = PackedVector2Array(-886.88, 277.3, -835.08, 218.1, -835.08, 240.1, -886.88, 299.3)
-one_way_collision = true
-one_way_collision_margin = 2.0
-
-[node name="Altura2_4" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura2_4"]
-polygon = PackedVector2Array(-835.08, 218.1, -657.48, 218.1, -657.48, 240.1, -835.08, 240.1)
-one_way_collision = true
-one_way_collision_margin = 2.0
-
-[node name="Altura2_5" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura2_5"]
-polygon = PackedVector2Array(-657.48, 197.38, -568.68, 197.38, -568.68, 219.38, -657.48, 219.38)
-one_way_collision = true
-one_way_collision_margin = 2.0
-
-[node name="Altura2_6" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura2_6"]
-polygon = PackedVector2Array(-568.68, 197.38, -472.48, 102.66, -472.48, 124.66, -568.68, 219.38)
-one_way_collision = true
-one_way_collision_margin = 2.0
-
-[node name="Altura2_7" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Altura2_7"]
-polygon = PackedVector2Array(-472.48, 102.66, -360, 102.66, -360, 124.66, -472.48, 124.66)
-one_way_collision = true
-one_way_collision_margin = 2.0
-
-[node name="R9Enemigo2_1" parent="." instance=ExtResource("r9_enemy")]
-position = Vector2(-1480.73, 289.56)
-patrol_limit = 42.0
-settle_on_terrain = true
-terrain_support_mask = 9
-
-[node name="R9Enemigo2_2" parent="." instance=ExtResource("r9_enemy")]
-position = Vector2(-1094.08, 385.76)
-patrol_limit = 42.0
-settle_on_terrain = true
-terrain_support_mask = 9
-
-[node name="R9Enemigo2_3" parent="." instance=ExtResource("r9_enemy")]
-position = Vector2(-545.74, 300.66)
-patrol_limit = 42.0
-settle_on_terrain = true
-terrain_support_mask = 9
-
-[node name="Conexion2" type="StaticBody2D" parent="R9Entrada"]
-collision_layer = 9
-collision_mask = 0
-
-[node name="Collision" type="CollisionPolygon2D" parent="R9Entrada/Conexion2"]
-polygon = PackedVector2Array(-360, 324.66, 0, 444, 0, 466, -360, 346.66)
-
-[node name="Piedra" type="Polygon2D" parent="R9Entrada/Conexion2"]
-texture_filter = 1
-texture_repeat = 2
-texture = ExtResource("r9_connector")
-polygon = PackedVector2Array(-360, 324.66, 0, 444, 0, 466, -360, 346.66)
-uv = PackedVector2Array(0, 0, 360, 0, 360, 22, 0, 22)
-
-[node name="R9Checkpoint2" parent="." instance=ExtResource("r9_checkpoint")]
-position = Vector2(-180, 384.33)
-
-[node name="Player" parent="." node_paths=PackedStringArray("respawn_point") instance=ExtResource("player")]
-position = Vector2(-3031.66, 289.56)
-respawn_point = NodePath("../R9SpawnPoint")
-
-[node name="JumperA" parent="." instance=ExtResource("tactical")]
-position = Vector2(1070, 420)
-
-[node name="RooftopGuard" parent="." instance=ExtResource("tactical")]
-position = Vector2(1970, 228)
-tactic = 1
-patrol_radius = 60.0
-
-[node name="CoverScout" parent="." instance=ExtResource("tactical")]
-position = Vector2(2540, 420)
-tactic = 2
-cover_offset = 56.0
-
-[node name="GuardA" parent="." instance=ExtResource("armored")]
-position = Vector2(3060, 420)
-
-[node name="GrenadierA" parent="." instance=ExtResource("tactical")]
-position = Vector2(3915, 420)
-tactic = 3
-
-[node name="PatrolA" parent="." instance=ExtResource("cableador")]
-position = Vector2(4620, 420)
-
-[node name="RooftopGuardB" parent="." instance=ExtResource("tactical")]
-position = Vector2(5417, 228)
-tactic = 1
-patrol_radius = 60.0
-
-[node name="JumperB" parent="." instance=ExtResource("tactical")]
-position = Vector2(6095, 420)
-
-[node name="CoverScoutB" parent="." instance=ExtResource("tactical")]
-position = Vector2(6885, 420)
-tactic = 2
-cover_offset = 69.0
-
-[node name="GuardB" parent="." instance=ExtResource("armored")]
-position = Vector2(7270, 420)
-
-[node name="GrenadierB" parent="." instance=ExtResource("tactical")]
-position = Vector2(7550, 420)
-tactic = 3
-
-[node name="GuardC" parent="." instance=ExtResource("armored")]
-position = Vector2(7990, 420)
-
-[node name="CrateMedal" parent="." instance=ExtResource("prop")]
-position = Vector2(1790, 423)
-drop_scene = ExtResource("pickup")
-pickup_kind = 0
-
-[node name="CoverBox" parent="." instance=ExtResource("barricade")]
-position = Vector2(2450, 423)
-
-[node name="HealthBarrel" parent="." instance=ExtResource("barrel")]
-position = Vector2(2920, 423)
-drop_scene = ExtResource("pickup")
-pickup_kind = 1
-
-[node name="CrateAmmo" parent="." instance=ExtResource("prop")]
-position = Vector2(4130, 423)
-drop_scene = ExtResource("ammo")
-pickup_kind = 0
-
-[node name="GrenadeBarrel" parent="." instance=ExtResource("barrel")]
-position = Vector2(4880, 423)
-drop_scene = ExtResource("pickup")
-pickup_kind = 2
-
-[node name="StockCrate" parent="." instance=ExtResource("prop")]
-position = Vector2(5785, 423)
-drop_scene = ExtResource("pickup")
-pickup_kind = 0
-
-[node name="CoverBoxB" parent="." instance=ExtResource("barricade")]
-position = Vector2(6810, 423)
-
-[node name="ArenaCrate" parent="." instance=ExtResource("prop")]
-position = Vector2(8360, 423)
-drop_scene = ExtResource("ammo")
-pickup_kind = 0
-
-[node name="GrenadeSupply" parent="." instance=ExtResource("pickup")]
-position = Vector2(560, 429)
-kind = 2
-
-[node name="GrenadeSupply2" parent="." instance=ExtResource("pickup")]
-position = Vector2(3550, 429)
-kind = 2
-
-[node name="GrenadeSupply3" parent="." instance=ExtResource("pickup")]
-position = Vector2(6420, 429)
-kind = 2
-
-[node name="ArenaGrenades" parent="." instance=ExtResource("pickup")]
-position = Vector2(8260, 429)
-kind = 2
-
-[node name="MedkitA" parent="." instance=ExtResource("pickup")]
-position = Vector2(2050, 237)
-kind = 1
-
-[node name="MedkitB" parent="." instance=ExtResource("pickup")]
-position = Vector2(4530, 429)
-kind = 1
-
-[node name="ArenaMedkit" parent="." instance=ExtResource("pickup")]
-position = Vector2(8155, 429)
-kind = 1
-
-[node name="ExplorationMedal" parent="." instance=ExtResource("pickup")]
-position = Vector2(1090, 293)
-
-[node name="MedalA" parent="." instance=ExtResource("pickup")]
-position = Vector2(885, 359)
-kind = 0
-
-[node name="MedalB" parent="." instance=ExtResource("pickup")]
-position = Vector2(2900, 289)
-kind = 0
-
-[node name="MedalC" parent="." instance=ExtResource("pickup")]
-position = Vector2(5380, 237)
-kind = 0
-
-[node name="MedalD" parent="." instance=ExtResource("pickup")]
-position = Vector2(7260, 291)
-kind = 0
-
-[node name="AmmoRooftop" parent="." instance=ExtResource("ammo")]
-position = Vector2(5310, 237)
-weapon = 2
-rounds = 12
-
-[node name="AmmoRapid" parent="." instance=ExtResource("ammo")]
-position = Vector2(6990, 429)
-weapon = 3
-
-[node name="CheckpointMarket" parent="." instance=ExtResource("checkpoint")]
-position = Vector2(3360, 444)
-
-[node name="CheckpointRooftops" parent="." instance=ExtResource("checkpoint")]
-position = Vector2(6080, 444)
-
-[node name="CheckpointArena" parent="." instance=ExtResource("checkpoint")]
-position = Vector2(8110, 444)
-
-[node name="Boss" parent="." instance=ExtResource("boss")]
-position = Vector2(8750, 398)
-encounter_title = "Guardián de la Torre del Valle"
-
-[node name="NightLookout" parent="." instance=ExtResource("flying")]
-position = Vector2(4540, 263)
+position = Vector2(160, 420)
+
+[node name="Player" parent="." node_paths=PackedStringArray("respawn_point") instance=ExtResource("5")]
+position = Vector2(160, 420)
+respawn_point = NodePath("../SpawnPoint")
 
 [node name="LevelCamera" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
-position = Vector2(-3031.66, 139.56)
-limit_left = -3095
-limit_top = -160
-limit_right = 9280
+position = Vector2(480, 270)
+limit_left = 0
+limit_top = -40
+limit_right = 34400
 limit_bottom = 540
 process_callback = 0
-script = ExtResource("camera")
+script = ExtResource("2")
 target = NodePath("../Player")
 
-[node name="Weather" type="CanvasLayer" parent="."]
+[node name="R9Enemy0" parent="." instance=ExtResource("23")]
+position = Vector2(1643.32, 384.00)
 
-[node name="Rain" type="Node2D" parent="Weather"]
-script = ExtResource("rain")
+[node name="R9Enemy1" parent="." instance=ExtResource("24")]
+position = Vector2(3554.32, 312.00)
 
-[node name="StageHUD" parent="." instance=ExtResource("hud")]
+[node name="R9Enemy2" parent="." instance=ExtResource("25")]
+position = Vector2(5465.32, 420.00)
 
-[node name="LevelGoal" parent="." instance=ExtResource("goal")]
+[node name="R9Enemy3" parent="." instance=ExtResource("26")]
+position = Vector2(7376.32, 396.00)
+
+[node name="R9Enemy4" parent="." instance=ExtResource("27")]
+position = Vector2(9287.32, 396.00)
+
+[node name="R9Enemy5" parent="." instance=ExtResource("23")]
+position = Vector2(11198.32, 420.00)
+
+[node name="R9Enemy6" parent="." instance=ExtResource("24")]
+position = Vector2(13109.32, 420.00)
+
+[node name="R9Enemy7" parent="." instance=ExtResource("25")]
+position = Vector2(15020.32, 348.00)
+
+[node name="R9Enemy8" parent="." instance=ExtResource("26")]
+position = Vector2(16931.32, 420.00)
+
+[node name="R9Enemy9" parent="." instance=ExtResource("27")]
+position = Vector2(18842.32, 384.00)
+
+[node name="R9Enemy10" parent="." instance=ExtResource("23")]
+position = Vector2(20753.32, 384.00)
+
+[node name="R9Enemy11" parent="." instance=ExtResource("24")]
+position = Vector2(22664.32, 420.00)
+
+[node name="R9Enemy12" parent="." instance=ExtResource("25")]
+position = Vector2(24575.32, 402.00)
+
+[node name="R9Enemy13" parent="." instance=ExtResource("26")]
+position = Vector2(26486.32, 402.00)
+
+[node name="R9Enemy14" parent="." instance=ExtResource("27")]
+position = Vector2(28397.32, 420.00)
+
+[node name="R9Enemy15" parent="." instance=ExtResource("23")]
+position = Vector2(30308.32, 402.00)
+
+[node name="R9Enemy16" parent="." instance=ExtResource("24")]
+position = Vector2(32220.32, 402.00)
+
+[node name="R9Checkpoint0" parent="." instance=ExtResource("8")]
+position = Vector2(5833, 444)
+
+[node name="R9Checkpoint1" parent="." instance=ExtResource("8")]
+position = Vector2(11566, 444)
+
+[node name="R9Checkpoint2" parent="." instance=ExtResource("8")]
+position = Vector2(17299, 444)
+
+[node name="R9Checkpoint3" parent="." instance=ExtResource("8")]
+position = Vector2(23032, 444)
+
+[node name="R9Checkpoint4" parent="." instance=ExtResource("8")]
+position = Vector2(28765, 444)
+
+[node name="R9Medal0" parent="." instance=ExtResource("10")]
+position = Vector2(2149.75, 354.00)
+
+[node name="R9Ammo1" parent="." instance=ExtResource("9")]
+position = Vector2(4060.75, 354.00)
+refill_campaign_loadout = true
+rounds = 20
+
+[node name="R9Medal2" parent="." instance=ExtResource("10")]
+position = Vector2(7882.75, 378.00)
+
+[node name="R9Ammo3" parent="." instance=ExtResource("9")]
+position = Vector2(9793.75, 426.00)
+refill_campaign_loadout = true
+rounds = 20
+
+[node name="R9Medal4" parent="." instance=ExtResource("10")]
+position = Vector2(13615.75, 390.00)
+
+[node name="R9Ammo5" parent="." instance=ExtResource("9")]
+position = Vector2(15526.75, 390.00)
+refill_campaign_loadout = true
+rounds = 20
+
+[node name="R9Medal6" parent="." instance=ExtResource("10")]
+position = Vector2(19348.75, 354.00)
+
+[node name="R9Ammo7" parent="." instance=ExtResource("9")]
+position = Vector2(21259.75, 354.00)
+refill_campaign_loadout = true
+rounds = 20
+
+[node name="R9Medal8" parent="." instance=ExtResource("10")]
+position = Vector2(25081.75, 390.00)
+
+[node name="R9Ammo9" parent="." instance=ExtResource("9")]
+position = Vector2(26992.75, 426.00)
+refill_campaign_loadout = true
+rounds = 20
+
+[node name="R9Medal10" parent="." instance=ExtResource("10")]
+position = Vector2(30815.00, 390.00)
+
+[node name="R9Ammo11" parent="." instance=ExtResource("9")]
+position = Vector2(32727.00, 426.00)
+refill_campaign_loadout = true
+rounds = 20
+
+[node name="Boss" parent="." instance=ExtResource("11")]
+position = Vector2(33750, 420)
+
+[node name="StageHUD" parent="." instance=ExtResource("6")]
+
+
+[node name="LevelGoal" parent="." instance=ExtResource("7")]
+position = Vector2(34250, 444)
 final_stage = true
 next_stage_available = true
 
-[node name="CampaignArt" type="Node2D" parent="."]
-script = ExtResource("campaign_level_art")
+[node name="R9Ambient" type="Node2D" parent="."]
+z_index = 3
+script = ExtResource("32")
+region = 3
 
-[node name="Silletera" parent="." instance=ExtResource("c2_actor")]
-position = Vector2(385, 420)
+[node name="Distrito1" type="Marker2D" parent="."]
+position = Vector2(0, 444)
+metadata/tema = "Barrio de ladera"
 
-[node name="CronistaComuna" parent="." instance=ExtResource("pregonero")]
-position = Vector2(2305, 420)
+[node name="Distrito2" type="Marker2D" parent="."]
+position = Vector2(5733, 444)
+metadata/tema = "Murales"
 
-[node name="CronistaTerminal" parent="." instance=ExtResource("pregonero")]
-position = Vector2(5710, 420)
+[node name="Distrito3" type="Marker2D" parent="."]
+position = Vector2(11466, 444)
+metadata/tema = "Escaleras de la comuna"
 
-[node name="CeladorDelViaducto" parent="." instance=ExtResource("guardagujas")]
-position = Vector2(4210, 420)
-modulate = Color(0.72, 0.81, 0.77, 1)
-detection_range = 204.0
-melee_windup = 0.68
-melee_recovery = 1.20
-patrol_limit = 64.0
+[node name="Distrito4" type="Marker2D" parent="."]
+position = Vector2(17199, 444)
+metadata/tema = "Metro"
 
-[node name="VigiaDeLaTorre" parent="." instance=ExtResource("farolero")]
-position = Vector2(7780, 420)
-modulate = Color(0.83, 0.72, 0.71, 1)
-aim_time = 0.83
-attack_cooldown = 2.15
-patrol_limit = 80.0
+[node name="Distrito5" type="Marker2D" parent="."]
+position = Vector2(22932, 444)
+metadata/tema = "Metrocable"
 
-[node name="AlijoViaducto" parent="." instance=ExtResource("prop")]
-position = Vector2(3558, 352)
-drop_scene = ExtResource("pickup")
-pickup_kind = 0
+[node name="Distrito6" type="Marker2D" parent="."]
+position = Vector2(28665, 444)
+metadata/tema = "Mirador urbano"
 
-[node name="MedallaCabina" parent="." instance=ExtResource("pickup")]
-position = Vector2(6645, 285)
-kind = 0
+[node name="Arte0" type="Sprite2D" parent="."]
+position = Vector2(171.4500, 185.2500)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("33")
+scale = Vector2(1.150000, 1.150000)
 
-[node name="AlijoAzotea" parent="." instance=ExtResource("prop")]
-position = Vector2(8040, 284)
-drop_scene = ExtResource("pickup")
-pickup_kind = 0
+[node name="Arte1" type="Sprite2D" parent="."]
+position = Vector2(514.6380, 199.0000)
+centered = false
+z_index = -4
+texture_filter = 1
+texture = ExtResource("34")
+scale = Vector2(1.108597, 1.108597)
+
+[node name="Arte2" type="Sprite2D" parent="."]
+position = Vector2(942.4500, 153.8500)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("34")
+scale = Vector2(1.150000, 1.150000)
+
+[node name="Arte3" type="Sprite2D" parent="."]
+position = Vector2(1755.6300, 202.3800)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("35")
+scale = Vector2(1.380000, 1.380000)
+
+[node name="Arte4" type="Sprite2D" parent="."]
+position = Vector2(2579.4500, 113.2500)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("33")
+scale = Vector2(1.150000, 1.150000)
+
+[node name="Arte5" type="Sprite2D" parent="."]
+position = Vector2(3327.4500, 81.8500)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("34")
+scale = Vector2(1.150000, 1.150000)
+
+[node name="Arte6" type="Sprite2D" parent="."]
+position = Vector2(3636.6300, 130.3800)
+centered = false
+z_index = -4
+texture_filter = 1
+texture = ExtResource("35")
+scale = Vector2(1.380000, 1.380000)
+
+[node name="Arte7" type="Sprite2D" parent="."]
+position = Vector2(4060.6300, 166.3800)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("35")
+scale = Vector2(1.380000, 1.380000)
+
+[node name="Arte8" type="Sprite2D" parent="."]
+position = Vector2(4764.4500, 185.2500)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("33")
+scale = Vector2(1.150000, 1.150000)
+
+[node name="Arte9" type="Sprite2D" parent="."]
+position = Vector2(349.5111, 344.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("29")
+scale = Vector2(0.409836, 0.409836)
+
+[node name="Arte10" type="Sprite2D" parent="."]
+position = Vector2(778.3981, 386.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("31")
+scale = Vector2(0.343195, 0.343195)
+
+[node name="Arte11" type="Sprite2D" parent="."]
+position = Vector2(1124.3415, 228.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("28")
+scale = Vector2(0.769231, 0.769231)
+
+[node name="Arte12" type="Sprite2D" parent="."]
+position = Vector2(1681.1679, 358.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("30")
+scale = Vector2(0.342466, 0.342466)
+
+[node name="Arte13" type="Sprite2D" parent="."]
+position = Vector2(2076.5111, 272.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("29")
+scale = Vector2(0.409836, 0.409836)
+
+[node name="Arte14" type="Sprite2D" parent="."]
+position = Vector2(2514.3981, 314.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("31")
+scale = Vector2(0.343195, 0.343195)
+
+[node name="Arte15" type="Sprite2D" parent="."]
+position = Vector2(3013.3415, 156.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("28")
+scale = Vector2(0.769231, 0.769231)
+
+[node name="Arte16" type="Sprite2D" parent="."]
+position = Vector2(3568.1679, 286.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("30")
+scale = Vector2(0.342466, 0.342466)
+
+[node name="Arte17" type="Sprite2D" parent="."]
+position = Vector2(4025.5111, 272.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("29")
+scale = Vector2(0.409836, 0.409836)
+
+[node name="Arte18" type="Sprite2D" parent="."]
+position = Vector2(4353.3981, 314.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("31")
+scale = Vector2(0.343195, 0.343195)
+
+[node name="Arte19" type="Sprite2D" parent="."]
+position = Vector2(4693.3415, 264.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("28")
+scale = Vector2(0.769231, 0.769231)
+
+[node name="Arte20" type="Sprite2D" parent="."]
+position = Vector2(5329.1679, 394.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("30")
+scale = Vector2(0.342466, 0.342466)
+
+[node name="Arte21" type="Sprite2D" parent="."]
+position = Vector2(5873.6300, 238.3800)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("35")
+scale = Vector2(1.380000, 1.380000)
+
+[node name="Arte22" type="Sprite2D" parent="."]
+position = Vector2(6249.1556, 199.0000)
+centered = false
+z_index = -4
+texture_filter = 1
+texture = ExtResource("33")
+scale = Vector2(1.088889, 1.088889)
+
+[node name="Arte23" type="Sprite2D" parent="."]
+position = Vector2(6715.4500, 161.2500)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("33")
+scale = Vector2(1.150000, 1.150000)
+
+[node name="Arte24" type="Sprite2D" parent="."]
+position = Vector2(7533.4500, 165.8500)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("34")
+scale = Vector2(1.150000, 1.150000)
+
+[node name="Arte25" type="Sprite2D" parent="."]
+position = Vector2(8355.6300, 190.3800)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("35")
+scale = Vector2(1.380000, 1.380000)
+
+[node name="Arte26" type="Sprite2D" parent="."]
+position = Vector2(9364.4500, 161.2500)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("33")
+scale = Vector2(1.150000, 1.150000)
+
+[node name="Arte27" type="Sprite2D" parent="."]
+position = Vector2(9707.6380, 199.0000)
+centered = false
+z_index = -4
+texture_filter = 1
+texture = ExtResource("34")
+scale = Vector2(1.108597, 1.108597)
+
+[node name="Arte28" type="Sprite2D" parent="."]
+position = Vector2(10239.4500, 189.8500)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("34")
+scale = Vector2(1.150000, 1.150000)
+
+[node name="Arte29" type="Sprite2D" parent="."]
+position = Vector2(6051.6581, 386.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("31")
+scale = Vector2(0.343195, 0.343195)
+
+[node name="Arte30" type="Sprite2D" parent="."]
+position = Vector2(6545.5815, 264.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("28")
+scale = Vector2(0.769231, 0.769231)
+
+[node name="Arte31" type="Sprite2D" parent="."]
+position = Vector2(7084.4279, 370.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("30")
+scale = Vector2(0.342466, 0.342466)
+
+[node name="Arte32" type="Sprite2D" parent="."]
+position = Vector2(7401.7511, 320.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("29")
+scale = Vector2(0.409836, 0.409836)
+
+[node name="Arte33" type="Sprite2D" parent="."]
+position = Vector2(7862.6581, 338.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("31")
+scale = Vector2(0.343195, 0.343195)
+
+[node name="Arte34" type="Sprite2D" parent="."]
+position = Vector2(8177.5815, 216.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("28")
+scale = Vector2(0.769231, 0.769231)
+
+[node name="Arte35" type="Sprite2D" parent="."]
+position = Vector2(8704.4279, 370.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("30")
+scale = Vector2(0.342466, 0.342466)
+
+[node name="Arte36" type="Sprite2D" parent="."]
+position = Vector2(9292.7511, 320.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("29")
+scale = Vector2(0.409836, 0.409836)
+
+[node name="Arte37" type="Sprite2D" parent="."]
+position = Vector2(9672.6581, 386.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("31")
+scale = Vector2(0.343195, 0.343195)
+
+[node name="Arte38" type="Sprite2D" parent="."]
+position = Vector2(10011.5815, 264.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("28")
+scale = Vector2(0.769231, 0.769231)
+
+[node name="Arte39" type="Sprite2D" parent="."]
+position = Vector2(10536.4279, 394.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("30")
+scale = Vector2(0.342466, 0.342466)
+
+[node name="Arte40" type="Sprite2D" parent="."]
+position = Vector2(11130.7511, 344.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("29")
+scale = Vector2(0.409836, 0.409836)
+
+[node name="Arte41" type="Sprite2D" parent="."]
+position = Vector2(11637.4500, 189.8500)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("34")
+scale = Vector2(1.150000, 1.150000)
+
+[node name="Arte42" type="Sprite2D" parent="."]
+position = Vector2(12428.4500, 185.2500)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("33")
+scale = Vector2(1.150000, 1.150000)
+
+[node name="Arte43" type="Sprite2D" parent="."]
+position = Vector2(13349.7586, 91.0000)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("36")
+scale = Vector2(1.241379, 1.241379)
+
+[node name="Arte44" type="Sprite2D" parent="."]
+position = Vector2(14070.4500, 153.8500)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("34")
+scale = Vector2(1.150000, 1.150000)
+
+[node name="Arte45" type="Sprite2D" parent="."]
+position = Vector2(14817.4500, 113.2500)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("33")
+scale = Vector2(1.150000, 1.150000)
+
+[node name="Arte46" type="Sprite2D" parent="."]
+position = Vector2(15843.7586, 91.0000)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("36")
+scale = Vector2(1.241379, 1.241379)
+
+[node name="Arte47" type="Sprite2D" parent="."]
+position = Vector2(16763.4500, 189.8500)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("34")
+scale = Vector2(1.150000, 1.150000)
+
+[node name="Arte48" type="Sprite2D" parent="."]
+position = Vector2(11753.8415, 264.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("28")
+scale = Vector2(0.769231, 0.769231)
+
+[node name="Arte49" type="Sprite2D" parent="."]
+position = Vector2(12256.6679, 394.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("30")
+scale = Vector2(0.342466, 0.342466)
+
+[node name="Arte50" type="Sprite2D" parent="."]
+position = Vector2(12820.0111, 344.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("29")
+scale = Vector2(0.409836, 0.409836)
+
+[node name="Arte51" type="Sprite2D" parent="."]
+position = Vector2(13128.8981, 386.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("31")
+scale = Vector2(0.343195, 0.343195)
+
+[node name="Arte52" type="Sprite2D" parent="."]
+position = Vector2(13562.8415, 228.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("28")
+scale = Vector2(0.769231, 0.769231)
+
+[node name="Arte53" type="Sprite2D" parent="."]
+position = Vector2(14062.6679, 358.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("30")
+scale = Vector2(0.342466, 0.342466)
+
+[node name="Arte54" type="Sprite2D" parent="."]
+position = Vector2(14441.0111, 272.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("29")
+scale = Vector2(0.409836, 0.409836)
+
+[node name="Arte55" type="Sprite2D" parent="."]
+position = Vector2(14959.8981, 314.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("31")
+scale = Vector2(0.343195, 0.343195)
+
+[node name="Arte56" type="Sprite2D" parent="."]
+position = Vector2(15432.8415, 228.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("28")
+scale = Vector2(0.769231, 0.769231)
+
+[node name="Arte57" type="Sprite2D" parent="."]
+position = Vector2(15969.6679, 358.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("30")
+scale = Vector2(0.342466, 0.342466)
+
+[node name="Arte58" type="Sprite2D" parent="."]
+position = Vector2(16343.0111, 344.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("29")
+scale = Vector2(0.409836, 0.409836)
+
+[node name="Arte59" type="Sprite2D" parent="."]
+position = Vector2(16853.8981, 386.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("31")
+scale = Vector2(0.343195, 0.343195)
+
+[node name="Arte60" type="Sprite2D" parent="."]
+position = Vector2(17362.1200, 277.1200)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("35")
+scale = Vector2(1.1200, 1.1200)
+
+[node name="Arte61" type="Sprite2D" parent="."]
+position = Vector2(18247.4000, 343.0400)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("36")
+scale = Vector2(1.1200, 1.1200)
+
+[node name="Arte62" type="Sprite2D" parent="."]
+position = Vector2(19123.4500, 113.2500)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("33")
+scale = Vector2(1.150000, 1.150000)
+
+[node name="Arte63" type="Sprite2D" parent="."]
+position = Vector2(19917.3900, 203.7600)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("37")
+scale = Vector2(1.380000, 1.380000)
+
+[node name="Arte64" type="Sprite2D" parent="."]
+position = Vector2(20983.1304, 287.8200)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("35")
+scale = Vector2(0.5650, 0.5650)
+
+[node name="Arte65" type="Sprite2D" parent="."]
+position = Vector2(21288.1556, 127.0000)
+centered = false
+z_index = -4
+texture_filter = 1
+texture = ExtResource("33")
+scale = Vector2(1.088889, 1.088889)
+
+[node name="Arte66" type="Sprite2D" parent="."]
+position = Vector2(21801.4500, 113.2500)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("33")
+scale = Vector2(1.150000, 1.150000)
+
+[node name="Arte67" type="Sprite2D" parent="."]
+position = Vector2(17475.9279, 394.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("30")
+scale = Vector2(0.342466, 0.342466)
+
+[node name="Arte68" type="Sprite2D" parent="."]
+position = Vector2(18020.2511, 344.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("29")
+scale = Vector2(0.409836, 0.409836)
+
+[node name="Arte69" type="Sprite2D" parent="."]
+position = Vector2(18444.1581, 350.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("31")
+scale = Vector2(0.343195, 0.343195)
+
+[node name="Arte70" type="Sprite2D" parent="."]
+position = Vector2(18726.0815, 228.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("28")
+scale = Vector2(0.769231, 0.769231)
+
+[node name="Arte71" type="Sprite2D" parent="."]
+position = Vector2(19449.9279, 322.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("30")
+scale = Vector2(0.342466, 0.342466)
+
+[node name="Arte72" type="Sprite2D" parent="."]
+position = Vector2(19766.2511, 272.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("29")
+scale = Vector2(0.409836, 0.409836)
+
+[node name="Arte73" type="Sprite2D" parent="."]
+position = Vector2(20298.1581, 350.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("31")
+scale = Vector2(0.343195, 0.343195)
+
+[node name="Arte74" type="Sprite2D" parent="."]
+position = Vector2(20697.0815, 228.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("28")
+scale = Vector2(0.769231, 0.769231)
+
+[node name="Arte75" type="Sprite2D" parent="."]
+position = Vector2(21207.9279, 322.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("30")
+scale = Vector2(0.342466, 0.342466)
+
+[node name="Arte76" type="Sprite2D" parent="."]
+position = Vector2(21569.2511, 272.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("29")
+scale = Vector2(0.409836, 0.409836)
+
+[node name="Arte77" type="Sprite2D" parent="."]
+position = Vector2(21972.1581, 386.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("31")
+scale = Vector2(0.343195, 0.343195)
+
+[node name="Arte78" type="Sprite2D" parent="."]
+position = Vector2(22424.0815, 264.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("28")
+scale = Vector2(0.769231, 0.769231)
+
+[node name="Arte79" type="Sprite2D" parent="."]
+position = Vector2(23154.7586, 127.0000)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("36")
+scale = Vector2(1.241379, 1.241379)
+
+[node name="Arte80" type="Sprite2D" parent="."]
+position = Vector2(23446.6380, 199.0000)
+centered = false
+z_index = -4
+texture_filter = 1
+texture = ExtResource("34")
+scale = Vector2(1.108597, 1.108597)
+
+[node name="Arte81" type="Sprite2D" parent="."]
+position = Vector2(23915.4500, 171.8500)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("34")
+scale = Vector2(1.150000, 1.150000)
+
+[node name="Arte82" type="Sprite2D" parent="."]
+position = Vector2(24657.1200, 259.1200)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("35")
+scale = Vector2(1.1200, 1.1200)
+
+[node name="Arte83" type="Sprite2D" parent="."]
+position = Vector2(25445.7586, 91.0000)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("36")
+scale = Vector2(1.241379, 1.241379)
+
+[node name="Arte84" type="Sprite2D" parent="."]
+position = Vector2(26153.4500, 171.8500)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("34")
+scale = Vector2(1.150000, 1.150000)
+
+[node name="Arte85" type="Sprite2D" parent="."]
+position = Vector2(26510.8395, 221.7600)
+centered = false
+z_index = -4
+texture_filter = 1
+texture = ExtResource("34")
+scale = Vector2(0.9242, 0.9242)
+
+[node name="Arte86" type="Sprite2D" parent="."]
+position = Vector2(26856.1200, 277.1200)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("35")
+scale = Vector2(1.1200, 1.1200)
+
+[node name="Arte87" type="Sprite2D" parent="."]
+position = Vector2(27800.7586, 127.0000)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("36")
+scale = Vector2(1.241379, 1.241379)
+
+[node name="Arte88" type="Sprite2D" parent="."]
+position = Vector2(23350.5111, 344.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("29")
+scale = Vector2(0.409836, 0.409836)
+
+[node name="Arte89" type="Sprite2D" parent="."]
+position = Vector2(23739.3981, 386.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("31")
+scale = Vector2(0.343195, 0.343195)
+
+[node name="Arte90" type="Sprite2D" parent="."]
+position = Vector2(24154.3415, 246.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("28")
+scale = Vector2(0.769231, 0.769231)
+
+[node name="Arte91" type="Sprite2D" parent="."]
+position = Vector2(24727.1679, 376.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("30")
+scale = Vector2(0.342466, 0.342466)
+
+[node name="Arte92" type="Sprite2D" parent="."]
+position = Vector2(25088.5111, 308.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("29")
+scale = Vector2(0.409836, 0.409836)
+
+[node name="Arte93" type="Sprite2D" parent="."]
+position = Vector2(25521.3981, 350.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("31")
+scale = Vector2(0.343195, 0.343195)
+
+[node name="Arte94" type="Sprite2D" parent="."]
+position = Vector2(25870.3415, 246.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("28")
+scale = Vector2(0.769231, 0.769231)
+
+[node name="Arte95" type="Sprite2D" parent="."]
+position = Vector2(26367.1679, 376.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("30")
+scale = Vector2(0.342466, 0.342466)
+
+[node name="Arte96" type="Sprite2D" parent="."]
+position = Vector2(26980.5111, 344.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("29")
+scale = Vector2(0.409836, 0.409836)
+
+[node name="Arte97" type="Sprite2D" parent="."]
+position = Vector2(27326.3981, 386.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("31")
+scale = Vector2(0.343195, 0.343195)
+
+[node name="Arte98" type="Sprite2D" parent="."]
+position = Vector2(27816.3415, 264.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("28")
+scale = Vector2(0.769231, 0.769231)
+
+[node name="Arte99" type="Sprite2D" parent="."]
+position = Vector2(28203.1679, 394.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("30")
+scale = Vector2(0.342466, 0.342466)
+
+[node name="Arte100" type="Sprite2D" parent="."]
+position = Vector2(28876.1304, 359.8200)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("35")
+scale = Vector2(0.5650, 0.5650)
+
+[node name="Arte101" type="Sprite2D" parent="."]
+position = Vector2(29880.4000, 361.0400)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("36")
+scale = Vector2(1.1200, 1.1200)
+
+[node name="Arte102" type="Sprite2D" parent="."]
+position = Vector2(30721.1045, 203.7600)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("33")
+scale = Vector2(0.9077, 0.9077)
+
+[node name="Arte103" type="Sprite2D" parent="."]
+position = Vector2(31547.6703, 341.8200)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("34")
+scale = Vector2(0.3809, 0.3809)
+
+[node name="Arte104" type="Sprite2D" parent="."]
+position = Vector2(32361.1304, 341.8200)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("35")
+scale = Vector2(0.5650, 0.5650)
+
+[node name="Arte105" type="Sprite2D" parent="."]
+position = Vector2(33280.4000, 379.0400)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("36")
+scale = Vector2(1.1200, 1.1200)
+
+[node name="Arte106" type="Sprite2D" parent="."]
+position = Vector2(29000.7381, 386.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("31")
+scale = Vector2(0.343195, 0.343195)
+
+[node name="Arte107" type="Sprite2D" parent="."]
+position = Vector2(29446.8415, 264.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("28")
+scale = Vector2(0.769231, 0.769231)
+
+[node name="Arte108" type="Sprite2D" parent="."]
+position = Vector2(29877.8379, 376.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("30")
+scale = Vector2(0.342466, 0.342466)
+
+[node name="Arte109" type="Sprite2D" parent="."]
+position = Vector2(30428.3411, 326.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("29")
+scale = Vector2(0.409836, 0.409836)
+
+[node name="Arte110" type="Sprite2D" parent="."]
+position = Vector2(30901.3981, 350.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("31")
+scale = Vector2(0.343195, 0.343195)
+
+[node name="Arte111" type="Sprite2D" parent="."]
+position = Vector2(31146.5015, 228.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("28")
+scale = Vector2(0.769231, 0.769231)
+
+[node name="Arte112" type="Sprite2D" parent="."]
+position = Vector2(31694.5079, 376.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("30")
+scale = Vector2(0.342466, 0.342466)
+
+[node name="Arte113" type="Sprite2D" parent="."]
+position = Vector2(32263.0111, 326.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("29")
+scale = Vector2(0.409836, 0.409836)
+
+[node name="Arte114" type="Sprite2D" parent="."]
+position = Vector2(32707.0681, 386.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("31")
+scale = Vector2(0.343195, 0.343195)
+
+[node name="Arte115" type="Sprite2D" parent="."]
+position = Vector2(32946.1715, 264.0000)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("28")
+scale = Vector2(0.769231, 0.769231)
+
+[node name="Arte116" type="Sprite2D" parent="."]
+position = Vector2(33305.3200, 134.8800)
+centered = false
+z_index = -2
+texture_filter = 1
+texture = ExtResource("39")
+scale = Vector2(1.380000, 1.380000)
+
+[node name="SoporteR9_0" type="Sprite2D" parent="."]
+position = Vector2(1159.7200, 359)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("40")
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 68.05556)
+scale = Vector2(0.720000, 0.720000)
+
+[node name="SoporteR9_2" type="Sprite2D" parent="."]
+position = Vector2(1515.7200, 267)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("40")
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 195.83333)
+scale = Vector2(0.720000, 0.720000)
+
+[node name="SoporteR9_4" type="Sprite2D" parent="."]
+position = Vector2(4026.7200, 323)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("40")
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 68.05556)
+scale = Vector2(0.720000, 0.720000)
+
+[node name="SoporteR9_6" type="Sprite2D" parent="."]
+position = Vector2(7848.7200, 347)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("40")
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 68.05556)
+scale = Vector2(0.720000, 0.720000)
+
+[node name="SoporteR9_8" type="Sprite2D" parent="."]
+position = Vector2(12625.7200, 395)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("40")
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 68.05556)
+scale = Vector2(0.720000, 0.720000)
+
+[node name="SoporteR9_10" type="Sprite2D" parent="."]
+position = Vector2(12981.7200, 303)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("40")
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 195.83333)
+scale = Vector2(0.720000, 0.720000)
+
+[node name="SoporteR9_12" type="Sprite2D" parent="."]
+position = Vector2(13773.7200, 313)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("40")
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 131.94444)
+scale = Vector2(0.720000, 0.720000)
+
+[node name="SoporteR9_14" type="Sprite2D" parent="."]
+position = Vector2(15684.7200, 313)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("40")
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 131.94444)
+scale = Vector2(0.720000, 0.720000)
+
+[node name="SoporteR9_16" type="Sprite2D" parent="."]
+position = Vector2(18550.7200, 313)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("40")
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 131.94444)
+scale = Vector2(0.720000, 0.720000)
+
+[node name="SoporteR9_18" type="Sprite2D" parent="."]
+position = Vector2(20525.7200, 408)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("40")
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 50.00000)
+scale = Vector2(0.720000, 0.720000)
+
+[node name="SoporteR9_20" type="Sprite2D" parent="."]
+position = Vector2(21417.7200, 277)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("40")
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 131.94444)
+scale = Vector2(0.720000, 0.720000)
+
+[node name="SoporteR9_22" type="Sprite2D" parent="."]
+position = Vector2(25047.7200, 359)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("40")
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 68.05556)
+scale = Vector2(0.720000, 0.720000)
+
+[node name="SoporteR9_24" type="Sprite2D" parent="."]
+position = Vector2(29824.7200, 377)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("40")
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 68.05556)
+scale = Vector2(0.720000, 0.720000)
+
+[node name="SoporteR9_26" type="Sprite2D" parent="."]
+position = Vector2(30180.7200, 285)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("40")
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 195.83333)
+scale = Vector2(0.720000, 0.720000)
+
+[node name="SoporteR9_28" type="Sprite2D" parent="."]
+position = Vector2(30972.7200, 313)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("40")
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 131.94444)
+scale = Vector2(0.720000, 0.720000)
+
+[node name="SoporteR9_30" type="Sprite2D" parent="."]
+position = Vector2(32884.7200, 349)
+centered = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("40")
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 131.94444)
+scale = Vector2(0.720000, 0.720000)
+
+[node name="IdentidadR9_0" type="Sprite2D" parent="."]
+position = Vector2(19542.1750, 301.8500)
+centered = false
+z_index = -3
+texture_filter = 1
+texture = ExtResource("38")
+scale = Vector2(1.150000, 1.150000)
+
+[node name="R9Suministro0" parent="." instance=ExtResource("Crate")]
+position = Vector2(3905.75, 349.00)
+collision_layer = 2
+drop_scene = ExtResource("10")
+pickup_kind = 1
+
+[node name="CollisionShape2D" parent="R9Suministro0" index="0"]
+shape = SubResource("CrateShape")
+
+[node name="Case" parent="R9Suministro0" index="1"]
+visible = false
+
+[node name="Trim" parent="R9Suministro0" index="2"]
+visible = false
+
+[node name="Mark" parent="R9Suministro0" index="3"]
+visible = false
+
+[node name="RegionalArt" type="Sprite2D" parent="R9Suministro0" index="4"]
+texture_filter = 1
+scale = Vector2(0.31507, 0.31507)
+texture = ExtResource("CrateArt")
+
+[node name="R9Botiquin1" parent="." instance=ExtResource("10")]
+position = Vector2(9638.75, 426.00)
+kind = 1
+
+[node name="R9Suministro2" parent="." instance=ExtResource("Crate")]
+position = Vector2(15371.75, 385.00)
+collision_layer = 2
+drop_scene = ExtResource("10")
+pickup_kind = 1
+
+[node name="CollisionShape2D" parent="R9Suministro2" index="0"]
+shape = SubResource("CrateShape")
+
+[node name="Case" parent="R9Suministro2" index="1"]
+visible = false
+
+[node name="Trim" parent="R9Suministro2" index="2"]
+visible = false
+
+[node name="Mark" parent="R9Suministro2" index="3"]
+visible = false
+
+[node name="RegionalArt" type="Sprite2D" parent="R9Suministro2" index="4"]
+texture_filter = 1
+scale = Vector2(0.31507, 0.31507)
+texture = ExtResource("CrateArt")
+
+[node name="R9Botiquin3" parent="." instance=ExtResource("10")]
+position = Vector2(21104.75, 354.00)
+kind = 1
+
+[node name="R9Suministro4" parent="." instance=ExtResource("Crate")]
+position = Vector2(26837.75, 421.00)
+collision_layer = 2
+drop_scene = ExtResource("10")
+pickup_kind = 1
+
+[node name="CollisionShape2D" parent="R9Suministro4" index="0"]
+shape = SubResource("CrateShape")
+
+[node name="Case" parent="R9Suministro4" index="1"]
+visible = false
+
+[node name="Trim" parent="R9Suministro4" index="2"]
+visible = false
+
+[node name="Mark" parent="R9Suministro4" index="3"]
+visible = false
+
+[node name="RegionalArt" type="Sprite2D" parent="R9Suministro4" index="4"]
+texture_filter = 1
+scale = Vector2(0.31507, 0.31507)
+texture = ExtResource("CrateArt")
+
+[node name="R9Botiquin5" parent="." instance=ExtResource("10")]
+position = Vector2(32572.00, 426.00)
+kind = 1
+
+[node name="R9ArenaAmmo" parent="." instance=ExtResource("9")]
+position = Vector2(33305.00, 426.00)
+refill_campaign_loadout = true
+rounds = 20
+
+[node name="R9ArenaAid" parent="." instance=ExtResource("10")]
+position = Vector2(33255.00, 426.00)
+kind = 1
+
+[node name="R9EntradaAmmo" parent="." instance=ExtResource("9")]
+position = Vector2(280.00, 426.00)
+refill_campaign_loadout = true
+rounds = 20
+
+[node name="R9EntradaAid" parent="." instance=ExtResource("10")]
+position = Vector2(350.00, 426.00)
+kind = 1
+
+[node name="R9ArenaReserve" parent="." instance=ExtResource("9")]
+position = Vector2(33965.00, 426.00)
+refill_campaign_loadout = true
+rounds = 20
+
+[node name="R9ArenaAidReserve" parent="." instance=ExtResource("10")]
+position = Vector2(34055.00, 426.00)
+kind = 1
+
+[node name="R9ArenaCheckpoint" parent="." instance=ExtResource("8")]
+position = Vector2(33195.00, 444.00)

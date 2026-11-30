@@ -85,7 +85,7 @@ func _exercise_routes(path: String) -> void:
 	picker.confirm_button.pressed.emit()
 	await tree.scene_changed
 	var level = tree.current_scene
-	_check(level.scene_file_path == Campaign.LEVELS[1] and level.player.respawn_point == level.get_node("Checkpoint/SpawnPoint"),
+	_check(level.scene_file_path == Campaign.LEVELS[1] and level.player.respawn_point == level.get_node("R9Checkpoint0/SpawnPoint"),
 		"Cargar recupera el nivel y el punto de control del espacio seleccionado")
 	_check(level.player.profile.title == "Petro" and level.lives == 2 and level.score == 740
 		and Campaign.credits() == 7 and Campaign.rank("health") == 1 and Campaign.difficulty == 2,
@@ -101,7 +101,7 @@ func _exercise_routes(path: String) -> void:
 	tree.current_scene.get_node("Center/Play/Continue").pressed.emit()
 	await tree.scene_changed
 	level = tree.current_scene
-	_check(level.scene_file_path == Campaign.LEVELS[1] and level.player.respawn_point == level.get_node("Checkpoint/SpawnPoint"),
+	_check(level.scene_file_path == Campaign.LEVELS[1] and level.player.respawn_point == level.get_node("R9Checkpoint0/SpawnPoint"),
 		"Continuar vuelve al último espacio y al mismo punto de control")
 	level._return_to_menu()
 	await tree.scene_changed

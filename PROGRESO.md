@@ -719,3 +719,13 @@ R8: paquete de cierre comprobado, selector estricto integrado y Windows x64 expo
 R8 estable. Alcance y pendientes en PENDIENTES_POST_R8.md.
 
 R9: integrados siete escenarios y comprobada la coincidencia SHA-256 de los 13 panoramas aprobados. Verificados el cruce por los siete empalmes en solitario y cooperativo, la cámara y la restauración desde puntos de control R8 y R9. Las capturas y mediciones están en `Evidencia_R9`. Pendiente completar y cronometrar las siete partidas con combate antes de validar el mínimo de 120 s y exportar Windows.
+
+## R9 Arte Cierre
+
+Las siete escenas canónicas se activaron con el instalador en modo `--activate-staged --apply`. Se conservaron los 400 PNG del paquete, los 42 distritos y los siete recorridos de 31.600 a 39.000 unidades. Se ajustaron la cámara, los suministros del arsenal híbrido, los objetivos con objetos rompibles y los puntos de control de las arenas.
+
+Godot 4.7.2 completó los siete recorridos automatizados con enemigos activos y jefes derrotados. El tiempo efectivo de desplazamiento y combate fue de 212,55 s en El Congreso, 211,42 s en Plaza y Estación, 225,88 s en Medayork, 260,90 s en Bogotham, 259,47 s en El Caribe de los Discursos, 200,30 s en El Reino del Café y 273,85 s en La Ley del Llano. Se usó el mercado del juego en los niveles 1, 4 y 5, y cooperativo local en el 6.
+
+Pasaron las pruebas de daño, cámara, guardado, objetivos, progresión con equipo y sincronización LAN local. Se verificó el arranque de Windows x64 en `Entrega_R9_Arte_Cierre` y la carga de las siete escenas desde el PCK. Las capturas están en `Evidencia_R9_Arte_Cierre`.
+
+Al migrar una partida anterior se conserva el equipo y se reubica al jugador en un punto equivalente. Los enemigos, objetos y progreso de objetivos del trazado anterior se reinician al entrar en el trazado nuevo.
