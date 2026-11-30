@@ -22,6 +22,7 @@ func _process(_delta: float) -> void:
 			remaining += 1
 	if remaining == 0:
 		set_process(false)
+		barrier.set_deferred("disabled", true)
 		caption.hide()
 		var slide := create_tween()
 		slide.tween_method(_raise_grille, 0.0, 1.0, 0.55).set_trans(Tween.TRANS_SINE)
@@ -39,5 +40,3 @@ func _raise_grille(progress: float) -> void:
 	var raised := floorf(height * progress)
 	grille.region_rect.position.y = raised
 	grille.region_rect.size.y = height - raised
-	if progress >= 1.0:
-		barrier.set_deferred("disabled", true)

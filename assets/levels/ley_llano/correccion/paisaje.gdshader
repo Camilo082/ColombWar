@@ -17,6 +17,6 @@ void fragment() {
 	vec3 b = texture(next, uv + vec2(pan.y, 0.0)).rgb;
 	vec3 scene = mix(a, b, blend);
 	float gray = dot(scene, vec3(0.2126, 0.7152, 0.0722));
-	COLOR = vec4(scene, 1.0);
+	COLOR = vec4(mix(scene, vec3(gray), 0.19) * vec3(0.83, 0.86, 0.91), 1.0);
 }
 

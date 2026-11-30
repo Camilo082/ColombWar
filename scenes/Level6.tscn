@@ -1,683 +1,1352 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/LevelState.gd" id="stage"]
+[ext_resource type="PackedScene" path="res://scenes/r9_extensos/RegionalRaider.tscn" id="regional_raider"]
+[ext_resource type="PackedScene" path="res://scenes/r9_extensos/RegionalBoss.tscn" id="regional_boss"]
 [ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="player"]
+
 [ext_resource type="PackedScene" path="res://scenes/StageHUD.tscn" id="hud"]
+
 [ext_resource type="PackedScene" path="res://scenes/LevelGoal.tscn" id="goal"]
-[ext_resource type="PackedScene" path="res://scenes/Checkpoint.tscn" id="checkpoint"]
-[ext_resource type="PackedScene" path="res://scenes/Pickup.tscn" id="pickup"]
+
+[ext_resource type="PackedScene" path="res://scenes/Checkpoint.tscn" id="cp"]
+
+[ext_resource type="PackedScene" path="res://scenes/CongressGate.tscn" id="gate"]
+
+[ext_resource type="PackedScene" path="res://scenes/MovingPlatform.tscn" id="lift"]
+
+[ext_resource type="PackedScene" path="res://scenes/Pickup.tscn" id="medal"]
+
 [ext_resource type="PackedScene" path="res://scenes/AmmoBox.tscn" id="ammo"]
+
 [ext_resource type="PackedScene" path="res://scenes/Breakable.tscn" id="crate"]
-[ext_resource type="PackedScene" path="res://scenes/r9_extensos/RegionalRaider.tscn" id="raider"]
-[ext_resource type="PackedScene" path="res://scenes/r9_extensos/RegionalBoss.tscn" id="boss"]
-[ext_resource type="Script" path="res://scripts/r9_escenas_directas/Camera.gd" id="camera"]
-[ext_resource type="Script" path="res://scripts/r9_escenas_directas/Transit.gd" id="transit"]
-[ext_resource type="Texture2D" path="res://assets/levels/r9_escenas_directas/cafe/zona_01.png" id="paint1"]
-[ext_resource type="Texture2D" path="res://assets/levels/r9_escenas_directas/cafe/zona_02.png" id="paint2"]
-[ext_resource type="Texture2D" path="res://assets/levels/r9_escenas_directas/cafe/zona_03.png" id="paint3"]
-[ext_resource type="Texture2D" path="res://assets/levels/r9_escenas_directas/cafe/zona_04.png" id="paint4"]
 
-[node name="R9_cafe" type="Node2D"]
-script = ExtResource("stage")
+[ext_resource type="PackedScene" path="res://scenes/TrapicheMecanico.tscn" id="boss"]
+
+[ext_resource type="PackedScene" path="res://scenes/AutómataCafe.tscn" id="charge"]
+
+[ext_resource type="PackedScene" path="res://scenes/ArtilleroCafe.tscn" id="gun"]
+
+[ext_resource type="PackedScene" path="res://scenes/CivilCafe.tscn" id="civil"]
+
+[ext_resource type="PackedScene" path="res://scenes/FlyingEnemy.tscn" id="drone"]
+
+[ext_resource type="Script" path="res://scripts/LevelState.gd" id="state"]
+
+[ext_resource type="Script" path="res://scripts/LevelCamera.gd" id="camera"]
+
+[ext_resource type="Script" path="res://scripts/CafeCorrection.gd" id="art"]
+
+[sub_resource type="RectangleShape2D" id="R_3300_112"]
+size = Vector2(3300, 112)
+
+[sub_resource type="RectangleShape2D" id="R_1510_112"]
+size = Vector2(1510, 112)
+
+[sub_resource type="RectangleShape2D" id="R_450_22"]
+size = Vector2(450, 22)
+
+[sub_resource type="RectangleShape2D" id="R_720_112"]
+size = Vector2(720, 112)
+
+[sub_resource type="RectangleShape2D" id="R_420_22"]
+size = Vector2(420, 22)
+
+[sub_resource type="RectangleShape2D" id="R_400_112"]
+size = Vector2(400, 112)
+
+[sub_resource type="RectangleShape2D" id="R_3540_112"]
+size = Vector2(3540, 112)
+
+[sub_resource type="RectangleShape2D" id="R_460_112"]
+size = Vector2(460, 112)
+
+[sub_resource type="RectangleShape2D" id="R_600_112"]
+size = Vector2(600, 112)
+
+[sub_resource type="RectangleShape2D" id="R_500_112"]
+size = Vector2(500, 112)
+
+[sub_resource type="RectangleShape2D" id="R_1600_112"]
+size = Vector2(1600, 112)
+
+[sub_resource type="RectangleShape2D" id="R_30_580"]
+size = Vector2(30, 580)
+
+[sub_resource type="RectangleShape2D" id="R_154_16"]
+size = Vector2(154, 16)
+
+[sub_resource type="RectangleShape2D" id="R_198_16"]
+size = Vector2(198, 16)
+
+[sub_resource type="RectangleShape2D" id="R_56_41"]
+size = Vector2(56, 41)
+
+[node name="Level6" type="Node2D"]
+script = ExtResource("state")
 level_number = 6
+checkpoint_layout = "recuperacion-r8"
 finish_enemy_path = NodePath("Boss")
-checkpoint_layout = "r9_escenas_directas_v1"
-arena_entry_x = 27072.000
-texture_filter = 1
+mission_text = "Asciende al alto del café"
+arena_entry_x = 16530.0
+arena_objective = "Detén al Molino de la Cumbre"
 boss_reward_points = 7500
-mission_text = "Sube por los cafetales"
-arena_objective = "Detén al Alambique Carmesí"
-legacy_checkpoints = Dictionary[String, String]({
-"Control1080/SpawnPoint": "R9Checkpoint0/SpawnPoint",
-"Control3150/SpawnPoint": "R9Checkpoint0/SpawnPoint",
-"Control4640/SpawnPoint": "R9Checkpoint1/SpawnPoint",
-"Control6420/SpawnPoint": "R9Checkpoint1/SpawnPoint",
-"Control8050/SpawnPoint": "R9Checkpoint2/SpawnPoint",
-"Control9940/SpawnPoint": "R9Checkpoint2/SpawnPoint",
-"Control11240/SpawnPoint": "R9Checkpoint3/SpawnPoint",
-"Control12150/SpawnPoint": "R9Checkpoint3/SpawnPoint",
-"Control13495/SpawnPoint": "R9Checkpoint4/SpawnPoint",
-"Control14975/SpawnPoint": "R9Checkpoint4/SpawnPoint",
-"Control16352/SpawnPoint": "R9ArenaCheckpoint/SpawnPoint",
-"Control16600/SpawnPoint": "R9ArenaCheckpoint/SpawnPoint",
-"R9Checkpoint0/SpawnPoint": "R9Checkpoint0/SpawnPoint",
-"R9Checkpoint1/SpawnPoint": "R9Checkpoint1/SpawnPoint",
-"R9Checkpoint2/SpawnPoint": "R9Checkpoint2/SpawnPoint",
-"R9Checkpoint3/SpawnPoint": "R9Checkpoint3/SpawnPoint",
-"R9Checkpoint4/SpawnPoint": "R9Checkpoint4/SpawnPoint",
-"R9ArenaCheckpoint/SpawnPoint": "R9ArenaCheckpoint/SpawnPoint"
-})
 
-[node name="Zona1" type="Node2D" parent="."]
-metadata/distrito = "Senderos y cafetales"
+[node name="Street" parent="." type="Node2D"]
 
-[node name="Arte" type="Sprite2D" parent="Zona1"]
-position = Vector2(0.000, -612.000)
-scale = Vector2(2.0, 2.0)
-centered = false
-z_index = -12
-texture_filter = 1
-texture = ExtResource("paint1")
-
-[node name="Terreno" type="StaticBody2D" parent="Zona1"]
+[node name="Suelo0" parent="Street" type="StaticBody2D"]
+position = Vector2(0, 444)
 collision_layer = 9
 collision_mask = 0
 
-[node name="S000" type="CollisionPolygon2D" parent="Zona1/Terreno"]
-polygon = PackedVector2Array(100.000, 280.000, 312.000, 280.000, 312.000, 294.000, 100.000, 294.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
+[node name="CollisionShape2D" parent="Street/Suelo0" type="CollisionShape2D"]
+position = Vector2(1650, 56)
+shape = SubResource("R_3300_112")
 
-[node name="S001" type="CollisionPolygon2D" parent="Zona1/Terreno"]
-polygon = PackedVector2Array(312.000, 280.000, 460.000, 392.000, 460.000, 406.000, 312.000, 294.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S002" type="CollisionPolygon2D" parent="Zona1/Terreno"]
-polygon = PackedVector2Array(460.000, 392.000, 880.000, 392.000, 880.000, 406.000, 460.000, 406.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S003" type="CollisionPolygon2D" parent="Zona1/Terreno"]
-polygon = PackedVector2Array(880.000, 392.000, 1040.000, 440.000, 1040.000, 454.000, 880.000, 406.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S004" type="CollisionPolygon2D" parent="Zona1/Terreno"]
-polygon = PackedVector2Array(1040.000, 440.000, 1280.000, 440.000, 1280.000, 454.000, 1040.000, 454.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S005" type="CollisionPolygon2D" parent="Zona1/Terreno"]
-polygon = PackedVector2Array(1280.000, 440.000, 1420.000, 352.000, 1420.000, 366.000, 1280.000, 454.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S006" type="CollisionPolygon2D" parent="Zona1/Terreno"]
-polygon = PackedVector2Array(1420.000, 352.000, 1580.000, 352.000, 1580.000, 366.000, 1420.000, 366.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S007" type="CollisionPolygon2D" parent="Zona1/Terreno"]
-polygon = PackedVector2Array(1580.000, 352.000, 1720.000, 468.000, 1720.000, 482.000, 1580.000, 366.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S008" type="CollisionPolygon2D" parent="Zona1/Terreno"]
-polygon = PackedVector2Array(1720.000, 468.000, 2000.000, 468.000, 2000.000, 482.000, 1720.000, 482.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S009" type="CollisionPolygon2D" parent="Zona1/Terreno"]
-polygon = PackedVector2Array(2000.000, 468.000, 2140.000, 456.000, 2140.000, 470.000, 2000.000, 482.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S010" type="CollisionPolygon2D" parent="Zona1/Terreno"]
-polygon = PackedVector2Array(2140.000, 456.000, 2320.000, 440.000, 2320.000, 454.000, 2140.000, 470.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S011" type="CollisionPolygon2D" parent="Zona1/Terreno"]
-polygon = PackedVector2Array(2320.000, 440.000, 2480.000, 364.000, 2480.000, 378.000, 2320.000, 454.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S012" type="CollisionPolygon2D" parent="Zona1/Terreno"]
-polygon = PackedVector2Array(2480.000, 364.000, 2660.000, 364.000, 2660.000, 378.000, 2480.000, 378.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S013" type="CollisionPolygon2D" parent="Zona1/Terreno"]
-polygon = PackedVector2Array(2660.000, 364.000, 2840.000, 340.000, 2840.000, 354.000, 2660.000, 378.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S014" type="CollisionPolygon2D" parent="Zona1/Terreno"]
-polygon = PackedVector2Array(2840.000, 340.000, 3040.000, 272.000, 3040.000, 286.000, 2840.000, 354.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S015" type="CollisionPolygon2D" parent="Zona1/Terreno"]
-polygon = PackedVector2Array(3040.000, 272.000, 3160.000, 368.000, 3160.000, 382.000, 3040.000, 286.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S016" type="CollisionPolygon2D" parent="Zona1/Terreno"]
-polygon = PackedVector2Array(3160.000, 368.000, 3340.000, 368.000, 3340.000, 382.000, 3160.000, 382.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S017" type="CollisionPolygon2D" parent="Zona1/Terreno"]
-polygon = PackedVector2Array(3340.000, 368.000, 3512.000, 480.000, 3512.000, 494.000, 3340.000, 382.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S018" type="CollisionPolygon2D" parent="Zona1/Terreno"]
-polygon = PackedVector2Array(3512.000, 480.000, 3696.000, 480.000, 3696.000, 494.000, 3512.000, 494.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="Limite0" type="CollisionPolygon2D" parent="Zona1/Terreno"]
-polygon = PackedVector2Array(0.000, -612.000, 16.000, -612.000, 16.000, 836.000, 0.000, 836.000)
-
-[node name="Limite1" type="CollisionPolygon2D" parent="Zona1/Terreno"]
-polygon = PackedVector2Array(4328.000, -612.000, 4344.000, -612.000, 4344.000, 836.000, 4328.000, 836.000)
-
-[node name="Distrito1" type="Marker2D" parent="."]
-position = Vector2(142.400, 256.000)
-
-[node name="Zona2" type="Node2D" parent="."]
-metadata/distrito = "Fincas y secaderos"
-
-[node name="Arte" type="Sprite2D" parent="Zona2"]
-position = Vector2(8000.000, -568.000)
-scale = Vector2(2.0, 2.0)
-centered = false
-z_index = -12
-texture_filter = 1
-texture = ExtResource("paint2")
-
-[node name="Terreno" type="StaticBody2D" parent="Zona2"]
+[node name="Suelo1" parent="Street" type="StaticBody2D"]
+position = Vector2(3300, 444)
 collision_layer = 9
 collision_mask = 0
 
-[node name="S000" type="CollisionPolygon2D" parent="Zona2/Terreno"]
-polygon = PackedVector2Array(8080.000, 392.000, 8368.000, 392.000, 8368.000, 406.000, 8080.000, 406.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
+[node name="CollisionShape2D" parent="Street/Suelo1" type="CollisionShape2D"]
+position = Vector2(1650, 56)
+shape = SubResource("R_3300_112")
 
-[node name="S001" type="CollisionPolygon2D" parent="Zona2/Terreno"]
-polygon = PackedVector2Array(8368.000, 392.000, 8480.000, 300.000, 8480.000, 314.000, 8368.000, 406.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S002" type="CollisionPolygon2D" parent="Zona2/Terreno"]
-polygon = PackedVector2Array(8480.000, 300.000, 8656.000, 300.000, 8656.000, 314.000, 8480.000, 314.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S003" type="CollisionPolygon2D" parent="Zona2/Terreno"]
-polygon = PackedVector2Array(8656.000, 300.000, 8820.000, 292.000, 8820.000, 306.000, 8656.000, 314.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S004" type="CollisionPolygon2D" parent="Zona2/Terreno"]
-polygon = PackedVector2Array(8820.000, 292.000, 9032.000, 292.000, 9032.000, 306.000, 8820.000, 306.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S005" type="CollisionPolygon2D" parent="Zona2/Terreno"]
-polygon = PackedVector2Array(9032.000, 292.000, 9180.000, 432.000, 9180.000, 446.000, 9032.000, 306.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S006" type="CollisionPolygon2D" parent="Zona2/Terreno"]
-polygon = PackedVector2Array(9180.000, 432.000, 9328.000, 432.000, 9328.000, 446.000, 9180.000, 446.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S007" type="CollisionPolygon2D" parent="Zona2/Terreno"]
-polygon = PackedVector2Array(9328.000, 432.000, 9440.000, 480.000, 9440.000, 494.000, 9328.000, 446.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S008" type="CollisionPolygon2D" parent="Zona2/Terreno"]
-polygon = PackedVector2Array(9440.000, 480.000, 10240.000, 480.000, 10240.000, 494.000, 9440.000, 494.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S009" type="CollisionPolygon2D" parent="Zona2/Terreno"]
-polygon = PackedVector2Array(10240.000, 480.000, 10380.000, 340.000, 10380.000, 354.000, 10240.000, 494.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S010" type="CollisionPolygon2D" parent="Zona2/Terreno"]
-polygon = PackedVector2Array(10380.000, 340.000, 10600.000, 340.000, 10600.000, 354.000, 10380.000, 354.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S011" type="CollisionPolygon2D" parent="Zona2/Terreno"]
-polygon = PackedVector2Array(10600.000, 340.000, 10960.000, 340.000, 10960.000, 354.000, 10600.000, 354.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S012" type="CollisionPolygon2D" parent="Zona2/Terreno"]
-polygon = PackedVector2Array(10960.000, 340.000, 11080.000, 292.000, 11080.000, 306.000, 10960.000, 354.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S013" type="CollisionPolygon2D" parent="Zona2/Terreno"]
-polygon = PackedVector2Array(11080.000, 292.000, 11400.000, 292.000, 11400.000, 306.000, 11080.000, 306.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S014" type="CollisionPolygon2D" parent="Zona2/Terreno"]
-polygon = PackedVector2Array(11400.000, 292.000, 11600.000, 252.000, 11600.000, 266.000, 11400.000, 306.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S015" type="CollisionPolygon2D" parent="Zona2/Terreno"]
-polygon = PackedVector2Array(11600.000, 252.000, 11824.000, 252.000, 11824.000, 266.000, 11600.000, 266.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S016" type="CollisionPolygon2D" parent="Zona2/Terreno"]
-polygon = PackedVector2Array(11824.000, 252.000, 12008.000, 320.000, 12008.000, 334.000, 11824.000, 266.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="Limite0" type="CollisionPolygon2D" parent="Zona2/Terreno"]
-polygon = PackedVector2Array(8000.000, -568.000, 8016.000, -568.000, 8016.000, 880.000, 8000.000, 880.000)
-
-[node name="Limite1" type="CollisionPolygon2D" parent="Zona2/Terreno"]
-polygon = PackedVector2Array(12328.000, -568.000, 12344.000, -568.000, 12344.000, 880.000, 12328.000, 880.000)
-
-[node name="Distrito2" type="Marker2D" parent="."]
-position = Vector2(8135.000, 368.000)
-
-[node name="Zona3" type="Node2D" parent="."]
-metadata/distrito = "Beneficio y molino junto al río"
-
-[node name="Arte" type="Sprite2D" parent="Zona3"]
-position = Vector2(16000.000, -780.000)
-scale = Vector2(2.0, 2.0)
-centered = false
-z_index = -12
-texture_filter = 1
-texture = ExtResource("paint3")
-
-[node name="Terreno" type="StaticBody2D" parent="Zona3"]
+[node name="Suelo2" parent="Street" type="StaticBody2D"]
+position = Vector2(6600, 444)
 collision_layer = 9
 collision_mask = 0
 
-[node name="S000" type="CollisionPolygon2D" parent="Zona3/Terreno"]
-polygon = PackedVector2Array(16100.000, 480.000, 20228.000, 480.000, 20228.000, 494.000, 16100.000, 494.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
+[node name="CollisionShape2D" parent="Street/Suelo2" type="CollisionShape2D"]
+position = Vector2(755, 56)
+shape = SubResource("R_1510_112")
 
-[node name="S001" type="CollisionPolygon2D" parent="Zona3/Terreno"]
-polygon = PackedVector2Array(16844.000, 136.000, 17344.000, 136.000, 17344.000, 150.000, 16844.000, 150.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S002" type="CollisionPolygon2D" parent="Zona3/Terreno"]
-polygon = PackedVector2Array(16900.000, -236.000, 17352.000, -236.000, 17352.000, -222.000, 16900.000, -222.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S003" type="CollisionPolygon2D" parent="Zona3/Terreno"]
-polygon = PackedVector2Array(17632.000, 0.000, 18464.000, 0.000, 18464.000, 14.000, 17632.000, 14.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S004" type="CollisionPolygon2D" parent="Zona3/Terreno"]
-polygon = PackedVector2Array(18548.000, 140.000, 18996.000, 140.000, 18996.000, 154.000, 18548.000, 154.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S005" type="CollisionPolygon2D" parent="Zona3/Terreno"]
-polygon = PackedVector2Array(18852.000, -148.000, 19240.000, -148.000, 19240.000, -134.000, 18852.000, -134.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="S006" type="CollisionPolygon2D" parent="Zona3/Terreno"]
-polygon = PackedVector2Array(19100.000, 152.000, 20224.000, 152.000, 20224.000, 166.000, 19100.000, 166.000)
-one_way_collision = true
-one_way_collision_margin = 4.0
-
-[node name="Limite0" type="CollisionPolygon2D" parent="Zona3/Terreno"]
-polygon = PackedVector2Array(16000.000, -780.000, 16016.000, -780.000, 16016.000, 668.000, 16000.000, 668.000)
-
-[node name="Limite1" type="CollisionPolygon2D" parent="Zona3/Terreno"]
-polygon = PackedVector2Array(20328.000, -780.000, 20344.000, -780.000, 20344.000, 668.000, 20328.000, 668.000)
-
-[node name="Distrito3" type="Marker2D" parent="."]
-position = Vector2(16155.000, 456.000)
-
-[node name="Zona4" type="Node2D" parent="."]
-metadata/distrito = "Molino de la cumbre"
-
-[node name="Arte" type="Sprite2D" parent="Zona4"]
-position = Vector2(24000.000, -580.000)
-scale = Vector2(2.0, 2.0)
-centered = false
-z_index = -12
-texture_filter = 1
-texture = ExtResource("paint4")
-
-[node name="Terreno" type="StaticBody2D" parent="Zona4"]
+[node name="Puente3" parent="Street" type="StaticBody2D"]
+position = Vector2(8110, 444)
 collision_layer = 9
 collision_mask = 0
 
-[node name="S000" type="CollisionPolygon2D" parent="Zona4/Terreno"]
-polygon = PackedVector2Array(24080.000, 352.000, 24292.000, 352.000, 24292.000, 366.000, 24080.000, 366.000)
+[node name="CollisionShape2D" parent="Street/Puente3" type="CollisionShape2D"]
+position = Vector2(225, 11)
+shape = SubResource("R_450_22")
+
+[node name="Suelo4" parent="Street" type="StaticBody2D"]
+position = Vector2(8560, 444)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Suelo4" type="CollisionShape2D"]
+position = Vector2(360, 56)
+shape = SubResource("R_720_112")
+
+[node name="Puente5" parent="Street" type="StaticBody2D"]
+position = Vector2(9280, 444)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Puente5" type="CollisionShape2D"]
+position = Vector2(210, 11)
+shape = SubResource("R_420_22")
+
+[node name="Suelo6" parent="Street" type="StaticBody2D"]
+position = Vector2(9700, 444)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Suelo6" type="CollisionShape2D"]
+position = Vector2(200, 56)
+shape = SubResource("R_400_112")
+
+[node name="Suelo7" parent="Street" type="StaticBody2D"]
+position = Vector2(10100, 444)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Suelo7" type="CollisionShape2D"]
+position = Vector2(1770, 56)
+shape = SubResource("R_3540_112")
+
+[node name="Suelo8" parent="Street" type="StaticBody2D"]
+position = Vector2(13640, 444)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Suelo8" type="CollisionShape2D"]
+position = Vector2(230, 56)
+shape = SubResource("R_460_112")
+
+[node name="Suelo9" parent="Street" type="StaticBody2D"]
+position = Vector2(14100, 410)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Suelo9" type="CollisionShape2D"]
+position = Vector2(300, 56)
+shape = SubResource("R_600_112")
+
+[node name="Suelo10" parent="Street" type="StaticBody2D"]
+position = Vector2(14700, 378)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Suelo10" type="CollisionShape2D"]
+position = Vector2(300, 56)
+shape = SubResource("R_600_112")
+
+[node name="Suelo11" parent="Street" type="StaticBody2D"]
+position = Vector2(15300, 346)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Suelo11" type="CollisionShape2D"]
+position = Vector2(300, 56)
+shape = SubResource("R_600_112")
+
+[node name="Suelo12" parent="Street" type="StaticBody2D"]
+position = Vector2(15900, 314)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Suelo12" type="CollisionShape2D"]
+position = Vector2(250, 56)
+shape = SubResource("R_500_112")
+
+[node name="Suelo13" parent="Street" type="StaticBody2D"]
+position = Vector2(16400, 282)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Suelo13" type="CollisionShape2D"]
+position = Vector2(800, 56)
+shape = SubResource("R_1600_112")
+
+[node name="LimiteInicio" parent="Street" type="StaticBody2D"]
+position = Vector2(-30, -140)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/LimiteInicio" type="CollisionShape2D"]
+position = Vector2(15, 290)
+shape = SubResource("R_30_580")
+
+[node name="LimiteCumbre" parent="Street" type="StaticBody2D"]
+position = Vector2(18000, -140)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/LimiteCumbre" type="CollisionShape2D"]
+position = Vector2(15, 290)
+shape = SubResource("R_30_580")
+
+[node name="Terraza0_0" parent="Street" type="StaticBody2D"]
+position = Vector2(435, 379)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza0_0" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
 one_way_collision = true
-one_way_collision_margin = 4.0
 
-[node name="S001" type="CollisionPolygon2D" parent="Zona4/Terreno"]
-polygon = PackedVector2Array(24292.000, 352.000, 24440.000, 236.000, 24440.000, 250.000, 24292.000, 366.000)
+[node name="Terraza0_1" parent="Street" type="StaticBody2D"]
+position = Vector2(559, 318)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza0_1" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
 one_way_collision = true
-one_way_collision_margin = 4.0
 
-[node name="S002" type="CollisionPolygon2D" parent="Zona4/Terreno"]
-polygon = PackedVector2Array(24440.000, 236.000, 24632.000, 236.000, 24632.000, 250.000, 24440.000, 250.000)
+[node name="Terraza0_2" parent="Street" type="StaticBody2D"]
+position = Vector2(687, 263)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza0_2" type="CollisionShape2D"]
+position = Vector2(99, 8)
+shape = SubResource("R_198_16")
 one_way_collision = true
-one_way_collision_margin = 4.0
 
-[node name="S003" type="CollisionPolygon2D" parent="Zona4/Terreno"]
-polygon = PackedVector2Array(24632.000, 236.000, 24780.000, 392.000, 24780.000, 406.000, 24632.000, 250.000)
+[node name="Alijo0" parent="." instance=ExtResource("crate")]
+position = Vector2(771, 242)
+drop_scene = ExtResource("medal")
+pickup_kind = 0
+
+[node name="Terraza1_0" parent="Street" type="StaticBody2D"]
+position = Vector2(1580, 379)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza1_0" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
 one_way_collision = true
-one_way_collision_margin = 4.0
 
-[node name="S004" type="CollisionPolygon2D" parent="Zona4/Terreno"]
-polygon = PackedVector2Array(24780.000, 392.000, 24960.000, 392.000, 24960.000, 406.000, 24780.000, 406.000)
+[node name="Terraza1_1" parent="Street" type="StaticBody2D"]
+position = Vector2(1704, 318)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza1_1" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
 one_way_collision = true
-one_way_collision_margin = 4.0
 
-[node name="S005" type="CollisionPolygon2D" parent="Zona4/Terreno"]
-polygon = PackedVector2Array(24960.000, 392.000, 25100.000, 432.000, 25100.000, 446.000, 24960.000, 406.000)
+[node name="Terraza1_2" parent="Street" type="StaticBody2D"]
+position = Vector2(1832, 263)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza1_2" type="CollisionShape2D"]
+position = Vector2(99, 8)
+shape = SubResource("R_198_16")
 one_way_collision = true
-one_way_collision_margin = 4.0
 
-[node name="S006" type="CollisionPolygon2D" parent="Zona4/Terreno"]
-polygon = PackedVector2Array(25100.000, 432.000, 25304.000, 432.000, 25304.000, 446.000, 25100.000, 446.000)
+[node name="Semilla1" parent="." instance=ExtResource("medal")]
+position = Vector2(1922, 246)
+kind = 0
+
+[node name="Terraza2_0" parent="Street" type="StaticBody2D"]
+position = Vector2(2260, 379)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza2_0" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
 one_way_collision = true
-one_way_collision_margin = 4.0
 
-[node name="S007" type="CollisionPolygon2D" parent="Zona4/Terreno"]
-polygon = PackedVector2Array(25304.000, 432.000, 25460.000, 480.000, 25460.000, 494.000, 25304.000, 446.000)
+[node name="Terraza2_1" parent="Street" type="StaticBody2D"]
+position = Vector2(2384, 318)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza2_1" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
 one_way_collision = true
-one_way_collision_margin = 4.0
 
-[node name="S008" type="CollisionPolygon2D" parent="Zona4/Terreno"]
-polygon = PackedVector2Array(25460.000, 480.000, 25620.000, 480.000, 25620.000, 494.000, 25460.000, 494.000)
+[node name="Terraza2_2" parent="Street" type="StaticBody2D"]
+position = Vector2(2512, 263)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza2_2" type="CollisionShape2D"]
+position = Vector2(99, 8)
+shape = SubResource("R_198_16")
 one_way_collision = true
-one_way_collision_margin = 4.0
 
-[node name="S009" type="CollisionPolygon2D" parent="Zona4/Terreno"]
-polygon = PackedVector2Array(25620.000, 480.000, 25720.000, 404.000, 25720.000, 418.000, 25620.000, 494.000)
+[node name="Alijo2" parent="." instance=ExtResource("crate")]
+position = Vector2(2596, 242)
+drop_scene = ExtResource("medal")
+pickup_kind = 0
+
+[node name="Terraza3_0" parent="Street" type="StaticBody2D"]
+position = Vector2(3475, 379)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza3_0" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
 one_way_collision = true
-one_way_collision_margin = 4.0
 
-[node name="S010" type="CollisionPolygon2D" parent="Zona4/Terreno"]
-polygon = PackedVector2Array(25720.000, 404.000, 26240.000, 404.000, 26240.000, 418.000, 25720.000, 418.000)
+[node name="Terraza3_1" parent="Street" type="StaticBody2D"]
+position = Vector2(3599, 318)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza3_1" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
 one_way_collision = true
-one_way_collision_margin = 4.0
 
-[node name="S011" type="CollisionPolygon2D" parent="Zona4/Terreno"]
-polygon = PackedVector2Array(26240.000, 404.000, 26420.000, 272.000, 26420.000, 286.000, 26240.000, 418.000)
+[node name="Terraza3_2" parent="Street" type="StaticBody2D"]
+position = Vector2(3727, 263)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza3_2" type="CollisionShape2D"]
+position = Vector2(99, 8)
+shape = SubResource("R_198_16")
 one_way_collision = true
-one_way_collision_margin = 4.0
 
-[node name="S012" type="CollisionPolygon2D" parent="Zona4/Terreno"]
-polygon = PackedVector2Array(26420.000, 272.000, 26780.000, 272.000, 26780.000, 286.000, 26420.000, 286.000)
+[node name="Alijo3" parent="." instance=ExtResource("crate")]
+position = Vector2(3811, 242)
+drop_scene = ExtResource("medal")
+pickup_kind = 0
+
+[node name="Terraza4_0" parent="Street" type="StaticBody2D"]
+position = Vector2(4210, 379)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza4_0" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
 one_way_collision = true
-one_way_collision_margin = 4.0
 
-[node name="S013" type="CollisionPolygon2D" parent="Zona4/Terreno"]
-polygon = PackedVector2Array(26780.000, 272.000, 26940.000, 280.000, 26940.000, 294.000, 26780.000, 286.000)
+[node name="Terraza4_1" parent="Street" type="StaticBody2D"]
+position = Vector2(4334, 318)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza4_1" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
 one_way_collision = true
-one_way_collision_margin = 4.0
 
-[node name="S014" type="CollisionPolygon2D" parent="Zona4/Terreno"]
-polygon = PackedVector2Array(26940.000, 280.000, 27120.000, 280.000, 27120.000, 294.000, 26940.000, 294.000)
+[node name="Terraza4_2" parent="Street" type="StaticBody2D"]
+position = Vector2(4462, 263)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza4_2" type="CollisionShape2D"]
+position = Vector2(99, 8)
+shape = SubResource("R_198_16")
 one_way_collision = true
-one_way_collision_margin = 4.0
 
-[node name="S015" type="CollisionPolygon2D" parent="Zona4/Terreno"]
-polygon = PackedVector2Array(27120.000, 280.000, 27252.000, 216.000, 27252.000, 230.000, 27120.000, 294.000)
+[node name="Semilla4" parent="." instance=ExtResource("medal")]
+position = Vector2(4552, 246)
+kind = 0
+
+[node name="Terraza5_0" parent="Street" type="StaticBody2D"]
+position = Vector2(4920, 379)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza5_0" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
 one_way_collision = true
-one_way_collision_margin = 4.0
 
-[node name="S016" type="CollisionPolygon2D" parent="Zona4/Terreno"]
-polygon = PackedVector2Array(27252.000, 216.000, 27680.000, 216.000, 27680.000, 230.000, 27252.000, 230.000)
+[node name="Terraza5_1" parent="Street" type="StaticBody2D"]
+position = Vector2(5044, 318)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza5_1" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
 one_way_collision = true
-one_way_collision_margin = 4.0
 
-[node name="Limite0" type="CollisionPolygon2D" parent="Zona4/Terreno"]
-polygon = PackedVector2Array(24000.000, -580.000, 24016.000, -580.000, 24016.000, 868.000, 24000.000, 868.000)
+[node name="Terraza5_2" parent="Street" type="StaticBody2D"]
+position = Vector2(5172, 263)
+collision_layer = 9
+collision_mask = 0
 
-[node name="Limite1" type="CollisionPolygon2D" parent="Zona4/Terreno"]
-polygon = PackedVector2Array(28328.000, -580.000, 28344.000, -580.000, 28344.000, 868.000, 28328.000, 868.000)
+[node name="CollisionShape2D" parent="Street/Terraza5_2" type="CollisionShape2D"]
+position = Vector2(99, 8)
+shape = SubResource("R_198_16")
+one_way_collision = true
 
-[node name="Distrito4" type="Marker2D" parent="."]
-position = Vector2(24122.400, 328.000)
+[node name="Alijo5" parent="." instance=ExtResource("crate")]
+position = Vector2(5256, 242)
+drop_scene = ExtResource("medal")
+pickup_kind = 0
 
-[node name="SpawnPoint" type="Marker2D" parent="."]
-position = Vector2(142.400, 256.000)
+[node name="Terraza6_0" parent="Street" type="StaticBody2D"]
+position = Vector2(5530, 379)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza6_0" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza6_1" parent="Street" type="StaticBody2D"]
+position = Vector2(5654, 318)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza6_1" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza6_2" parent="Street" type="StaticBody2D"]
+position = Vector2(5782, 263)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza6_2" type="CollisionShape2D"]
+position = Vector2(99, 8)
+shape = SubResource("R_198_16")
+one_way_collision = true
+
+[node name="Alijo6" parent="." instance=ExtResource("crate")]
+position = Vector2(5866, 242)
+drop_scene = ExtResource("medal")
+pickup_kind = 0
+
+[node name="Terraza7_0" parent="Street" type="StaticBody2D"]
+position = Vector2(6810, 379)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza7_0" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza7_1" parent="Street" type="StaticBody2D"]
+position = Vector2(6934, 318)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza7_1" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza7_2" parent="Street" type="StaticBody2D"]
+position = Vector2(7062, 263)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza7_2" type="CollisionShape2D"]
+position = Vector2(99, 8)
+shape = SubResource("R_198_16")
+one_way_collision = true
+
+[node name="Semilla7" parent="." instance=ExtResource("medal")]
+position = Vector2(7152, 246)
+kind = 0
+
+[node name="Terraza8_0" parent="Street" type="StaticBody2D"]
+position = Vector2(7410, 379)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza8_0" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza8_1" parent="Street" type="StaticBody2D"]
+position = Vector2(7534, 318)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza8_1" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza8_2" parent="Street" type="StaticBody2D"]
+position = Vector2(7662, 263)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza8_2" type="CollisionShape2D"]
+position = Vector2(99, 8)
+shape = SubResource("R_198_16")
+one_way_collision = true
+
+[node name="Alijo8" parent="." instance=ExtResource("crate")]
+position = Vector2(7746, 242)
+drop_scene = ExtResource("medal")
+pickup_kind = 0
+
+[node name="Terraza9_0" parent="Street" type="StaticBody2D"]
+position = Vector2(8670, 379)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza9_0" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza9_1" parent="Street" type="StaticBody2D"]
+position = Vector2(8794, 318)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza9_1" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza9_2" parent="Street" type="StaticBody2D"]
+position = Vector2(8922, 263)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza9_2" type="CollisionShape2D"]
+position = Vector2(99, 8)
+shape = SubResource("R_198_16")
+one_way_collision = true
+
+[node name="Alijo9" parent="." instance=ExtResource("crate")]
+position = Vector2(9006, 242)
+drop_scene = ExtResource("medal")
+pickup_kind = 0
+
+[node name="Terraza10_0" parent="Street" type="StaticBody2D"]
+position = Vector2(10220, 379)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza10_0" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza10_1" parent="Street" type="StaticBody2D"]
+position = Vector2(10344, 318)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza10_1" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza10_2" parent="Street" type="StaticBody2D"]
+position = Vector2(10472, 263)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza10_2" type="CollisionShape2D"]
+position = Vector2(99, 8)
+shape = SubResource("R_198_16")
+one_way_collision = true
+
+[node name="Semilla10" parent="." instance=ExtResource("medal")]
+position = Vector2(10562, 246)
+kind = 0
+
+[node name="Terraza11_0" parent="Street" type="StaticBody2D"]
+position = Vector2(10880, 379)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza11_0" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza11_1" parent="Street" type="StaticBody2D"]
+position = Vector2(11004, 318)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza11_1" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza11_2" parent="Street" type="StaticBody2D"]
+position = Vector2(11132, 263)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza11_2" type="CollisionShape2D"]
+position = Vector2(99, 8)
+shape = SubResource("R_198_16")
+one_way_collision = true
+
+[node name="Alijo11" parent="." instance=ExtResource("crate")]
+position = Vector2(11216, 242)
+drop_scene = ExtResource("medal")
+pickup_kind = 0
+
+[node name="Terraza12_0" parent="Street" type="StaticBody2D"]
+position = Vector2(11530, 379)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza12_0" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza12_1" parent="Street" type="StaticBody2D"]
+position = Vector2(11654, 318)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza12_1" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza12_2" parent="Street" type="StaticBody2D"]
+position = Vector2(11782, 263)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza12_2" type="CollisionShape2D"]
+position = Vector2(99, 8)
+shape = SubResource("R_198_16")
+one_way_collision = true
+
+[node name="Alijo12" parent="." instance=ExtResource("crate")]
+position = Vector2(11866, 242)
+drop_scene = ExtResource("medal")
+pickup_kind = 0
+
+[node name="Terraza13_0" parent="Street" type="StaticBody2D"]
+position = Vector2(13720, 379)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza13_0" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza13_1" parent="Street" type="StaticBody2D"]
+position = Vector2(13844, 318)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza13_1" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza13_2" parent="Street" type="StaticBody2D"]
+position = Vector2(13972, 263)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza13_2" type="CollisionShape2D"]
+position = Vector2(99, 8)
+shape = SubResource("R_198_16")
+one_way_collision = true
+
+[node name="Semilla13" parent="." instance=ExtResource("medal")]
+position = Vector2(14062, 246)
+kind = 0
+
+[node name="Terraza14_0" parent="Street" type="StaticBody2D"]
+position = Vector2(14220, 345)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza14_0" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza14_1" parent="Street" type="StaticBody2D"]
+position = Vector2(14344, 284)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza14_1" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza14_2" parent="Street" type="StaticBody2D"]
+position = Vector2(14472, 229)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza14_2" type="CollisionShape2D"]
+position = Vector2(99, 8)
+shape = SubResource("R_198_16")
+one_way_collision = true
+
+[node name="Alijo14" parent="." instance=ExtResource("crate")]
+position = Vector2(14556, 208)
+drop_scene = ExtResource("medal")
+pickup_kind = 0
+
+[node name="Terraza15_0" parent="Street" type="StaticBody2D"]
+position = Vector2(14830, 313)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza15_0" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza15_1" parent="Street" type="StaticBody2D"]
+position = Vector2(14954, 252)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza15_1" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza15_2" parent="Street" type="StaticBody2D"]
+position = Vector2(15082, 197)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza15_2" type="CollisionShape2D"]
+position = Vector2(99, 8)
+shape = SubResource("R_198_16")
+one_way_collision = true
+
+[node name="Alijo15" parent="." instance=ExtResource("crate")]
+position = Vector2(15166, 176)
+drop_scene = ExtResource("medal")
+pickup_kind = 0
+
+[node name="Terraza16_0" parent="Street" type="StaticBody2D"]
+position = Vector2(15420, 281)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza16_0" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza16_1" parent="Street" type="StaticBody2D"]
+position = Vector2(15544, 220)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza16_1" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza16_2" parent="Street" type="StaticBody2D"]
+position = Vector2(15672, 165)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza16_2" type="CollisionShape2D"]
+position = Vector2(99, 8)
+shape = SubResource("R_198_16")
+one_way_collision = true
+
+[node name="Semilla16" parent="." instance=ExtResource("medal")]
+position = Vector2(15762, 148)
+kind = 0
+
+[node name="Terraza17_0" parent="Street" type="StaticBody2D"]
+position = Vector2(15945, 249)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza17_0" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza17_1" parent="Street" type="StaticBody2D"]
+position = Vector2(16069, 188)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza17_1" type="CollisionShape2D"]
+position = Vector2(77, 8)
+shape = SubResource("R_154_16")
+one_way_collision = true
+
+[node name="Terraza17_2" parent="Street" type="StaticBody2D"]
+position = Vector2(16197, 133)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Terraza17_2" type="CollisionShape2D"]
+position = Vector2(99, 8)
+shape = SubResource("R_198_16")
+one_way_collision = true
+
+[node name="Alijo17" parent="." instance=ExtResource("crate")]
+position = Vector2(16281, 112)
+drop_scene = ExtResource("medal")
+pickup_kind = 0
+
+[node name="Roca0" parent="Street" type="StaticBody2D"]
+position = Vector2(1060, 403)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Roca0" type="CollisionShape2D"]
+position = Vector2(28, 20.5)
+shape = SubResource("R_56_41")
+
+[node name="Roca1" parent="Street" type="StaticBody2D"]
+position = Vector2(1970, 403)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Roca1" type="CollisionShape2D"]
+position = Vector2(28, 20.5)
+shape = SubResource("R_56_41")
+
+[node name="Roca2" parent="Street" type="StaticBody2D"]
+position = Vector2(2630, 403)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Roca2" type="CollisionShape2D"]
+position = Vector2(28, 20.5)
+shape = SubResource("R_56_41")
+
+[node name="Roca3" parent="Street" type="StaticBody2D"]
+position = Vector2(3840, 403)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Roca3" type="CollisionShape2D"]
+position = Vector2(28, 20.5)
+shape = SubResource("R_56_41")
+
+[node name="Roca4" parent="Street" type="StaticBody2D"]
+position = Vector2(4700, 403)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Roca4" type="CollisionShape2D"]
+position = Vector2(28, 20.5)
+shape = SubResource("R_56_41")
+
+[node name="Roca5" parent="Street" type="StaticBody2D"]
+position = Vector2(5400, 403)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Roca5" type="CollisionShape2D"]
+position = Vector2(28, 20.5)
+shape = SubResource("R_56_41")
+
+[node name="Roca6" parent="Street" type="StaticBody2D"]
+position = Vector2(6750, 403)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Roca6" type="CollisionShape2D"]
+position = Vector2(28, 20.5)
+shape = SubResource("R_56_41")
+
+[node name="Roca7" parent="Street" type="StaticBody2D"]
+position = Vector2(7670, 403)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Roca7" type="CollisionShape2D"]
+position = Vector2(28, 20.5)
+shape = SubResource("R_56_41")
+
+[node name="Roca8" parent="Street" type="StaticBody2D"]
+position = Vector2(8860, 403)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Roca8" type="CollisionShape2D"]
+position = Vector2(28, 20.5)
+shape = SubResource("R_56_41")
+
+[node name="Roca9" parent="Street" type="StaticBody2D"]
+position = Vector2(10200, 403)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Roca9" type="CollisionShape2D"]
+position = Vector2(28, 20.5)
+shape = SubResource("R_56_41")
+
+[node name="Roca10" parent="Street" type="StaticBody2D"]
+position = Vector2(11340, 403)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Roca10" type="CollisionShape2D"]
+position = Vector2(28, 20.5)
+shape = SubResource("R_56_41")
+
+[node name="Roca11" parent="Street" type="StaticBody2D"]
+position = Vector2(13840, 403)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Roca11" type="CollisionShape2D"]
+position = Vector2(28, 20.5)
+shape = SubResource("R_56_41")
+
+[node name="Roca12" parent="Street" type="StaticBody2D"]
+position = Vector2(14480, 369)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Roca12" type="CollisionShape2D"]
+position = Vector2(28, 20.5)
+shape = SubResource("R_56_41")
+
+[node name="Roca13" parent="Street" type="StaticBody2D"]
+position = Vector2(15115, 337)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Roca13" type="CollisionShape2D"]
+position = Vector2(28, 20.5)
+shape = SubResource("R_56_41")
+
+[node name="Roca14" parent="Street" type="StaticBody2D"]
+position = Vector2(15690, 305)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Roca14" type="CollisionShape2D"]
+position = Vector2(28, 20.5)
+shape = SubResource("R_56_41")
+
+[node name="Roca15" parent="Street" type="StaticBody2D"]
+position = Vector2(16230, 273)
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Street/Roca15" type="CollisionShape2D"]
+position = Vector2(28, 20.5)
+shape = SubResource("R_56_41")
+
+[node name="SpawnPoint" parent="." type="Marker2D"]
+position = Vector2(140, 420)
+
+[node name="Player" parent="." node_paths=PackedStringArray("respawn_point") instance=ExtResource("player")]
+position = Vector2(140, 420)
+respawn_point = NodePath("../SpawnPoint")
+
+[node name="Control1080" parent="." instance=ExtResource("cp")]
+position = Vector2(1080, 444)
+
+[node name="Salud1080" parent="." instance=ExtResource("medal")]
+position = Vector2(1122, 429)
+kind = 1
+
+[node name="Control3150" parent="." instance=ExtResource("cp")]
+position = Vector2(3150, 444)
+
+[node name="Salud3150" parent="." instance=ExtResource("medal")]
+position = Vector2(3192, 429)
+kind = 1
+
+[node name="Control4640" parent="." instance=ExtResource("cp")]
+position = Vector2(4640, 444)
+
+[node name="Salud4640" parent="." instance=ExtResource("medal")]
+position = Vector2(4682, 429)
+kind = 1
+
+[node name="Control6420" parent="." instance=ExtResource("cp")]
+position = Vector2(6420, 444)
+
+[node name="Salud6420" parent="." instance=ExtResource("medal")]
+position = Vector2(6462, 429)
+kind = 1
+
+[node name="Control8050" parent="." instance=ExtResource("cp")]
+position = Vector2(8050, 444)
+
+[node name="Salud8050" parent="." instance=ExtResource("medal")]
+position = Vector2(8092, 429)
+kind = 1
+
+[node name="Control9940" parent="." instance=ExtResource("cp")]
+position = Vector2(9940, 444)
+
+[node name="Salud9940" parent="." instance=ExtResource("medal")]
+position = Vector2(9982, 429)
+kind = 1
+
+[node name="Control11240" parent="." instance=ExtResource("cp")]
+position = Vector2(11240, 444)
+
+[node name="Salud11240" parent="." instance=ExtResource("medal")]
+position = Vector2(11282, 429)
+kind = 1
+
+[node name="Control12150" parent="." instance=ExtResource("cp")]
+position = Vector2(12150, 444)
+
+[node name="Salud12150" parent="." instance=ExtResource("medal")]
+position = Vector2(12192, 429)
+kind = 1
+
+[node name="Control13495" parent="." instance=ExtResource("cp")]
+position = Vector2(13495, 444)
+
+[node name="Salud13495" parent="." instance=ExtResource("medal")]
+position = Vector2(13537, 429)
+kind = 1
+
+[node name="Control14975" parent="." instance=ExtResource("cp")]
+position = Vector2(14975, 378)
+
+[node name="Salud14975" parent="." instance=ExtResource("medal")]
+position = Vector2(15017, 363)
+kind = 1
+
+[node name="Control16352" parent="." instance=ExtResource("cp")]
+position = Vector2(16352, 314)
+
+[node name="Salud16352" parent="." instance=ExtResource("medal")]
+position = Vector2(16394, 299)
+kind = 1
+
+[node name="Control16600" parent="." instance=ExtResource("cp")]
+position = Vector2(16600, 282)
+
+[node name="Salud16600" parent="." instance=ExtResource("medal")]
+position = Vector2(16642, 267)
+kind = 1
+
+[node name="Granadas1600" parent="." instance=ExtResource("medal")]
+position = Vector2(1600, 429)
+kind = 2
+
+[node name="Granadas3330" parent="." instance=ExtResource("medal")]
+position = Vector2(3330, 429)
+kind = 2
+
+[node name="Granadas6450" parent="." instance=ExtResource("medal")]
+position = Vector2(6450, 429)
+kind = 2
+
+[node name="Granadas10180" parent="." instance=ExtResource("medal")]
+position = Vector2(10180, 429)
+kind = 2
+
+[node name="Granadas12220" parent="." instance=ExtResource("medal")]
+position = Vector2(12220, 429)
+kind = 2
+
+[node name="Granadas16485" parent="." instance=ExtResource("medal")]
+position = Vector2(16485, 267)
+kind = 2
+
+[node name="Carga3255" parent="." instance=ExtResource("ammo")]
+position = Vector2(3255, 427)
+weapon = 2
+rounds = 14
+
+[node name="Carga6510" parent="." instance=ExtResource("ammo")]
+position = Vector2(6510, 427)
+weapon = 2
+rounds = 14
+
+[node name="Carga11400" parent="." instance=ExtResource("ammo")]
+position = Vector2(11400, 427)
+weapon = 2
+rounds = 14
+
+[node name="Carga16560" parent="." instance=ExtResource("ammo")]
+position = Vector2(16560, 265)
+weapon = 2
+rounds = 14
+
+[node name="Ronda00" parent="." instance=ExtResource("regional_raider")]
+position = Vector2(680, 420)
+role = 0
+patrol_limit = 105.0
+
+[node name="Ronda01" parent="." instance=ExtResource("regional_raider")]
+position = Vector2(1320, 420)
+role = 1
+patrol_limit = 105.0
+
+[node name="Ronda02" parent="." instance=ExtResource("regional_raider")]
+position = Vector2(1790, 420)
+role = 2
+patrol_limit = 105.0
+
+[node name="Ronda03" parent="." instance=ExtResource("drone")]
+position = Vector2(2415, 271)
+modulate = Color(0.78, 0.86, 0.72, 1)
+
+[node name="Ronda04" parent="." instance=ExtResource("regional_raider")]
+position = Vector2(2780, 420)
+role = 3
+patrol_limit = 105.0
+
+[node name="Ronda05" parent="." instance=ExtResource("regional_raider")]
+position = Vector2(2940, 420)
+role = 0
+patrol_limit = 105.0
+
+[node name="Ronda06" parent="." instance=ExtResource("charge")]
+position = Vector2(3550, 420)
+
+[node name="Ronda07" parent="." instance=ExtResource("gun")]
+position = Vector2(4030, 420)
+
+[node name="Ronda08" parent="." instance=ExtResource("charge")]
+position = Vector2(4610, 420)
+
+[node name="Ronda09" parent="." instance=ExtResource("drone")]
+position = Vector2(4980, 271)
+modulate = Color(0.78, 0.86, 0.72, 1)
+
+[node name="Ronda10" parent="." instance=ExtResource("gun")]
+position = Vector2(5340, 420)
+
+[node name="Ronda11" parent="." instance=ExtResource("charge")]
+position = Vector2(5905, 420)
+
+[node name="Ronda12" parent="." instance=ExtResource("gun")]
+position = Vector2(6150, 420)
+
+[node name="Ronda13" parent="." instance=ExtResource("charge")]
+position = Vector2(6770, 420)
+
+[node name="Ronda14" parent="." instance=ExtResource("gun")]
+position = Vector2(7210, 420)
+
+[node name="Ronda15" parent="." instance=ExtResource("drone")]
+position = Vector2(7800, 271)
+modulate = Color(0.78, 0.86, 0.72, 1)
+
+[node name="Ronda16" parent="." instance=ExtResource("charge")]
+position = Vector2(8370, 420)
+
+[node name="Ronda17" parent="." instance=ExtResource("gun")]
+position = Vector2(8750, 420)
+
+[node name="Ronda18" parent="." instance=ExtResource("drone")]
+position = Vector2(9260, 271)
+modulate = Color(0.78, 0.86, 0.72, 1)
+
+[node name="Ronda19" parent="." instance=ExtResource("charge")]
+position = Vector2(9590, 420)
+
+[node name="Ronda20" parent="." instance=ExtResource("gun")]
+position = Vector2(9705, 420)
+
+[node name="Ronda21" parent="." instance=ExtResource("gun")]
+position = Vector2(10390, 420)
+
+[node name="Ronda22" parent="." instance=ExtResource("charge")]
+position = Vector2(10990, 420)
+
+[node name="Ronda23" parent="." instance=ExtResource("gun")]
+position = Vector2(11580, 420)
+
+[node name="Ronda24" parent="." instance=ExtResource("charge")]
+position = Vector2(11840, 420)
+
+[node name="Ronda25" parent="." instance=ExtResource("gun")]
+position = Vector2(13100, 420)
+
+[node name="Ronda26" parent="." instance=ExtResource("charge")]
+position = Vector2(13740, 420)
+
+[node name="Ronda27" parent="." instance=ExtResource("drone")]
+position = Vector2(14105, 237)
+modulate = Color(0.78, 0.86, 0.72, 1)
+
+[node name="Ronda28" parent="." instance=ExtResource("charge")]
+position = Vector2(14575, 386)
+
+[node name="Ronda29" parent="." instance=ExtResource("gun")]
+position = Vector2(14990, 354)
+
+[node name="Ronda30" parent="." instance=ExtResource("charge")]
+position = Vector2(15480, 322)
+
+[node name="Ronda31" parent="." instance=ExtResource("gun")]
+position = Vector2(15765, 322)
+
+[node name="Despulpadora" parent="." instance=ExtResource("boss")]
+position = Vector2(12615, 398)
+max_health = 17
+hit_points = 17
+
+[node name="Boss" parent="." instance=ExtResource("regional_boss")]
+position = Vector2(17175, 236)
+region = 5
+
+[node name="RejaPueblo" parent="." instance=ExtResource("gate")]
+position = Vector2(3075, 0)
+sentries = PackedStringArray("Ronda04", "Ronda05")
+plaque = "Salida de Salento"
+
+[node name="RejaCultivo" parent="." instance=ExtResource("gate")]
+position = Vector2(6320, 0)
+sentries = PackedStringArray("Ronda11", "Ronda12")
+plaque = "Paso de los cafetales"
+
+[node name="RejaCocora" parent="." instance=ExtResource("gate")]
+position = Vector2(9840, 0)
+sentries = PackedStringArray("Ronda19", "Ronda20")
+plaque = "Puente del bosque"
+
+[node name="RejaBeneficio" parent="." instance=ExtResource("gate")]
+position = Vector2(13385, 0)
+sentries = PackedStringArray("Despulpadora")
+plaque = "Compuerta del beneficio"
+
+[node name="RejaMontana" parent="." instance=ExtResource("gate")]
+position = Vector2(16300, -130)
+sentries = PackedStringArray("Ronda30", "Ronda31")
+plaque = "Paso del Alto"
+
+[node name="Comerciante" parent="." instance=ExtResource("civil")]
+position = Vector2(390, 420)
+occupation = 1
+
+[node name="Conductor" parent="." instance=ExtResource("civil")]
+position = Vector2(2510, 420)
+occupation = 2
+
+[node name="Recolectora" parent="." instance=ExtResource("civil")]
+position = Vector2(3660, 420)
+occupation = 0
+
+[node name="Recolector" parent="." instance=ExtResource("civil")]
+position = Vector2(5210, 420)
+occupation = 0
+
+[node name="Mayordoma" parent="." instance=ExtResource("civil")]
+position = Vector2(10590, 420)
+occupation = 1
+
+[node name="Willys" parent="." instance=ExtResource("lift")]
+position = Vector2(5070, 398)
+collision_layer = 9
+travel = Vector2(290, 0)
+trip_duration = 4.6
+
+[node name="CollisionShape2D" parent="Willys" index="0"]
+one_way_collision = true
+
+[node name="Malacate" parent="." instance=ExtResource("lift")]
+position = Vector2(11140, 383)
+collision_layer = 9
+travel = Vector2(0, -111)
+trip_duration = 3.0
+
+[node name="CollisionShape2D" parent="Malacate" index="0"]
+one_way_collision = true
+
+[node name="Montacargas" parent="." instance=ExtResource("lift")]
+position = Vector2(14415, 349)
+collision_layer = 9
+travel = Vector2(199, -38)
+trip_duration = 4.4
+
+[node name="CollisionShape2D" parent="Montacargas" index="0"]
+one_way_collision = true
 
 [node name="LevelCamera" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
-position = Vector2(442.400, 131.000)
+position = Vector2(140, 270)
 limit_left = 0
-limit_right = 28344
-limit_top = -2000
-limit_bottom = 900
+limit_top = -35
+limit_right = 18000
+limit_bottom = 540
 process_callback = 0
 script = ExtResource("camera")
 target = NodePath("../Player")
-room_stride = 8000.0
-room_rects = Array[Rect2]([Rect2(0.000, -612.000, 4344.000, 1448.000), Rect2(8000.000, -568.000, 4344.000, 1448.000), Rect2(16000.000, -780.000, 4344.000, 1448.000), Rect2(24000.000, -580.000, 4344.000, 1448.000)])
 
-[node name="Transiciones" type="Node" parent="."]
-script = ExtResource("transit")
-room_stride = 8000.0
-entries = PackedVector2Array(142.400, 256.000, 8135.000, 368.000, 16155.000, 456.000, 24122.400, 328.000)
-exits = PackedVector2Array(3666.560, 456.000, 11788.160, 228.000, 20183.000, 456.000, 27635.000, 192.000)
-district_names = PackedStringArray("Senderos y cafetales", "Fincas y secaderos", "Beneficio y molino junto al río", "Molino de la cumbre")
-checkpoint_names = PackedStringArray("SpawnPoint", "R9Checkpoint1/SpawnPoint", "R9Checkpoint3/SpawnPoint", "R9Checkpoint4/SpawnPoint")
-
-[node name="Player" parent="." node_paths=PackedStringArray("respawn_point") instance=ExtResource("player")]
-position = Vector2(142.400, 256.000)
-respawn_point = NodePath("../SpawnPoint")
-
-[node name="R9Enemy0" parent="." instance=ExtResource("raider")]
-position = Vector2(718.013, 368.000)
-role = 2
-patrol_limit = 147.987
-
-[node name="R9Enemy1" parent="." instance=ExtResource("raider")]
-position = Vector2(1225.000, 416.000)
-role = 0
-patrol_limit = 41.000
-
-[node name="R9Enemy2" parent="." instance=ExtResource("raider")]
-position = Vector2(1869.238, 444.000)
-role = 1
-patrol_limit = 116.762
-
-[node name="R9Medal0" parent="." instance=ExtResource("pickup")]
-position = Vector2(811.990, 374.000)
-
-[node name="R9Ammo1" parent="." instance=ExtResource("ammo")]
-position = Vector2(2510.000, 346.000)
-rounds = 20
-refill_campaign_loadout = true
-
-[node name="R9Suministro0" parent="." instance=ExtResource("crate")]
-position = Vector2(1481.581, 331.000)
-collision_layer = 2
-drop_scene = ExtResource("pickup")
-pickup_kind = 1
-
-[node name="R9Checkpoint0" parent="." instance=ExtResource("checkpoint")]
-position = Vector2(1970.000, 468.000)
-
-[node name="R9Enemy3" parent="." instance=ExtResource("raider")]
-position = Vector2(2535.000, 340.000)
-role = 2
-patrol_limit = 41.000
-
-[node name="R9Enemy4" parent="." instance=ExtResource("raider")]
-position = Vector2(3215.000, 344.000)
-role = 3
-patrol_limit = 41.000
-
-[node name="R9Enemy5" parent="." instance=ExtResource("raider")]
-position = Vector2(8875.000, 268.000)
-role = 0
-patrol_limit = 41.000
-
-[node name="R9Medal2" parent="." instance=ExtResource("pickup")]
-position = Vector2(1970.000, 450.000)
-
-[node name="R9Ammo3" parent="." instance=ExtResource("ammo")]
-position = Vector2(9815.454, 462.000)
-rounds = 20
-refill_campaign_loadout = true
-
-[node name="R9Botiquin1" parent="." instance=ExtResource("pickup")]
-position = Vector2(1970.000, 450.000)
-kind = 1
-
-[node name="R9Checkpoint1" parent="." instance=ExtResource("checkpoint")]
-position = Vector2(8135.000, 392.000)
-
-[node name="R9Enemy6" parent="." instance=ExtResource("raider")]
-position = Vector2(9567.039, 456.000)
-role = 2
-patrol_limit = 113.039
-
-[node name="R9Enemy7" parent="." instance=ExtResource("raider")]
-position = Vector2(10185.000, 456.000)
-role = 1
-patrol_limit = 41.000
-
-[node name="R9Enemy8" parent="." instance=ExtResource("raider")]
-position = Vector2(10905.000, 316.000)
-role = 0
-patrol_limit = 41.000
-
-[node name="R9Medal4" parent="." instance=ExtResource("pickup")]
-position = Vector2(9470.000, 462.000)
-
-[node name="R9Ammo5" parent="." instance=ExtResource("ammo")]
-position = Vector2(10838.338, 322.000)
-rounds = 20
-refill_campaign_loadout = true
-
-[node name="R9Suministro2" parent="." instance=ExtResource("crate")]
-position = Vector2(9523.201, 459.000)
-collision_layer = 2
-drop_scene = ExtResource("pickup")
-pickup_kind = 1
-
-[node name="R9Checkpoint2" parent="." instance=ExtResource("checkpoint")]
-position = Vector2(10509.554, 340.000)
-
-[node name="R9Enemy9" parent="." instance=ExtResource("raider")]
-position = Vector2(16944.488, 456.000)
-role = 3
-patrol_limit = 220.000
-
-[node name="R9Enemy10" parent="." instance=ExtResource("raider")]
-position = Vector2(17733.976, 456.000)
-role = 1
-patrol_limit = 220.000
-
-[node name="R9Enemy11" parent="." instance=ExtResource("raider")]
-position = Vector2(18523.464, 456.000)
-role = 2
-patrol_limit = 220.000
-
-[node name="R9Medal6" parent="." instance=ExtResource("pickup")]
-position = Vector2(16920.320, 462.000)
-
-[node name="R9Ammo7" parent="." instance=ExtResource("ammo")]
-position = Vector2(18571.800, 462.000)
-rounds = 20
-refill_campaign_loadout = true
-
-[node name="R9Botiquin3" parent="." instance=ExtResource("pickup")]
-position = Vector2(10144.238, 462.000)
-kind = 1
-
-[node name="R9Checkpoint3" parent="." instance=ExtResource("checkpoint")]
-position = Vector2(16155.000, 480.000)
-
-[node name="R9Enemy12" parent="." instance=ExtResource("raider")]
-position = Vector2(19312.952, 456.000)
-role = 0
-patrol_limit = 220.000
-
-[node name="R9Enemy13" parent="." instance=ExtResource("raider")]
-position = Vector2(24835.000, 368.000)
-role = 2
-patrol_limit = 41.000
-
-[node name="R9Enemy14" parent="." instance=ExtResource("raider")]
-position = Vector2(25249.000, 408.000)
-role = 1
-patrol_limit = 41.000
-
-[node name="R9Medal8" parent="." instance=ExtResource("pickup")]
-position = Vector2(18289.840, 462.000)
-
-[node name="R9Ammo9" parent="." instance=ExtResource("ammo")]
-position = Vector2(25750.000, 386.000)
-rounds = 20
-refill_campaign_loadout = true
-
-[node name="R9Suministro4" parent="." instance=ExtResource("crate")]
-position = Vector2(17685.640, 459.000)
-collision_layer = 2
-drop_scene = ExtResource("pickup")
-pickup_kind = 1
-
-[node name="R9Checkpoint4" parent="." instance=ExtResource("checkpoint")]
-position = Vector2(24122.400, 352.000)
-
-[node name="R9Enemy15" parent="." instance=ExtResource("raider")]
-position = Vector2(25913.826, 380.000)
-role = 0
-patrol_limit = 179.826
-
-[node name="R9Enemy16" parent="." instance=ExtResource("raider")]
-position = Vector2(26510.968, 248.000)
-role = 3
-patrol_limit = 76.968
-
-[node name="R9Medal10" parent="." instance=ExtResource("pickup")]
-position = Vector2(25490.000, 462.000)
-
-[node name="R9Ammo11" parent="." instance=ExtResource("ammo")]
-position = Vector2(26721.724, 254.000)
-rounds = 20
-refill_campaign_loadout = true
-
-[node name="R9Botiquin5" parent="." instance=ExtResource("pickup")]
-position = Vector2(18370.400, 462.000)
-kind = 1
-
-[node name="R9ArenaCheckpoint" parent="." instance=ExtResource("checkpoint")]
-position = Vector2(27016.000, 280.000)
-
-[node name="R9ArenaAmmo" parent="." instance=ExtResource("ammo")]
-position = Vector2(26750.000, 254.000)
-rounds = 20
-refill_campaign_loadout = true
-
-[node name="R9ArenaAid" parent="." instance=ExtResource("pickup")]
-position = Vector2(26651.472, 254.000)
-kind = 1
-
-[node name="R9ArenaReserve" parent="." instance=ExtResource("ammo")]
-position = Vector2(27315.000, 190.000)
-rounds = 20
-refill_campaign_loadout = true
-
-[node name="R9EntradaAmmo" parent="." instance=ExtResource("ammo")]
-position = Vector2(282.000, 262.000)
-rounds = 20
-refill_campaign_loadout = true
-
-[node name="Boss" parent="." instance=ExtResource("boss")]
-position = Vector2(27466.000, 192.000)
-region = 5
+[node name="CampaignArt" parent="." type="Node2D"]
+script = ExtResource("art")
 
 [node name="StageHUD" parent="." instance=ExtResource("hud")]
 
 [node name="LevelGoal" parent="." instance=ExtResource("goal")]
-position = Vector2(27646.000, 216.000)
 final_stage = true
 next_stage_available = true

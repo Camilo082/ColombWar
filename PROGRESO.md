@@ -793,3 +793,9 @@ El instalador sustituyó las siete escenas canónicas por cuatro pinturas intact
 Las partidas automatizadas usaron a Petro con mejoras del mercado y terminaron con el jefe derrotado en cada nivel.
 
 Godot verificó las siete escenas desde el PCK aislado y el ejecutable Windows arrancó correctamente.
+
+## Recuperación para entrega Windows
+
+Se recuperaron las siete escenas de R8-estable, sus dependencias de arte y el encuadre de campaña. Se corrigió el límite de cámara al final de Caribe. Las escenas recuperadas usan los jefes regionales actuales y cinco enemigos regionales por nivel, además de sus encuentros específicos. Se mantuvieron las tres arenas versus validadas en R8 y los sistemas actuales de combate, armería, HUD y multijugador. La colisión de las rejas se desactiva al derrotar a sus guardias.
+
+Se revisaron capturas de partidas en siete niveles y tres arenas. Pasaron las pruebas de daño, arsenal, combate aéreo, progresión cooperativa y versus. Se comprobaron los jefes y los resultados por tramos. La partida automatizada de Medayork completó el recorrido de principio a fin. Los otros recorridos completos quedan pendientes de validación manual.

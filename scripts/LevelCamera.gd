@@ -72,20 +72,13 @@ func _physics_process(delta: float) -> void:
 	speed_ratio /= maxi(1, alive)
 	var horizontal_weight := 1.0 - exp(-horizontal_follow * delta)
 	look_offset = lerpf(look_offset, clampf(speed_ratio, -1.0, 1.0) * look_ahead, horizontal_weight)
-	var crew_center := _crew_center()
-	var desired := crew_center + Vector2(baseline.x + look_offset, baseline.y)
+	var desired := _crew_center() + Vector2(baseline.x + look_offset, baseline.y)
 	if duel_framing:
-		desired.x = crew_center.x
+		desired.x = _crew_center().x
 	if coffee_framing:
-		desired = crew_center - Vector2(0, 30.0 + 32.0 / zoom.y)
+		desired = _crew_center() - Vector2(0, 30.0 + 32.0 / zoom.y)
 	else:
-		var bottom_center := float(limit_bottom) - get_viewport_rect().size.y / (2.0 * zoom.y)
-		desired.y = clampf(desired.y, bottom_center - vertical_travel, bottom_center)
-		if not duel_framing and get_parent().has_node("R9Entrada"):
-			# The connector reaches the original floor at x=0. Blend the vertical
-			# framing before it ends so it also stays continuous for split crews.
-			var entrance_weight := 1.0 - smoothstep(-280.0, 40.0, crew_center.x)
-			desired.y = lerpf(desired.y, crew_center.y - 110.0, entrance_weight)
+		desired.y = clampf(desired.y, float(limit_bottom) - get_viewport_rect().size.y / (2.0 * zoom.y) - vertical_travel, float(limit_bottom) - get_viewport_rect().size.y / (2.0 * zoom.y))
 	desired = _clamp_center(desired)
 	follow_position.x = lerpf(follow_position.x, desired.x, horizontal_weight)
 	follow_position.y = lerpf(follow_position.y, desired.y, 1.0 - exp(-vertical_follow * delta))

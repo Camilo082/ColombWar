@@ -2,6 +2,15 @@ extends CanvasLayer
 
 const Regions = preload("res://scripts/r9_extensos/Regions.gd")
 const DisplayFont := preload("res://assets/ui/menu/fuente_arcade.ttf")
+const BACKDROPS := [
+	"congreso_art/portico/portada.png",
+	"plaza_estacion_v1/10-2-cielo.png",
+	"medayork_10_2/noche.png",
+	"bogotham_10_2/noche.png",
+	"caribe_10_2/colonial.png",
+	"reino_cafe/correccion/cocora.png",
+	"ley_llano/correccion/sabana.png",
+]
 
 var panel: Control
 
@@ -17,7 +26,7 @@ func present(level: int, resuming: bool) -> void:
 	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var horizon := TextureRect.new()
-	horizon.texture = load("res://assets/levels/r9_escenas_directas/%s/zona_01.png" % Regions.SLUGS[index])
+	horizon.texture = load("res://assets/levels/" + BACKDROPS[index])
 	horizon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	horizon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	horizon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
