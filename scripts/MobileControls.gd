@@ -39,6 +39,17 @@ func _button_center(index: int) -> Vector2:
 	return Vector2(size.x - 48 - (index % 4) * 59, size.y - 44 - floorf(index / 4.0) * 57)
 
 
+func _process(_delta: float) -> void:
+	if get_tree().paused and (stick_id >= 0 or held.keys().any(func(action): return action != &"pause")):
+		for id in fingers.keys():
+			if &"pause" not in fingers[id]:
+				fingers.erase(id)
+		stick_id = -1
+		stick_offset = Vector2.ZERO
+		_sync_actions()
+		queue_redraw()
+
+
 func _draw() -> void:
 	var font := ThemeDB.fallback_font
 	draw_circle(_stick_center(), ZONE * 0.75, Color(0.12, 0.13, 0.20, 0.64))
@@ -76,7 +87,7 @@ func _input(event: InputEvent) -> void:
 				_move_stick(event.position)
 			if event.index not in fingers:
 				return
-	elif event is InputEventScreenDrag and event.index == stick_id:
+	elif event is InputEventScreenDrag and event.index == stick_id and not get_tree().paused:
 		_move_stick(event.position)
 	else:
 		return
@@ -88,10 +99,12 @@ func _input(event: InputEvent) -> void:
 func _move_stick(at: Vector2) -> void:
 	stick_offset = at - _stick_center()
 	var actions: Array[StringName] = []
-	if absf(stick_offset.x) > DEAD_ZONE:
-		actions.append(&"move_right" if stick_offset.x > 0 else &"move_left")
-	if absf(stick_offset.y) > DEAD_ZONE:
-		actions.append(&"aim_down" if stick_offset.y > 0 else &"aim_up")
+	if stick_offset.length_squared() > DEAD_ZONE * DEAD_ZONE:
+		var heading := Vector2.from_angle(snappedf(stick_offset.angle(), PI / 4.0))
+		if absf(heading.x) > 0.5:
+			actions.append(&"move_right" if heading.x > 0 else &"move_left")
+		if absf(heading.y) > 0.5:
+			actions.append(&"aim_down" if heading.y > 0 else &"aim_up")
 	fingers[stick_id] = actions
 
 
