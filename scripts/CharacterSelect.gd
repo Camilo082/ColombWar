@@ -44,6 +44,11 @@ var duel_mode: OptionButton
 var duel_team_choice: OptionButton
 var duel_device: OptionButton
 var duel_cpu_level: OptionButton
+var duel_kit: OptionButton
+var duel_stocks: SpinBox
+var duel_supplies: OptionButton
+var duel_abilities: CheckButton
+var duel_grenades: CheckButton
 var selected_teams: Array[int] = []
 var selected_devices: Array[int] = []
 var nameplate: Label
@@ -123,6 +128,26 @@ func _ready() -> void:
 			duel_cpu_level.add_item(difficulty)
 		duel_cpu_level.select(Campaign.duel_cpu_level)
 		player_options.add_child(duel_cpu_level)
+		var match_rules := _settings_row()
+		duel_stocks = _setting(match_rules, "Vidas", 1, 4, Campaign.duel_lives)
+		duel_kit = OptionButton.new()
+		for title in ["Clásico", "Solo cuerpo a cuerpo", "Armas al inicio", "Armas aleatorias"]:
+			duel_kit.add_item(title)
+		duel_kit.select(Campaign.duel_loadout)
+		match_rules.add_child(duel_kit)
+		duel_supplies = OptionButton.new()
+		for interval in [0, 10, 16, 24]:
+			duel_supplies.add_item("Sin suministros" if interval == 0 else "Suministros · %d s" % interval, interval)
+		duel_supplies.select(maxi(0, duel_supplies.get_item_index(int(Campaign.duel_supply_interval))))
+		match_rules.add_child(duel_supplies)
+		duel_abilities = CheckButton.new()
+		duel_abilities.text = "Habilidades"
+		duel_abilities.button_pressed = Campaign.duel_abilities_enabled
+		match_rules.add_child(duel_abilities)
+		duel_grenades = CheckButton.new()
+		duel_grenades.text = "Granadas"
+		duel_grenades.button_pressed = Campaign.duel_grenades_enabled
+		match_rules.add_child(duel_grenades)
 
 	carousel = HBoxContainer.new()
 	carousel.add_theme_constant_override("separation", 8)
@@ -613,6 +638,11 @@ func _choose(index: int) -> void:
 		Campaign.duel_teams = selected_teams.duplicate()
 		Campaign.duel_devices = selected_devices.duplicate()
 		Campaign.duel_cpu_level = duel_cpu_level.selected
+		Campaign.duel_loadout = duel_kit.selected
+		Campaign.duel_lives = int(duel_stocks.value)
+		Campaign.duel_supply_interval = duel_supplies.get_selected_id()
+		Campaign.duel_abilities_enabled = duel_abilities.button_pressed
+		Campaign.duel_grenades_enabled = duel_grenades.button_pressed
 		Campaign.duel_training = false
 		Campaign.duel_quick_mode = false
 		if Campaign.tournament_setup:
