@@ -9,6 +9,7 @@ enum Melee { READY, WINDUP, RECOVER }
 
 const Player = preload("res://scripts/Player.gd")
 const CombatEffect = preload("res://scripts/CombatEffect.gd")
+const RegionalEnemyVisual := preload("res://scripts/r10/RegionalEnemyVisual.gd")
 const POSES: SpriteFrames = preload("res://assets/enemy/EnemyFrames.tres")
 var foot_pixels: Dictionary = {}
 const ALERT_COLOR := Color(1.0, 0.62, 0.24)
@@ -58,6 +59,7 @@ var return_home := false
 var wake_refresh: float = 0.0
 var awake: bool = true
 var alternate_poses: Array[AtlasTexture] = []
+var regional_visual: Sprite2D
 
 @onready var sprite: Sprite2D = $Sprite
 @onready var detection: Area2D = $Detection
@@ -84,6 +86,13 @@ func _ready() -> void:
 			frame.filter_clip = true
 			alternate_poses.append(frame)
 		sprite.texture = alternate_poses[0]
+	var art_path := RegionalEnemyVisual.resource_path_for(scene_file_path)
+	if not art_path.is_empty() and ResourceLoader.exists(art_path, "SpriteFrames"):
+		var art := load(art_path) as SpriteFrames
+		if art != null:
+			var presentation := RegionalEnemyVisual.new()
+			presentation.install(self, art)
+			regional_visual = presentation
 
 
 func _process(delta: float) -> void:
@@ -449,6 +458,9 @@ func take_projectile_hit(damage: int) -> void:
 
 
 func _play_defeat_visual() -> void:
-	CombatEffect.falling_sprite(get_parent(), sprite)
+	if is_instance_valid(regional_visual):
+		regional_visual.call("play_defeat")
+	else:
+		CombatEffect.falling_sprite(get_parent(), sprite)
 
 

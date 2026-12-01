@@ -819,3 +819,11 @@ El Arriero alterna dos animaciones de ataque sobre su proyectil raso existente, 
 El Articulado, la Despulpadora de Guardia y el Coloso del Llano tienen atlas propios de 64 cuadros transparentes por encuentro. Los estados de ataque, exposición del núcleo, daño, transición de fase y derrota usan los estados de combate existentes.
 
 Las pruebas en las arenas reales pasaron con uno y dos jugadores locales. Se comprobaron el daño de área, el blindaje fuera de recuperación, el impacto de la pistola durante la ventana vulnerable y la apertura de cada portón al derrotar al minijefe. Se guardaron 15 capturas y tres videos en `Evidencia_R104_Minijefes`. La compilación Windows x64 está en `Entrega_R104_Minijefes`.
+
+## R10.5 · Enemigos regionales
+
+Se incorporaron 16 atlas independientes con 628 cuadros transparentes y se conservó el arte detallado de las otras 17 variantes. La presentación sigue la IA y los relojes de combate existentes. Se revisaron las 220 apariciones de enemigos en las escenas canónicas y se comprobaron ataque, reacción al daño y señal única de derrota de los 16 tipos renovados.
+
+La advertencia de cierre de Movie Maker se reprodujo con `metal_1.wav` y su instancia `AudioStreamPlaybackWAV`. La misma prueba sin grabación, el arranque gráfico normal y los combates de minijefes sin grabación cerraron sin el aviso.
+
+Pasaron las regresiones de los siete jefes y tres minijefes. El ejecutable Windows x64 arrancó y la prueba de enemigos pasó desde su PCK. Los siete videos y sus capturas están en `Evidencia_R105_Regionales`.

@@ -1,0 +1,175 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/enemy/r10/regionales/automata-bogotham/automata-bogotham.png" id="1_atlas"]
+
+[sub_resource type="AtlasTexture" id="idle_0"]
+atlas = ExtResource("1_atlas")
+region = Rect2(0, 0, 116, 116)
+
+[sub_resource type="AtlasTexture" id="idle_1"]
+atlas = ExtResource("1_atlas")
+region = Rect2(116, 0, 116, 116)
+
+[sub_resource type="AtlasTexture" id="idle_2"]
+atlas = ExtResource("1_atlas")
+region = Rect2(232, 0, 116, 116)
+
+[sub_resource type="AtlasTexture" id="idle_3"]
+atlas = ExtResource("1_atlas")
+region = Rect2(348, 0, 116, 116)
+
+[sub_resource type="AtlasTexture" id="move_0"]
+atlas = ExtResource("1_atlas")
+region = Rect2(0, 116, 116, 116)
+
+[sub_resource type="AtlasTexture" id="move_1"]
+atlas = ExtResource("1_atlas")
+region = Rect2(116, 116, 116, 116)
+
+[sub_resource type="AtlasTexture" id="move_2"]
+atlas = ExtResource("1_atlas")
+region = Rect2(232, 116, 116, 116)
+
+[sub_resource type="AtlasTexture" id="move_3"]
+atlas = ExtResource("1_atlas")
+region = Rect2(348, 116, 116, 116)
+
+[sub_resource type="AtlasTexture" id="move_4"]
+atlas = ExtResource("1_atlas")
+region = Rect2(464, 116, 116, 116)
+
+[sub_resource type="AtlasTexture" id="move_5"]
+atlas = ExtResource("1_atlas")
+region = Rect2(580, 116, 116, 116)
+
+[sub_resource type="AtlasTexture" id="chase_0"]
+atlas = ExtResource("1_atlas")
+region = Rect2(0, 232, 116, 116)
+
+[sub_resource type="AtlasTexture" id="chase_1"]
+atlas = ExtResource("1_atlas")
+region = Rect2(116, 232, 116, 116)
+
+[sub_resource type="AtlasTexture" id="chase_2"]
+atlas = ExtResource("1_atlas")
+region = Rect2(232, 232, 116, 116)
+
+[sub_resource type="AtlasTexture" id="chase_3"]
+atlas = ExtResource("1_atlas")
+region = Rect2(348, 232, 116, 116)
+
+[sub_resource type="AtlasTexture" id="chase_4"]
+atlas = ExtResource("1_atlas")
+region = Rect2(464, 232, 116, 116)
+
+[sub_resource type="AtlasTexture" id="chase_5"]
+atlas = ExtResource("1_atlas")
+region = Rect2(580, 232, 116, 116)
+
+[sub_resource type="AtlasTexture" id="windup_0"]
+atlas = ExtResource("1_atlas")
+region = Rect2(0, 348, 116, 116)
+
+[sub_resource type="AtlasTexture" id="windup_1"]
+atlas = ExtResource("1_atlas")
+region = Rect2(116, 348, 116, 116)
+
+[sub_resource type="AtlasTexture" id="windup_2"]
+atlas = ExtResource("1_atlas")
+region = Rect2(232, 348, 116, 116)
+
+[sub_resource type="AtlasTexture" id="windup_3"]
+atlas = ExtResource("1_atlas")
+region = Rect2(348, 348, 116, 116)
+
+[sub_resource type="AtlasTexture" id="attack_0"]
+atlas = ExtResource("1_atlas")
+region = Rect2(0, 464, 116, 116)
+
+[sub_resource type="AtlasTexture" id="attack_1"]
+atlas = ExtResource("1_atlas")
+region = Rect2(116, 464, 116, 116)
+
+[sub_resource type="AtlasTexture" id="attack_2"]
+atlas = ExtResource("1_atlas")
+region = Rect2(232, 464, 116, 116)
+
+[sub_resource type="AtlasTexture" id="attack_3"]
+atlas = ExtResource("1_atlas")
+region = Rect2(348, 464, 116, 116)
+
+[sub_resource type="AtlasTexture" id="attack_4"]
+atlas = ExtResource("1_atlas")
+region = Rect2(464, 464, 116, 116)
+
+[sub_resource type="AtlasTexture" id="attack_5"]
+atlas = ExtResource("1_atlas")
+region = Rect2(580, 464, 116, 116)
+
+[sub_resource type="AtlasTexture" id="recover_0"]
+atlas = ExtResource("1_atlas")
+region = Rect2(0, 580, 116, 116)
+
+[sub_resource type="AtlasTexture" id="recover_1"]
+atlas = ExtResource("1_atlas")
+region = Rect2(116, 580, 116, 116)
+
+[sub_resource type="AtlasTexture" id="recover_2"]
+atlas = ExtResource("1_atlas")
+region = Rect2(232, 580, 116, 116)
+
+[sub_resource type="AtlasTexture" id="recover_3"]
+atlas = ExtResource("1_atlas")
+region = Rect2(348, 580, 116, 116)
+
+[sub_resource type="AtlasTexture" id="hurt_0"]
+atlas = ExtResource("1_atlas")
+region = Rect2(0, 696, 116, 116)
+
+[sub_resource type="AtlasTexture" id="hurt_1"]
+atlas = ExtResource("1_atlas")
+region = Rect2(116, 696, 116, 116)
+
+[sub_resource type="AtlasTexture" id="hurt_2"]
+atlas = ExtResource("1_atlas")
+region = Rect2(232, 696, 116, 116)
+
+[sub_resource type="AtlasTexture" id="hurt_3"]
+atlas = ExtResource("1_atlas")
+region = Rect2(348, 696, 116, 116)
+
+[sub_resource type="AtlasTexture" id="defeat_0"]
+atlas = ExtResource("1_atlas")
+region = Rect2(0, 812, 116, 116)
+
+[sub_resource type="AtlasTexture" id="defeat_1"]
+atlas = ExtResource("1_atlas")
+region = Rect2(116, 812, 116, 116)
+
+[sub_resource type="AtlasTexture" id="defeat_2"]
+atlas = ExtResource("1_atlas")
+region = Rect2(232, 812, 116, 116)
+
+[sub_resource type="AtlasTexture" id="defeat_3"]
+atlas = ExtResource("1_atlas")
+region = Rect2(348, 812, 116, 116)
+
+[sub_resource type="AtlasTexture" id="defeat_4"]
+atlas = ExtResource("1_atlas")
+region = Rect2(464, 812, 116, 116)
+
+[sub_resource type="AtlasTexture" id="defeat_5"]
+atlas = ExtResource("1_atlas")
+region = Rect2(580, 812, 116, 116)
+
+[resource]
+animations = [
+{"frames": [{"duration": 1.0, "texture": SubResource("idle_0")}, {"duration": 1.0, "texture": SubResource("idle_1")}, {"duration": 1.0, "texture": SubResource("idle_2")}, {"duration": 1.0, "texture": SubResource("idle_3")}], "loop": true, "name": &"idle", "speed": 7.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("move_0")}, {"duration": 1.0, "texture": SubResource("move_1")}, {"duration": 1.0, "texture": SubResource("move_2")}, {"duration": 1.0, "texture": SubResource("move_3")}, {"duration": 1.0, "texture": SubResource("move_4")}, {"duration": 1.0, "texture": SubResource("move_5")}], "loop": true, "name": &"move", "speed": 13.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("chase_0")}, {"duration": 1.0, "texture": SubResource("chase_1")}, {"duration": 1.0, "texture": SubResource("chase_2")}, {"duration": 1.0, "texture": SubResource("chase_3")}, {"duration": 1.0, "texture": SubResource("chase_4")}, {"duration": 1.0, "texture": SubResource("chase_5")}], "loop": true, "name": &"chase", "speed": 15.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("windup_0")}, {"duration": 1.0, "texture": SubResource("windup_1")}, {"duration": 1.0, "texture": SubResource("windup_2")}, {"duration": 1.0, "texture": SubResource("windup_3")}], "loop": false, "name": &"windup", "speed": 11.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("attack_0")}, {"duration": 1.0, "texture": SubResource("attack_1")}, {"duration": 1.0, "texture": SubResource("attack_2")}, {"duration": 1.0, "texture": SubResource("attack_3")}, {"duration": 1.0, "texture": SubResource("attack_4")}, {"duration": 1.0, "texture": SubResource("attack_5")}], "loop": false, "name": &"attack", "speed": 37.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("recover_0")}, {"duration": 1.0, "texture": SubResource("recover_1")}, {"duration": 1.0, "texture": SubResource("recover_2")}, {"duration": 1.0, "texture": SubResource("recover_3")}], "loop": false, "name": &"recover", "speed": 15.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("hurt_0")}, {"duration": 1.0, "texture": SubResource("hurt_1")}, {"duration": 1.0, "texture": SubResource("hurt_2")}, {"duration": 1.0, "texture": SubResource("hurt_3")}], "loop": false, "name": &"hurt", "speed": 23.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("defeat_0")}, {"duration": 1.0, "texture": SubResource("defeat_1")}, {"duration": 1.0, "texture": SubResource("defeat_2")}, {"duration": 1.0, "texture": SubResource("defeat_3")}, {"duration": 1.0, "texture": SubResource("defeat_4")}, {"duration": 1.0, "texture": SubResource("defeat_5")}], "loop": false, "name": &"defeat", "speed": 15.0}
+]
