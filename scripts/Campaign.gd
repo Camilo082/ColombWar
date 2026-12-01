@@ -74,6 +74,15 @@ var duel_devices: Array[int] = []
 var duel_training := false
 var duel_quick_mode := false
 var duel_cpu_level := 1
+var duel_supply_interval := 0.0
+var duel_grenades_enabled := false
+var duel_abilities_enabled := true
+var duel_lives := 1
+var duel_loadout := 0
+var duel_primary := 0
+var duel_secondary := 7
+var duel_statistics: Array[Dictionary] = []
+var duel_elapsed := 0.0
 var tournament_setup := false
 var tournament: RefCounted
 var duel_roster_only := false
@@ -330,6 +339,11 @@ func start_fair() -> void:
 	duel_team_mode = false
 	duel_stage = 2
 	duel_round_target = 1
+	duel_loadout = 2
+	duel_supply_interval = 10.0
+	duel_lives = 1
+	duel_grenades_enabled = false
+	duel_abilities_enabled = true
 	duel_devices = [-1, -2]
 	start_duel([4, 5], 90)
 
@@ -377,6 +391,12 @@ func start_duel(choices: Array[int], seconds: int, _legacy_limit: int = 0) -> vo
 			duel_teams.resize(duel_count)
 		duel_round_wins.resize(2 if duel_team_mode else duel_count)
 		duel_round_wins.fill(0)
+		duel_statistics.clear()
+		for slot in duel_count:
+			duel_statistics.append({})
+		duel_elapsed = 0.0
+		duel_primary = int([0, 1, 2, 8, 15, 18].pick_random()) if duel_loadout == 3 else 0
+		duel_secondary = int([7, 13].pick_random()) if duel_loadout == 3 else 7
 		_change_scene("res://scenes/DuelArena.tscn")
 
 

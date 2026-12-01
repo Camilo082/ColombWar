@@ -174,6 +174,15 @@ func set_campaign_hybrid(enabled: bool) -> void:
 
 var duel: bool = false
 var duel_team := -1
+var duel_grenades_enabled := false
+var duel_abilities_enabled := true
+var duel_weapon_time := 0.0
+var duel_previous_weapon: Array[int] = []
+var duel_damage_dealt := 0.0
+var duel_damage_received := 0.0
+var duel_eliminations := 0
+var duel_powers_used := 0
+var duel_lives_left := 1
 var guard_left := 0.0
 var guarding := false
 var combat_energy := 1.0
@@ -633,7 +642,14 @@ func apply_rival_hit(attacker: int, points: int, allow_counter := true, damage_s
 				guard_left = 0.0
 				source.apply_rival_hit(player_slot, 1, false)
 			return false
+		var before := float(health) - partial_damage_fifths / 5.0
 		_receive_damage(clampi(points, 1, 2), source, allow_counter, damage_scale, strike_kind)
+		var taken := maxf(0.0, before - maxf(0.0, float(health) - partial_damage_fifths / 5.0))
+		duel_damage_received += taken
+		if is_instance_valid(source):
+			source.duel_damage_dealt += taken
+			if health <= 0:
+				source.duel_eliminations += 1
 		return true
 	return false
 
@@ -733,6 +749,8 @@ func retry_from_checkpoint() -> void:
 
 
 func resume_at_checkpoint(remaining_health: int) -> void:
+	if duel_weapon_time > 0.0:
+		_return_duel_weapon()
 	damage_cooldown = CONTACT_INVULNERABILITY
 	_respawn(clampi(remaining_health, 1, max_health))
 
@@ -841,6 +859,8 @@ func grant_grenades(count: int) -> int:
 func _throw_grenade() -> void:
 	var grenade = GRENADE_SCENE.instantiate()
 	grenade.owner_slot = player_slot if duel else -1
+	if duel:
+		grenade.damage = 1
 	get_parent().add_child(grenade)
 	grenade.launch(global_position + Vector2(facing * 19.0, -16.0), Vector2(facing * 290.0, -310.0), get_rid())
 	restore_grenades(grenades - 1)
@@ -1331,7 +1351,7 @@ func _tick_duel_combat(delta: float) -> void:
 		duel_combo_display = 0
 	duel_stun_left = maxf(0.0, duel_stun_left - delta)
 	guard_left = maxf(0.0, guard_left - delta)
-	var guard_button := controls.pressed(&"grenade") and (duel or grenades == 0)
+	var guard_button := controls.pressed(&"grenade") and ((duel and not duel_grenades_enabled) or grenades == 0)
 	var wants_guard := is_on_floor() and hybrid.reload_left <= 0.0 and hybrid_shot_left <= 0.0 and duel_attack_left <= 0.0 and duel_stun_left <= 0.0 and maneuver_left <= 0.0 and (guard_button or (controls.aim > 0.5 and controls.pressed(&"slide")))
 	if wants_guard and not guarding and combat_energy > 0.28:
 		guard_left = 0.14
@@ -1368,11 +1388,11 @@ func _tick_duel_attack(delta: float) -> void:
 		sprite.stop()
 	if _priority_pose():
 		return
-	if campaign_hybrid and grenades > 0 and controls.just_pressed(&"grenade"):
+	if (campaign_hybrid or duel_grenades_enabled) and grenades > 0 and controls.just_pressed(&"grenade"):
 		_throw_grenade()
 		_play_action(&"throw")
 		return
-	if controls.just_pressed(&"ability"):
+	if controls.just_pressed(&"ability") and (not duel or duel_abilities_enabled):
 		duel_buffer_left = 0.0
 		_reset_duel_combo()
 		_dispatch_power()
@@ -1391,6 +1411,10 @@ func _tick_duel_attack(delta: float) -> void:
 
 
 func _tick_hybrid(delta: float) -> void:
+	if duel_weapon_time > 0.0:
+		duel_weapon_time = maxf(0.0, duel_weapon_time - delta)
+		if duel_weapon_time <= 0.0:
+			_return_duel_weapon()
 	var was_reloading := hybrid.reload_left > 0.0
 	hybrid.tick(delta)
 	hybrid_shot_left = maxf(0.0, hybrid_shot_left - delta)
@@ -1409,6 +1433,27 @@ func _tick_hybrid(delta: float) -> void:
 	fire_buffer_left = 0.0
 	sprite.stop()
 	_play_movement_animation()
+
+
+func borrow_duel_weapon(index: int) -> void:
+	duel_previous_weapon.assign([hybrid.principal, hybrid.magazines[HybridLoadout.PRIMARY], hybrid.reserves[HybridLoadout.PRIMARY]])
+	hybrid.set_principal(index)
+	hybrid.mode = HybridLoadout.PRIMARY
+	hybrid.cancel_reload()
+	hybrid.magazines[HybridLoadout.PRIMARY] = 10
+	hybrid.reserves[HybridLoadout.PRIMARY] = 0
+	duel_weapon_time = 9.0
+	fire_buffer_left = 0.0
+	sprite.stop()
+	_play_movement_animation()
+
+
+func _return_duel_weapon() -> void:
+	hybrid.set_principal(duel_previous_weapon[0])
+	hybrid.magazines[HybridLoadout.PRIMARY] = duel_previous_weapon[1]
+	hybrid.reserves[HybridLoadout.PRIMARY] = duel_previous_weapon[2]
+	duel_previous_weapon.clear()
+	duel_weapon_time = 0.0
 
 
 func _begin_hybrid_reload() -> void:
@@ -1629,12 +1674,15 @@ func _melee() -> void:
 
 
 func _dispatch_power() -> void:
+	var ready := ability_left <= 0.0
 	if controls.pressed(&"melee"):
 		_activate_ultimate()
 	elif controls.aim < -0.5:
 		_activate_secondary_power()
 	else:
 		activate_ability()
+	if duel and ready and ability_left > 0.0:
+		duel_powers_used += 1
 
 func _activate_secondary_power() -> void:
 	if ability_left > 0.0 or combat_energy < 0.35 or health <= 0:

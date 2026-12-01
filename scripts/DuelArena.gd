@@ -9,12 +9,18 @@ const PlayerControls = preload("res://scripts/PlayerControls.gd")
 const WeaponCatalog = preload("res://scripts/WeaponCatalog.gd")
 const RUN_MENU := preload("res://scenes/RunMenu.tscn")
 const STAGES := preload("res://scripts/DuelStages.gd")
+const Supply := preload("res://scripts/DuelSupply.gd")
 
 static var _pending_round_textures: Dictionary = {}
 var _round_textures: Dictionary
 var crew: Array[Node] = []
 var cpu_slots: Array[int] = []
 var cpu_tick := 0
+var supply: Area2D
+var supply_left := 0.0
+var supply_count := 0
+var stocks: Array[int] = []
+var time_warning := false
 enum State { READY, FIGHT, KNOCKOUT, RESULTS, LEAVING }
 
 const PLAYER_SCENE := preload("res://scenes/Player.tscn")
@@ -58,13 +64,26 @@ func _ready() -> void:
 	$Camera.duel_framing = true
 	$Camera.coffee_framing = true # encuadre competitivo común en las tres arenas
 	remaining = Campaign.duel_time
+	supply_left = Campaign.duel_supply_interval
+	for wins in Campaign.duel_round_wins:
+		supply_count += wins
+	var local_rules := not LanSession.versus_playing and not Campaign.duel_training
 	for slot in range(crew.size()):
 		var member = crew[slot]
 		var index: int = Campaign.duel_profiles[slot] if Campaign.duel_profiles.size() > slot else Roster.PROFILES.keys()[slot]
 		member.set_profile(index, true)
 		member.controls.competitive = true
 		member.duel = true
+		member.duel_grenades_enabled = local_rules and Campaign.duel_grenades_enabled and Campaign.duel_loadout != 1
+		member.duel_abilities_enabled = not local_rules or Campaign.duel_abilities_enabled
+		member.hybrid.melee_only = local_rules and Campaign.duel_loadout == 1
+		stocks.append(Campaign.duel_lives if local_rules else 1)
+		member.duel_lives_left = stocks[slot]
 		DuelMasterArt.enable(member, _round_textures)
+		if local_rules and Campaign.duel_loadout >= 2:
+			member.hybrid.set_principal(Campaign.duel_primary)
+			member.hybrid.set_secondary(Campaign.duel_secondary)
+			member.hybrid.mode = 1
 		if Campaign.duel_training and slot == 0:
 			member.hybrid.set_principal(Campaign.equipped_primary_index())
 			member.hybrid.set_secondary(Campaign.equipped_secondary_index())
@@ -83,10 +102,10 @@ func _ready() -> void:
 		member.special_weapon = 0
 		member.equipped_special = 0
 		member.special_selected = false
-		member.restore_grenades(0)
+		member.restore_grenades(int(member.duel_grenades_enabled))
 		member._sync_weapon(member._weapon_art_index(), Vector2(member.facing, 0))
 		CharacterSpecialAdapter.attach(member)
-		member.health_changed.connect(_on_health_changed)
+		member.health_changed.connect(_on_health_changed.bind(slot))
 		_add_player_marker(member, slot)
 	for member in crew:
 		for other in crew:
@@ -184,9 +203,10 @@ func _on_controller_changed(_device: int, _connected: bool) -> void:
 
 func _intro() -> void:
 	_lock_players(true)
-	_announce("¡PREPARADOS!", 54)
 	Sound.play(&"duel_ready")
-	await get_tree().create_timer(0.75, false).timeout
+	for number in [3, 2, 1]:
+		_announce(str(number), 60)
+		await get_tree().create_timer(0.25, false).timeout
 	_announce("¡A LUCHAR!", 60)
 	Sound.play(&"duel_start")
 	await get_tree().create_timer(0.45, false).timeout
@@ -223,11 +243,48 @@ func _announce(text: String, size_px: int) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if state != State.FIGHT or cpu_slots.is_empty():
+	if state != State.FIGHT:
 		return
+	if accepts_supply() and not is_instance_valid(supply):
+		supply_left -= _delta
+		if supply_left <= 0.0:
+			_drop_supply()
 	cpu_tick += 1
 	for slot in cpu_slots:
 		cpu_input(slot)
+
+
+func accepts_supply() -> bool:
+	return state == State.FIGHT and not LanSession.versus_playing and not Campaign.duel_training and Campaign.duel_supply_interval > 0.0
+
+
+func _drop_supply() -> void:
+	supply_left = Campaign.duel_supply_interval
+	var sites := [610.0, 720.0, 830.0, 675.0, 765.0]
+	var kinds := [Supply.Kind.HEALTH, Supply.Kind.ENERGY]
+	if Campaign.duel_loadout != 1:
+		kinds = [Supply.Kind.AMMO, Supply.Kind.HEALTH, Supply.Kind.ENERGY, Supply.Kind.WEAPON]
+	if Campaign.duel_grenades_enabled and Campaign.duel_loadout != 1:
+		kinds.append(Supply.Kind.GRENADES)
+	for step in sites.size():
+		var x: float = sites[(supply_count + step) % sites.size()]
+		var ray := PhysicsRayQueryParameters2D.create(Vector2(x, 394), Vector2(x, 459), 1)
+		for actor in crew:
+			ray.exclude = ray.exclude + [actor.get_rid()]
+		var floor_hit := get_world_2d().direct_space_state.intersect_ray(ray)
+		if floor_hit.is_empty() or floor_hit.normal.y > -0.7:
+			continue
+		var point: Vector2 = floor_hit.position - Vector2(0, 17)
+		if crew.any(func(member): return member.health > 0 and member.global_position.distance_to(point) < 62.0):
+			continue
+		var drop := Supply.new()
+		drop.kind = kinds[supply_count % kinds.size()]
+		drop.position = to_local(point)
+		add_child(drop)
+		supply = drop
+		supply_count += 1
+		return
+	supply_left = 0.9
 
 
 func cpu_input(slot: int) -> void:
@@ -245,45 +302,52 @@ func cpu_input(slot: int) -> void:
 		member.controls.receive(0.0, 0.0, 0, 0)
 		return
 	var offset: Vector2 = nearest.position - member.position
-	var horizontal := signf(offset.x) if absf(offset.x) > 35.0 or offset.x * member.facing < 0.0 else 0.0
+	var target_side := signf(offset.x)
+	var horizontal := target_side if absf(offset.x) > 35.0 or offset.x * member.facing < 0.0 else 0.0
 	var buttons := 0
 	var aim := 0.0
-	var tempo := 72 - 8 * Campaign.duel_cpu_level
-	var phase := (cpu_tick + slot * 11) % tempo
-	if member.is_on_floor() and (member.is_on_wall() or offset.y < -35) and phase == 0:
+	var difficulty := Campaign.duel_cpu_level
+	var tempo := 70 - 12 * difficulty
+	var phase := (cpu_tick + slot * 13) % tempo
+	var armed: bool = member.hybrid.armed()
+	var route_blocked: bool = member.is_on_wall() or offset.y < -47.0
+	var close := absf(offset.x) <= 64.0 and absf(offset.y) < 44.0
+	var incoming: bool = nearest.sprite.animation in [&"r_shoot", &"r_air_shoot", &"p_shoot", &"p_air_rise", &"p_air_fall"] and nearest.facing * offset.x < 0.0
+	if member.is_on_floor() and route_blocked and phase % (16 - difficulty * 4) == 0:
 		buttons |= 1
-	elif (absf(offset.x) > 86.0 or absf(offset.y) > 60.0) and absf(offset.y) < 130.0:
-		var shot_line := PhysicsRayQueryParameters2D.create(member.global_position, nearest.global_position, 1, [member.get_rid(), nearest.get_rid()])
-		var visible_target := get_world_2d().direct_space_state.intersect_ray(shot_line).is_empty()
-		var range_limit := 250.0
-		if member.hybrid.armed():
-			var weapon: Dictionary = member.hybrid.spec(member.hybrid.mode)
-			range_limit = float(weapon.get("speed", 650.0)) * float(weapon.get("flight", 0.47))
-
-		if phase == 2 and not member.hybrid.armed():
-			buttons |= 8
-		elif member.hybrid.armed():
-			if member.hybrid.magazines[member.hybrid.mode] == 0 and phase == 2:
-				buttons |= 8
-				aim = 1.0 if member.hybrid.reserves[member.hybrid.mode] > 0 else 0.0
-			elif phase in [8, 34] and visible_target and distance < range_limit:
-				aim = signf(offset.y) if absf(offset.y) > 26.0 else 0.0
-				if absf(offset.x) < 24.0:
-					horizontal = 0.0
-				buttons |= 2
-	elif absf(offset.x) <= 58 and absf(offset.y) < 45:
-		# Tres pulsaciones separadas; la misma entrada que usa un jugador.
+	elif difficulty > 0 and incoming and distance < 200.0 and phase in [8, 29]:
+		buttons |= 128 if difficulty == 2 and member.dodge_left <= 0.0 else 32
+	elif close:
 		if phase in [2, 21, 40]:
-			buttons |= 16 if member.hybrid.armed() else 2
-		elif phase == tempo - 9 and Campaign.duel_cpu_level > 0:
+			buttons |= 16 if armed else 2
+		elif phase == tempo - 9 and difficulty > 0:
 			buttons |= 16
 			aim = -1.0 if offset.y < -10.0 else 0.0
-		elif phase == tempo - 13 and member.ability_left <= 0.0 and Campaign.duel_cpu_level > 1:
+		elif phase == tempo - 13 and member.ability_left <= 0.0 and member.combat_energy >= 0.62 and difficulty == 2:
 			buttons |= 4
-		elif phase >= tempo - 4 and Campaign.duel_cpu_level > 0:
+		elif phase >= tempo - 4 and difficulty > 0:
 			buttons |= 32
-	elif not member.is_on_floor() and absf(offset.x) < 62 and absf(offset.y) < 55 and phase == 2:
-		buttons |= 2
+	elif armed:
+		var slot_index: int = member.hybrid.mode
+		var spec: Dictionary = member.hybrid.spec(slot_index)
+		if member.hybrid.magazines[slot_index] <= (1 if difficulty > 0 and distance > 190.0 else 0):
+			if phase % 9 == 2:
+				buttons |= 8
+				aim = 1.0 if member.hybrid.reserves[slot_index] > 0 else 0.0
+		elif distance < float(spec.speed) * float(spec.flight) * 0.88:
+			var shot_line := PhysicsRayQueryParameters2D.create(member.global_position - Vector2(0, 18), nearest.global_position - Vector2(0, 18), 1)
+			var heading := Vector2.from_angle(snappedf(offset.angle(), PI / 4.0))
+			if absf(heading.cross(offset)) < 25.0 and phase % (22 - difficulty * 5) == 3 and get_world_2d().direct_space_state.intersect_ray(shot_line).is_empty():
+				aim = signf(heading.y) if absf(heading.y) > 0.5 else 0.0
+				horizontal = 0.0 if absf(heading.x) < 0.5 else target_side
+				buttons |= 2
+	elif not member.hybrid.melee_only and distance > 78.0 and phase % 11 == 2:
+		buttons |= 8
+	if difficulty > 0 and distance > 105.0 and is_instance_valid(supply) and supply.useful_to(member) and member.global_position.distance_to(supply.global_position) < minf(distance, 230.0):
+		var pickup_offset: Vector2 = supply.global_position - member.global_position
+		horizontal = signf(pickup_offset.x)
+		buttons = 1 if pickup_offset.y < -30.0 and member.is_on_floor() else 0
+		aim = 0.0
 	member.controls.receive(horizontal, aim, buttons, 0)
 
 
@@ -291,24 +355,51 @@ func _process(delta: float) -> void:
 	if state != State.FIGHT or Campaign.duel_training:
 		return
 	remaining = maxf(0.0, remaining - delta)
+	if not time_warning and remaining > 0.0 and remaining <= 10.0:
+		time_warning = true
+		_fight_notice("10 SEGUNDOS")
 	_refresh()
 	if remaining <= 0.0:
 		_begin_resolution()
 
 
-func _on_health_changed(health: int) -> void:
+func _fight_notice(caption: String) -> void:
+	_announce(caption, 38)
+	await get_tree().create_timer(0.72, false).timeout
+	if state == State.FIGHT and announcement.text == caption:
+		announcement.hide()
+
+
+func _on_health_changed(health: int, slot := -1) -> void:
 	if LanSession.versus_playing and not LanSession.is_host():
 		return
 	if health <= 0 and state == State.FIGHT:
 		if Campaign.duel_training:
 			_restore_training_players.call_deferred()
 			return
+		if slot >= 0:
+			stocks[slot] = maxi(0, stocks[slot] - 1)
+			crew[slot].duel_lives_left = stocks[slot]
+			if stocks[slot] > 0:
+				_respawn_stock.call_deferred(slot)
+				return
 		var sides: Dictionary = {}
 		for member in crew:
-			if member.health > 0:
+			if member.health > 0 or stocks[member.player_slot] > 0 and Campaign.duel_lives > 1 and not LanSession.versus_playing:
 				sides[member.duel_team] = true
 		if sides.size() <= 1:
 			_begin_resolution()
+
+
+func _respawn_stock(slot: int) -> void:
+	await get_tree().create_timer(0.65, false).timeout
+	if state == State.FIGHT and crew[slot].health <= 0:
+		var member = crew[slot]
+		member.collision_layer = 3
+		member.resume_at_checkpoint(member.max_health)
+		member.shield_left = 0.85
+		if stocks[slot] == 1:
+			_fight_notice("J%d · ÚLTIMA VIDA" % (slot + 1))
 
 
 func _restore_training_players() -> void:
@@ -336,10 +427,22 @@ func _resolve_round() -> void:
 	var alive: Dictionary = {}
 	for member in crew:
 		var side: int = member.duel_team
-		totals[side] = totals.get(side, 0.0) + _health_fraction(member)
+		totals[side] = totals.get(side, 0.0) + _health_fraction(member) + maxi(0, stocks[member.player_slot] - 1)
 		sizes[side] = sizes.get(side, 0) + 1
 		if member.health > 0:
 			alive[side] = true
+	if Campaign.duel_statistics.size() == crew.size():
+		Campaign.duel_elapsed += maxf(0.0, Campaign.duel_time - remaining)
+		for slot in crew.size():
+			var member = crew[slot]
+			var stats: Dictionary = Campaign.duel_statistics[slot]
+			stats["kos"] = stats.get("kos", 0) + member.duel_eliminations
+			stats["losses"] = stats.get("losses", 0) + (Campaign.duel_lives if accepts_local_rules() else 1) - stocks[slot]
+			stats["out"] = stats.get("out", 0.0) + member.duel_damage_dealt
+			stats["in"] = stats.get("in", 0.0) + member.duel_damage_received
+			stats["powers"] = stats.get("powers", 0) + member.duel_powers_used
+			stats["shots"] = stats.get("shots", 0) + member.shots_fired
+			stats["hits"] = stats.get("hits", 0) + member.shots_hit
 	var knocked_out := alive.size() <= 1 and (remaining > 0.0 or alive.is_empty())
 	var best := 0.0
 	var winning_side := -1
@@ -398,6 +501,10 @@ func _health_fraction(member: Node) -> float:
 	return maxf(0.0, member.health - float(member.partial_damage_fifths) / 5.0) / maxf(1.0, member.max_health)
 
 
+func accepts_local_rules() -> bool:
+	return not LanSession.versus_playing and not Campaign.duel_training
+
+
 func _death_duration(member: Node) -> float:
 	var frames: SpriteFrames = member.sprite.sprite_frames
 	if not frames.has_animation(&"death"):
@@ -446,7 +553,7 @@ func _finish(winner: int) -> void:
 	panel.add_child(title)
 	var victor = crew[winner]
 	var portrait := TextureRect.new()
-	portrait.custom_minimum_size.y = 133
+	portrait.custom_minimum_size.y = 83 if accepts_local_rules() else 133
 	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -461,6 +568,18 @@ func _finish(winner: int) -> void:
 		"EQUIPO %d" % (victor.duel_team + 1) if Campaign.duel_team_mode else "%s · J%d" % [victor.profile.title.to_upper(), winner + 1],
 		"   ·   ".join(scores)]
 	panel.add_child(results)
+	if accepts_local_rules() and Campaign.duel_statistics.size() == crew.size():
+		var statistics := Label.new()
+		statistics.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		statistics.add_theme_font_size_override("font_size", 13)
+		var lines := PackedStringArray(["%d s · KO / CAÍDAS · DAÑO +/− · HAB · PREC." % roundi(Campaign.duel_elapsed)])
+		for slot in crew.size():
+			var stats: Dictionary = Campaign.duel_statistics[slot]
+			var shots: int = stats.get("shots", 0)
+			var accuracy := "%d%%" % roundi(100.0 * stats.get("hits", 0) / shots) if shots > 0 else "—"
+			lines.append("J%d · %d/%d · %.1f/%.1f · %d · %s" % [slot + 1, stats.get("kos", 0), stats.get("losses", 0), stats.get("out", 0.0), stats.get("in", 0.0), stats.get("powers", 0), accuracy])
+		statistics.text = "\n".join(lines)
+		panel.add_child(statistics)
 	var retry: ArcadeButton
 	if LanSession.versus_playing:
 		if LanSession.is_host():

@@ -62,6 +62,8 @@ func _fighter(slot: int, card: Rect2, from_left: bool) -> void:
 	draw_rect(face.grow(-2), Color("#344740"))
 	draw_texture_rect(portraits[slot], Rect2(face.position + Vector2(2, 6), Vector2(48, 48)), false)
 	var team := " E%d" % (side + 1) if Campaign.duel_team_mode else ""
+	if Campaign.duel_lives > 1 and not LanSession.versus_playing and not Campaign.duel_training:
+		team += " · V%d" % member.duel_lives_left
 	var identity := "J%d%s %s" % [slot + 1, team, member.profile.title.to_upper()]
 	draw_string(get_theme_default_font(), Vector2(x, 29), identity, HORIZONTAL_ALIGNMENT_LEFT, width, 13, PAPER)
 	var health: float = (member.health - member.partial_damage_fifths / 5.0) / member.max_health

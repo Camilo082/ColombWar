@@ -119,6 +119,10 @@ func _explode(at: Vector2, normal := Vector2.ZERO) -> void:
 func _record_hit() -> void:
 	if not hit_recorded and is_instance_valid(source_player):
 		hit_recorded = true
+		if owner_slot >= 0:
+			if volley.has(&"accuracy_hit"):
+				return
+			volley[&"accuracy_hit"] = true
 		source_player.shots_hit += 1
 
 

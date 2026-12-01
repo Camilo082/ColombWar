@@ -80,6 +80,7 @@ const VERSUS_BALANCE := {
 static var campaign_specs: Dictionary = {}
 static var versus_specs: Dictionary = {}
 var campaign_ammo := false
+var melee_only := false
 var blade := KNIFE
 var principal := 0
 var secondary := 7
@@ -157,7 +158,7 @@ func armed() -> bool:
 func cycle() -> void:
 	if reload_left > 0.0:
 		return
-	mode = (mode + 1) % 4
+	mode = (BLADE if mode == HANDS else HANDS) if melee_only else (mode + 1) % 4
 
 func can_fire() -> bool:
 	return armed() and reload_left <= 0.0 and cooldown <= 0.0 and magazines[mode] > 0
