@@ -75,14 +75,12 @@ func run() -> void:
 		await process_frame
 		await process_frame
 		check(not is_instance_valid(raider) and defeated[0], "derrota y eliminación del actor")
-	for role in range(1, 4):
-		var legacy = raider_scene.instantiate()
-		legacy.role = role
-		legacy.position = Vector2(1000 + role * 80, 420)
-		stage.add_child(legacy)
-		check(legacy.get("visual_frames") == null and legacy.alternate_poses.size() == 4
-			and legacy.visual_sheet.resource_path.ends_with("/ruta_%d.png" % role), "flujo anterior para role %d" % role)
-		legacy.queue_free()
+	var legacy := (load("res://scenes/FlyingEnemy.tscn") as PackedScene).instantiate()
+	legacy.position = Vector2(1250, 320)
+	stage.add_child(legacy)
+	check(legacy.get("visual_frames") == null and legacy.alternate_poses.size() == 4,
+		"flujo anterior para un enemigo ajeno a RegionalRaider")
+	legacy.queue_free()
 	print("R10_RONDADOR_FAILS ", failures)
 	quit(int(failures != 0))
 

@@ -89,7 +89,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if is_queued_for_deletion() or hit_points <= 0:
 		return
-	var travel := absf(global_position.x - last_world_x)
+	var step_x := global_position.x - last_world_x
+	var travel := absf(step_x)
 	last_world_x = global_position.x
 	visual_hit_time = maxf(0.0, visual_hit_time - delta)
 	visual_attack_time = maxf(0.0, visual_attack_time - delta)
@@ -126,7 +127,7 @@ func _process(delta: float) -> void:
 		frame = 0 if visual_hit_time > 0.07 else 1
 	var texture: Texture2D
 	if visual_frames != null:
-		texture = _dedicated_pose(clip, frame)
+		texture = _visual_pose(clip, frame, delta, step_x)
 	elif not alternate_poses.is_empty():
 		texture = alternate_poses[3 if clip == &"attack" else frame]
 	else:
@@ -138,6 +139,10 @@ func _process(delta: float) -> void:
 			var bounds := texture.get_image().get_used_rect()
 			foot_pixels[texture] = float(bounds.end.y) - texture.get_height() * 0.5
 		sprite.position.y = _foot_offset() - float(foot_pixels[texture]) * sprite.scale.y
+
+
+func _visual_pose(clip: StringName, frame: int, _delta: float, _step_x: float) -> Texture2D:
+	return _dedicated_pose(clip, frame)
 
 
 func _dedicated_pose(clip: StringName, frame: int) -> Texture2D:
@@ -438,8 +443,12 @@ func take_projectile_hit(damage: int) -> void:
 	if hit_points <= 0:
 		brain = Brain.DEAD
 		queue_free()
-		CombatEffect.falling_sprite(get_parent(), sprite)
+		_play_defeat_visual()
 		CombatEffect.burst(get_parent(), global_position, Color(1.0, 0.53, 0.30), 8, 28.0)
 		defeated.emit()
+
+
+func _play_defeat_visual() -> void:
+	CombatEffect.falling_sprite(get_parent(), sprite)
 
 

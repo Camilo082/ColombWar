@@ -1,0 +1,206 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/enemy/r10/vigia.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="idle_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_1"]
+atlas = ExtResource("sheet")
+region = Rect2(100, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_2"]
+atlas = ExtResource("sheet")
+region = Rect2(200, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_3"]
+atlas = ExtResource("sheet")
+region = Rect2(300, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="move_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 100, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="move_1"]
+atlas = ExtResource("sheet")
+region = Rect2(100, 100, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="move_2"]
+atlas = ExtResource("sheet")
+region = Rect2(200, 100, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="move_3"]
+atlas = ExtResource("sheet")
+region = Rect2(300, 100, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="move_4"]
+atlas = ExtResource("sheet")
+region = Rect2(400, 100, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="move_5"]
+atlas = ExtResource("sheet")
+region = Rect2(500, 100, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="aim_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 200, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="aim_1"]
+atlas = ExtResource("sheet")
+region = Rect2(100, 200, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="aim_2"]
+atlas = ExtResource("sheet")
+region = Rect2(200, 200, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="aim_3"]
+atlas = ExtResource("sheet")
+region = Rect2(300, 200, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="fire_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 300, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="fire_1"]
+atlas = ExtResource("sheet")
+region = Rect2(100, 300, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="fire_2"]
+atlas = ExtResource("sheet")
+region = Rect2(200, 300, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="fire_3"]
+atlas = ExtResource("sheet")
+region = Rect2(300, 300, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="fire_4"]
+atlas = ExtResource("sheet")
+region = Rect2(400, 300, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="retreat_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 400, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="retreat_1"]
+atlas = ExtResource("sheet")
+region = Rect2(100, 400, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="retreat_2"]
+atlas = ExtResource("sheet")
+region = Rect2(200, 400, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="retreat_3"]
+atlas = ExtResource("sheet")
+region = Rect2(300, 400, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="retreat_4"]
+atlas = ExtResource("sheet")
+region = Rect2(400, 400, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="retreat_5"]
+atlas = ExtResource("sheet")
+region = Rect2(500, 400, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hurt_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 500, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hurt_1"]
+atlas = ExtResource("sheet")
+region = Rect2(100, 500, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hurt_2"]
+atlas = ExtResource("sheet")
+region = Rect2(200, 500, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defeat_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 600, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defeat_1"]
+atlas = ExtResource("sheet")
+region = Rect2(100, 600, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defeat_2"]
+atlas = ExtResource("sheet")
+region = Rect2(200, 600, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defeat_3"]
+atlas = ExtResource("sheet")
+region = Rect2(300, 600, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defeat_4"]
+atlas = ExtResource("sheet")
+region = Rect2(400, 600, 100, 100)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("idle_0")}, {"duration": 1.0, "texture": SubResource("idle_1")}, {"duration": 1.0, "texture": SubResource("idle_2")}, {"duration": 1.0, "texture": SubResource("idle_3")}],
+"loop": true,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("move_0")}, {"duration": 1.0, "texture": SubResource("move_1")}, {"duration": 1.0, "texture": SubResource("move_2")}, {"duration": 1.0, "texture": SubResource("move_3")}, {"duration": 1.0, "texture": SubResource("move_4")}, {"duration": 1.0, "texture": SubResource("move_5")}],
+"loop": true,
+"name": &"move",
+"speed": 12.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("aim_0")}, {"duration": 1.0, "texture": SubResource("aim_1")}, {"duration": 1.0, "texture": SubResource("aim_2")}, {"duration": 1.0, "texture": SubResource("aim_3")}],
+"loop": false,
+"name": &"aim",
+"speed": 11.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("fire_0")}, {"duration": 1.0, "texture": SubResource("fire_1")}, {"duration": 1.0, "texture": SubResource("fire_2")}, {"duration": 1.0, "texture": SubResource("fire_3")}, {"duration": 1.0, "texture": SubResource("fire_4")}],
+"loop": false,
+"name": &"fire",
+"speed": 25.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("retreat_0")}, {"duration": 1.0, "texture": SubResource("retreat_1")}, {"duration": 1.0, "texture": SubResource("retreat_2")}, {"duration": 1.0, "texture": SubResource("retreat_3")}, {"duration": 1.0, "texture": SubResource("retreat_4")}, {"duration": 1.0, "texture": SubResource("retreat_5")}],
+"loop": true,
+"name": &"retreat",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("hurt_0")}, {"duration": 1.0, "texture": SubResource("hurt_1")}, {"duration": 1.0, "texture": SubResource("hurt_2")}],
+"loop": false,
+"name": &"hurt",
+"speed": 25.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("defeat_0")}, {"duration": 1.0, "texture": SubResource("defeat_1")}, {"duration": 1.0, "texture": SubResource("defeat_2")}, {"duration": 1.0, "texture": SubResource("defeat_3")}, {"duration": 1.0, "texture": SubResource("defeat_4")}],
+"loop": false,
+"name": &"defeat",
+"speed": 12.0
+}]
