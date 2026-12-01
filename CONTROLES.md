@@ -15,6 +15,7 @@
 - Mantén abajo y pulsa el cambio de ranura para recargar.
 - Usa **Esc**, **P** o **Start** para pausar una partida local. En los menús, usa la cruceta para recorrer opciones, **A** para confirmar y **B** para volver donde esté disponible. Consulta **Opciones → Controles** para cambiar las teclas de J1.
 - Combina arriba o abajo con izquierda o derecha para disparar en diagonal. Suelta la dirección horizontal para disparar en vertical.
+- En campaña, mantén abajo y pulsa salto para bajar de una plataforma de un solo sentido. Mantén abajo y pulsa deslizarse para hacer guardia.
 - En versus, combina arriba con golpe fuerte para lanzar al rival, o encadena golpes ligeros a distancia corta.
 - Configura el número de jugadores en **Versus**. Los jugadores 3 y 4 pueden usar mando o CPU según el modo.
 

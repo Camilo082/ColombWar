@@ -857,3 +857,11 @@ La candidata para Windows x64 arranca con el PCK separado. Desde el PCK se compr
 ## R12 · ColombWar v0.2.0-rc2
 
 El joystick táctil usa ocho sectores y libera las acciones al pausar. El rifle de Abelardo conserva el agarre modular en el disparo aéreo con un cuadro contiguo de su atlas. La sesión gráfica con cuatro CPU registró 50,9–57,2 FPS durante 120 segundos. El informe de entrega registra el alcance de las pruebas y los pendientes de campaña, agarres direccionales y dispositivos físicos.
+
+## R12.1 · ColombWar v0.2.0-rc3
+
+El piloto original agotaba munición, elegía guardias fuera de alcance y repetía saltos sin buscar otra ruta. Se reprodujeron y corrigieron tres problemas del arsenal y la navegación de campaña: reservas híbridas sin recarga al recoger cajas, descenso inactivo en plataformas de un solo sentido y lanzamiento de granadas inaccesible. En Caribe, el punto de control interior se activa antes de cerrar el portón.
+
+Terminaron los siete recorridos automatizados desde la entrada, con enemigos activos y jefes derrotados. Pasaron las pruebas de los siete jefes y tres minijefes, y las transiciones cooperativas. Las trazas y compilaciones locales están en `D:/ColombWar-v0.2.0-rc3`.
+
+Plaza y Estación conserva el punto de control al cargar partidas antiguas. Los cinco protagonistas usan agarres articulados para las armas largas en vertical, diagonal y vuelo. Se verificó el cierre normal de música MP3 y WAV con WASAPI. Versus conserva sus atlas durante rondas consecutivas y evita preparar texturas que la arena elegida no usa.
