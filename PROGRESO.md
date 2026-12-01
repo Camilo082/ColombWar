@@ -865,3 +865,9 @@ El piloto original agotaba munición, elegía guardias fuera de alcance y repet�
 Terminaron los siete recorridos automatizados desde la entrada, con enemigos activos y jefes derrotados. Pasaron las pruebas de los siete jefes y tres minijefes, y las transiciones cooperativas. Las trazas y compilaciones locales están en `D:/ColombWar-v0.2.0-rc3`.
 
 Plaza y Estación conserva el punto de control al cargar partidas antiguas. Los cinco protagonistas usan agarres articulados para las armas largas en vertical, diagonal y vuelo. Se verificó el cierre normal de música MP3 y WAV con WASAPI. Versus conserva sus atlas durante rondas consecutivas y evita preparar texturas que la arena elegida no usa.
+
+## R13 · ColombWar v0.2.0-rc4
+
+La etiqueta local `R12-APROBADA` conserva `cfb1573`. R13 separa munición de campaña y balance de versus. El catálogo activo usa ocho armas de fuego sin quitar las compras anteriores. Terminaron los siete recorridos de campaña con el nuevo balance.
+
+Versus local añade vidas con reaparición, ajustes de arsenal y habilidades, suministros en las tres arenas, mejoras de CPU y estadísticas de resultados. LAN conserva sus reglas clásicas. La entrega y las evidencias están en `D:/ColombWar-v0.2.0-rc4`.
