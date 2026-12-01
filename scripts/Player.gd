@@ -155,6 +155,7 @@ func set_campaign_hybrid(enabled: bool) -> void:
 	if duel or campaign_hybrid == enabled:
 		return
 	campaign_hybrid = enabled
+	hybrid.set_campaign(enabled)
 	if enabled:
 		campaign_visuals = {"frames": sprite.sprite_frames, "scale": sprite.scale, "offset": sprite.offset, "material": sprite.material, "shadow": $Shadow.visible}
 		DuelMasterArt.enable(self)
@@ -804,7 +805,9 @@ func restore_loadout(rounds: int, weapon: int) -> void:
 func grant_campaign_ammo(rounds: int) -> int:
 	var added := 0
 	for slot in [HybridLoadout.PRIMARY, HybridLoadout.SECONDARY]:
-		var top_up := mini(rounds, maxi(0, int(hybrid.spec(slot).reserve) - hybrid.reserves[slot]))
+		var weapon := hybrid.spec(slot)
+		var supply := maxi(rounds, ceili(float(weapon.capacity) * 0.65)) if campaign_hybrid else rounds
+		var top_up := mini(supply, maxi(0, int(weapon.reserve) - hybrid.reserves[slot]))
 		hybrid.reserves[slot] += top_up
 		added += top_up
 	return added
@@ -1474,6 +1477,8 @@ func _try_hybrid_fire() -> void:
 		shot.rotation = heading.angle()
 		shot.damage = 1
 		shot.damage_scale = data.damage
+		shot.light_target_bonus = data.get("light_target_bonus", 1.0)
+		shot.falloff_start = data.get("falloff_start", 0.0)
 		shot.pierce_left = data.get("pierce", 0)
 		shot.slow_seconds = data.get("slow", 0.0)
 		shot.chain_jumps = data.get("chain", 0)

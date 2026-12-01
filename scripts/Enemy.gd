@@ -439,6 +439,10 @@ func _patrol_heading() -> float:
 	return direction
 
 
+func takes_campaign_round_bonus() -> bool:
+	return not armored_advance and not has_method(&"blocks_projectile")
+
+
 func take_projectile_hit(damage: int) -> void:
 	if damage <= 0 or is_queued_for_deletion():
 		return

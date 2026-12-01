@@ -60,6 +60,26 @@ const DATA := {
 	PRIMARY: {"id": 0, "title": "RIFLE", "capacity": 6, "reserve": 18, "reload": 0.85, "cadence": 0.38, "damage": 0.6, "speed": 680.0, "flight": 0.55},
 	SECONDARY: {"id": 7, "title": "PISTOLA", "capacity": 8, "reserve": 24, "reload": 0.70, "cadence": 0.29, "damage": 0.4, "speed": 560.0, "flight": 0.39},
 }
+const ACTIVE_FIREARMS := [0, 1, 2, 7, 8, 13, 15, 18]
+const CAMPAIGN_AMMO := {
+	0: Vector2i(30, 180), 1: Vector2i(8, 64), 2: Vector2i(60, 240),
+	7: Vector2i(15, 120), 8: Vector2i(35, 210), 13: Vector2i(6, 60),
+	15: Vector2i(5, 40), 18: Vector2i(4, 20),
+}
+const CAMPAIGN_IMPACT := {0: 1.35, 1: 1.26, 2: 1.32, 7: 1.35, 8: 1.34, 13: 1.38, 15: 1.19}
+const ACTIVE_TITLES := {0: "FUSIL DE ASALTO", 13: "REVÓLVER", 15: "RIFLE DE PRECISIÓN", 18: "LANZADOR"}
+const VERSUS_BALANCE := {
+	0: {"damage": 0.57, "cadence": 0.35},
+	1: {"damage": 0.42, "flight": 0.31, "falloff_start": 86.0, "recovery": 0.38},
+	2: {"damage": 0.34, "recovery": 0.20, "mobility": 0.84},
+	8: {"damage": 0.29, "cadence": 0.14, "flight": 0.29, "automatic": true},
+	13: {"damage": 0.83, "recovery": 0.30},
+	15: {"damage": 1.30, "recovery": 0.43},
+	18: {"recovery": 0.46},
+}
+static var campaign_specs: Dictionary = {}
+static var versus_specs: Dictionary = {}
+var campaign_ammo := false
 var blade := KNIFE
 var principal := 0
 var secondary := 7
@@ -99,11 +119,31 @@ func set_secondary(index: int) -> void:
 	if mode == SECONDARY:
 		cancel_reload()
 
-static func catalog_spec(index: int) -> Dictionary:
-	return EXTRA.get(index, SIDEARMS.get(index, DATA.get(slot_for_catalog(index), {})))
+static func catalog_spec(index: int, campaign := false) -> Dictionary:
+	var base: Dictionary = EXTRA.get(index, SIDEARMS.get(index, DATA.get(slot_for_catalog(index), {})))
+	if not ACTIVE_FIREARMS.has(index):
+		return base
+	var cache := campaign_specs if campaign else versus_specs
+	if not cache.has(index):
+		var adjusted := base.duplicate()
+		adjusted["title"] = ACTIVE_TITLES.get(index, base.title)
+		if campaign:
+			var counts: Vector2i = CAMPAIGN_AMMO[index]
+			adjusted["capacity"] = counts.x
+			adjusted["reserve"] = counts.y
+			adjusted["light_target_bonus"] = CAMPAIGN_IMPACT.get(index, 1.0)
+		elif VERSUS_BALANCE.has(index):
+			adjusted.merge(VERSUS_BALANCE[index], true)
+		cache[index] = adjusted
+	return cache[index]
 
 func spec(slot: int) -> Dictionary:
-	return catalog_spec(principal if slot == PRIMARY else secondary)
+	return catalog_spec(principal if slot == PRIMARY else secondary, campaign_ammo)
+
+func set_campaign(enabled: bool) -> void:
+	if enabled != campaign_ammo:
+		campaign_ammo = enabled
+		reset_after_respawn(true)
 
 func set_blade(id: String) -> void:
 	blade = id if BLADES.has(id) else KNIFE

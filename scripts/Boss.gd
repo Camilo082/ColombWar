@@ -273,6 +273,10 @@ func _perform_strike(strike: int) -> void:
 		projectile.global_position = at
 
 
+func takes_campaign_round_bonus() -> bool:
+	return false
+
+
 func take_projectile_hit(damage: int) -> void:
 	if damage <= 0 or dying or attack == Attack.INTRO or not $HealthBar.visible:
 		return

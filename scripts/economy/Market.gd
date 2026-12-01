@@ -220,6 +220,8 @@ func _show_page(tab: String) -> void:
 		for index: int in WeaponCatalog.MARKET_PRIMARY + WeaponCatalog.MARKET_SECONDARY:
 			if filter_index == 5:
 				continue
+			if filter_index < 3 and index not in Kit.ACTIVE_FIREARMS:
+				continue
 			if filter_index == 1 and index not in WeaponCatalog.MARKET_PRIMARY:
 				continue
 			if filter_index == 2 and index not in WeaponCatalog.MARKET_SECONDARY:
@@ -231,7 +233,7 @@ func _show_page(tab: String) -> void:
 			_weapon_card(index)
 		if filter_index in [3, 4, 5]:
 			for id: String in Kit.BLADES:
-				if filter_index == 3 and not Campaign.owns_blade(id):
+				if filter_index in [3, 5] and not Campaign.owns_blade(id):
 					continue
 				if filter_index == 4 and id != Campaign.equipped_blade:
 					continue
@@ -355,8 +357,9 @@ func _change_blade(id: String) -> void:
 
 func _weapon_card(index: int) -> void:
 	var definition := WeaponCatalog.ENTRIES[index]
+	var loadout := Kit.catalog_spec(index, true)
 	var content := _card()
-	var heading := _label(content, definition.title, 16, GOLD)
+	var heading := _label(content, Kit.ACTIVE_TITLES.get(index, definition.title), 16, GOLD)
 	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var preview := TextureRect.new()
 	preview.texture = preload("res://scripts/HybridLoadout.gd").ICONS.get(index, definition.texture)
@@ -367,7 +370,6 @@ func _weapon_card(index: int) -> void:
 	content.add_child(preview)
 	_add_equipped_preview(content, index)
 
-	var loadout := Kit.catalog_spec(index)
 	if not loadout.is_empty():
 		var caption := "Secundaria" if Kit.slot_for_catalog(index) == Kit.SECONDARY else "Principal"
 		var motion := "Automática" if loadout.get("automatic", false) else "Disparo por pulsación"
@@ -475,7 +477,7 @@ func _weapon_stats(index: int) -> String:
 	var ammunition := "Hasta 20 cartuchos" if index in WeaponCatalog.MARKET_SECONDARY else "Munición básica ilimitada"
 	var slot := Kit.slot_for_catalog(index)
 	if slot != Kit.HANDS:
-		var data: Dictionary = Kit.catalog_spec(index)
+		var data: Dictionary = Kit.catalog_spec(index, true)
 		var reach := roundi(float(data.speed) * float(data.flight))
 		var traits: PackedStringArray = []
 		var spread: Array = data.get("spread", [0.0])

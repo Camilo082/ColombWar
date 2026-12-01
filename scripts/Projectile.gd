@@ -14,6 +14,9 @@ var direction: float = 1.0
 var vertical_speed: float = 0.0
 var damage: int = 1
 var damage_scale: float = 1.0
+var light_target_bonus := 1.0
+var falloff_start := 0.0
+var distance_flown := 0.0
 var weapon_ink := Color.WHITE
 var time_left: float = LIFETIME
 var speed: float = SPEED
@@ -74,7 +77,10 @@ func _physics_process(delta: float) -> void:
 			var times: int = volley.get(hit["rid"], 0)
 			if per_target_limit == 0 or times < per_target_limit:
 				var can_chain := enemy.is_in_group(&"aim_targets")
-				CombatEffect.enemy_hit(enemy, CombatArea.scaled_points(enemy, damage, damage_scale), hit["position"])
+				var impact_scale := damage_scale
+				if light_target_bonus > 1.0 and enemy.has_method(&"takes_campaign_round_bonus") and enemy.call(&"takes_campaign_round_bonus"):
+					impact_scale *= light_target_bonus
+				CombatEffect.enemy_hit(enemy, CombatArea.scaled_points(enemy, damage, impact_scale), hit["position"])
 				_apply_special_hit(enemy, hit["position"], can_chain)
 				_record_hit()
 				if per_target_limit > 0:
@@ -85,7 +91,9 @@ func _physics_process(delta: float) -> void:
 				global_position = next_position
 				return
 		elif enemy != null and owner_slot >= 0 and enemy.has_method(&"apply_rival_hit"):
-			if enemy.call(&"apply_rival_hit", owner_slot, damage, false, damage_scale):
+			var impact_distance := distance_flown + global_position.distance_to(hit["position"])
+			var falloff := 1.0 if falloff_start <= 0.0 else lerpf(1.0, 0.46, smoothstep(falloff_start, falloff_start + 86.0, impact_distance))
+			if enemy.call(&"apply_rival_hit", owner_slot, damage, false, damage_scale * falloff):
 				_record_hit()
 				if slow_seconds > 0.0 and enemy.has_method(&"apply_rival_slow"):
 					enemy.call(&"apply_rival_slow", slow_seconds, hit["position"].x, false, false)
@@ -96,6 +104,8 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 		return
 
+	if falloff_start > 0.0:
+		distance_flown += motion.length() * delta
 	global_position = next_position
 
 
