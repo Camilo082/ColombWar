@@ -9,6 +9,10 @@ var raised := 0.0
 var wheel_phase := 0.0
 
 
+func _miniboss_slug() -> String:
+	return "" if summit else "coloso"
+
+
 func _boss_name() -> String:
 	return "Custodio del Pozo" if summit else "El Coloso del Llano"
 
@@ -40,6 +44,8 @@ func _draw() -> void:
 		draw_rect(mark, CORE)
 		for tooth in range(1, 9):
 			draw_rect(Rect2(mark.position + Vector2(tooth * 12, -4), Vector2(3, 4)), GILT)
+	if visual_frames != null:
+		return
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(aim, 1))
 	_plate(Rect2(-72, 18, 144, 28), FRAME)
 	_plate(Rect2(-69, 21, 138, 21), IRON.darkened(0.32))

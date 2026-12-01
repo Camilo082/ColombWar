@@ -813,3 +813,9 @@ Los cuatro enemigos comunes quedaron en el commit `706348b`. Los siete jefes pri
 Las pruebas se ejecutaron en las arenas de campaña. Los videos muestran los ataques del juego y usan impactos controlados para reproducir los cambios de fase y la derrota. Hay 21 capturas y siete videos en `Evidencia_R103_Jefes`. La compilación Windows está en `Entrega_R103_Jefes`. Godot volvió a advertir sobre un recurso retenido al cerrar algunas grabaciones ya guardadas.
 
 El Arriero alterna dos animaciones de ataque sobre su proyectil raso existente, que es el mismo en ambos patrones de combate.
+
+## R10.4 · Tres minijefes
+
+El Articulado, la Despulpadora de Guardia y el Coloso del Llano tienen atlas propios de 64 cuadros transparentes por encuentro. Los estados de ataque, exposición del núcleo, daño, transición de fase y derrota usan los estados de combate existentes.
+
+Las pruebas en las arenas reales pasaron con uno y dos jugadores locales. Se comprobaron el daño de área, el blindaje fuera de recuperación, el impacto de la pistola durante la ventana vulnerable y la apertura de cada portón al derrotar al minijefe. Se guardaron 15 capturas y tres videos en `Evidencia_R104_Minijefes`. La compilación Windows x64 está en `Entrega_R104_Minijefes`.

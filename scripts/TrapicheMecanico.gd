@@ -1,4 +1,4 @@
-extends "res://scripts/Boss.gd"
+extends "res://scripts/r10/MinibossVisual.gd"
 
 const MACHINE := preload("res://assets/levels/reino_cafe/correccion/trapiche.png")
 const BRASS := Color("#84765c")
@@ -13,11 +13,15 @@ var fade := 1.0
 
 func _ready() -> void:
 	super()
-	sprite.hide()
+	sprite.visible = visual_frames != null
 	boss_label.show()
 	if summit:
 		boss_label.hide()
 	recovery_bonus = 2
+
+
+func _miniboss_slug() -> String:
+	return "" if summit else "despulpadora"
 
 
 func _boss_name() -> String:
@@ -57,7 +61,10 @@ func _perform_strike(strike: int) -> void:
 	spark = 0.20
 	if strike != Strike.RUPTURE:
 		super(strike)
+		if visual_attack_time > 0.0:
+			_animate_strike(strike)
 		return
+	_animate_strike(strike)
 	var floor_y := global_position.y + 46.0
 	for member in get_tree().get_nodes_in_group(&"crew"):
 		if absf(member.global_position.x - target_x) < RANGE and absf(member.global_position.y + 24.0 - floor_y) < 24.0:
@@ -84,6 +91,8 @@ func _draw() -> void:
 		draw_rect(strip, Color(CORE, 0.86))
 		for tooth in range(1, 9):
 			draw_rect(Rect2(strip.position + Vector2(tooth * 12, -4), Vector2(3, 4)), BRASS.lightened(0.32))
+	if visual_frames != null:
+		return
 	var size := Vector2(159, 109) if summit else Vector2(128, 90)
 	var placement := Rect2(Vector2(-size.x * 0.5, 45.0 - size.y), size)
 	var warning_glow := 0.08 + 0.12 * absf(sin(attack_timer * 15.0)) if attack == Attack.WARNING else 0.0
@@ -97,4 +106,5 @@ func _draw() -> void:
 
 func _play_defeat() -> void:
 	super()
-	create_tween().tween_property(self, "fade", 0.0, 0.54)
+	if visual_frames == null:
+		create_tween().tween_property(self, "fade", 0.0, 0.54)
