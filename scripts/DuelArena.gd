@@ -10,6 +10,8 @@ const WeaponCatalog = preload("res://scripts/WeaponCatalog.gd")
 const RUN_MENU := preload("res://scenes/RunMenu.tscn")
 const STAGES := preload("res://scripts/DuelStages.gd")
 
+static var _pending_round_textures: Dictionary = {}
+var _round_textures: Dictionary
 var crew: Array[Node] = []
 var cpu_slots: Array[int] = []
 var cpu_tick := 0
@@ -31,9 +33,14 @@ var overlay: CanvasLayer
 var pause_menu: CanvasLayer
 
 
-func _ready() -> void:
-	STAGES.configure($Street, Campaign.duel_stage)
+func _enter_tree() -> void:
 	$PlazaArt.stage_index = Campaign.duel_stage
+
+
+func _ready() -> void:
+	_round_textures = _pending_round_textures
+	_pending_round_textures = {}
+	STAGES.configure($Street, Campaign.duel_stage)
 	Sound.play_music(&"duel")
 	crew = [$Player, $Player2]
 	for slot in range(2, clampi(Campaign.duel_profiles.size(), 2, 4)):
@@ -57,7 +64,7 @@ func _ready() -> void:
 		member.set_profile(index, true)
 		member.controls.competitive = true
 		member.duel = true
-		DuelMasterArt.enable(member)
+		DuelMasterArt.enable(member, _round_textures)
 		if Campaign.duel_training and slot == 0:
 			member.hybrid.set_principal(Campaign.equipped_primary_index())
 			member.hybrid.set_secondary(Campaign.equipped_secondary_index())
@@ -376,7 +383,15 @@ func _resolve_round() -> void:
 		if LanSession.versus_playing:
 			LanSession.repeat_versus(false)
 		else:
-			Campaign.next_duel_round()
+			_reload_local_round(Campaign.next_duel_round)
+
+
+func _reload_local_round(reload_round: Callable) -> void:
+	# Conservar solo los atlas usados mientras se reemplaza la escena del mismo duelo.
+	_pending_round_textures = _round_textures
+	reload_round.call()
+	if is_inside_tree():
+		_pending_round_textures = {}
 
 
 func _health_fraction(member: Node) -> float:
@@ -519,7 +534,7 @@ func _restart() -> void:
 	if LanSession.versus_playing:
 		LanSession.repeat_versus(true)
 	else:
-		Campaign.restart_duel()
+		_reload_local_round(Campaign.restart_duel)
 
 
 func _characters() -> void:

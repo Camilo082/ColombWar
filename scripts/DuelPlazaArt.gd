@@ -21,7 +21,13 @@ var coffee_time := 0.0
 
 func _ready() -> void:
 	street = get_parent().get_node("Street")
-	super()
+	if stage_index == 0:
+		super()
+		return
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	resized.connect(queue_redraw)
+	if stage_index == 1:
+		_start_ambience()
 	queue_redraw()
 
 

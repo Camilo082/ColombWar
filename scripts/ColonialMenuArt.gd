@@ -27,12 +27,16 @@ func _ready() -> void:
 	if not gallery:
 		sunset = _make_sunset()
 		cloud = _make_cloud()
-		var clock := Timer.new()
-		clock.wait_time = 0.1
-		add_child(clock)
-		clock.timeout.connect(_animate_ambience)
-		clock.start()
+		_start_ambience()
 	queue_redraw()
+
+
+func _start_ambience() -> void:
+	var clock := Timer.new()
+	clock.wait_time = 0.1
+	add_child(clock)
+	clock.timeout.connect(_animate_ambience)
+	clock.start()
 
 
 func _draw() -> void:

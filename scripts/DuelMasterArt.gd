@@ -46,7 +46,7 @@ static func frames_for(id: int) -> SpriteFrames:
 		merged[slot] = result
 	return merged[slot] as SpriteFrames
 
-static func enable(member: Node) -> void:
+static func enable(member: Node, texture_cache: Dictionary = {}) -> void:
 	var actor_sprite: AnimatedSprite2D = member.sprite
 	actor_sprite.stop()
 	actor_sprite.material = null
@@ -73,7 +73,7 @@ static func enable(member: Node) -> void:
 			clips["%s/cuchillo/blanca_%s" % [fighter_name, motion]] = true
 			if motion != "idle":
 				clips["%s/pistola/corta_porte_%s" % [fighter_name, motion]] = true
-		bridge.configure(member, clips)
+		bridge.configure(member, clips, texture_cache)
 	member.get_node("Shadow").show()
 	member.get_node("Muzzle").hide()
 	member._sync_weapon(member._weapon_art_index(), Vector2(member.facing, 0))
