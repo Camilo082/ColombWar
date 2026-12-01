@@ -47,6 +47,17 @@ func run() -> void:
 	assert(not Input.is_action_pressed(&"move_right"))
 	panel._input(movement)
 	assert(Input.is_action_pressed(&"move_right"))
+	panel.competitive = true
+	panel._set_competitive_grenades(1)
+	assert(panel._caption(6) == "GRAN")
+	panel._set_competitive_grenades(0)
+	assert(panel._caption(6) == "DEF")
+	var slide := InputEventScreenTouch.new()
+	slide.index = 2
+	slide.position = panel._button_center(5)
+	slide.pressed = true
+	panel._input(slide)
+	assert(Input.is_action_pressed(&"slide") and not Input.is_action_pressed(&"aim_down"))
 	panel.free()
 	assert(not Input.is_action_pressed(&"move_right"))
 	print("TACTIL 0")

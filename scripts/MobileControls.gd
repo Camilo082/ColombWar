@@ -5,6 +5,7 @@ const DEAD_ZONE := 16.0
 const ACTIONS := [&"shoot", &"melee", &"jump", &"ability", &"dodge", &"slide", &"grenade", &"weapon_cycle", &"pause"]
 const LABELS := ["DISP", "GOLPE", "SALTO", "HAB", "ESQ", "DEF", "GRAN", "ARMA", "II"]
 var competitive := false
+var competitive_grenades := 0
 var fingers: Dictionary = {}
 var held: Dictionary = {}
 var stick_id := -1
@@ -20,6 +21,9 @@ static func attach(stage: Node) -> void:
 	var mobile = load("res://scripts/MobileControls.gd").new()
 	mobile.competitive = stage.has_method("cpu_input")
 	layer.add_child(mobile)
+	if mobile.competitive and stage.crew[0].duel_grenades_enabled:
+		mobile._set_competitive_grenades(stage.crew[0].grenades)
+		stage.crew[0].grenades_changed.connect(mobile._set_competitive_grenades)
 
 
 func _ready() -> void:
@@ -37,6 +41,19 @@ func _button_center(index: int) -> Vector2:
 	if index == 8:
 		return Vector2(size.x - 34, 105)
 	return Vector2(size.x - 48 - (index % 4) * 59, size.y - 44 - floorf(index / 4.0) * 57)
+
+
+func _set_competitive_grenades(count: int) -> void:
+	competitive_grenades = count
+	queue_redraw()
+
+
+func _caption(index: int) -> String:
+	if index == 8 and LanSession.playing:
+		return "SALIR"
+	if competitive:
+		return ["ATQ", "CER", "SALTO", "HAB", "ESQ", "DESL", "GRAN" if competitive_grenades > 0 else "DEF", "ARMA", "II"][index]
+	return LABELS[index]
 
 
 func _process(_delta: float) -> void:
@@ -59,9 +76,7 @@ func _draw() -> void:
 		var tint := Color("#9d704a") if held.has(ACTIONS[index]) else Color(0.18, 0.15, 0.23, 0.73)
 		draw_circle(point, 24, tint)
 		draw_circle(point, 24, Color(0.86, 0.71, 0.48, 0.8), false, 2.0)
-		var caption: String = "SALIR" if index == 8 and LanSession.playing else LABELS[index]
-		if competitive:
-			caption = ["ATQ", "CER", "SALTO", "HAB", "ESQ", "DESL", "DEF", "ARMA", "II"][index] if index != 8 else caption
+		var caption := _caption(index)
 		var width := font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
 		draw_string(font, point + Vector2(-width * 0.5, 4), caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#ffe2b9"))
 
@@ -79,7 +94,7 @@ func _input(event: InputEvent) -> void:
 			for index in ACTIONS.size():
 				if event.position.distance_to(_button_center(index)) <= 25.0 and (not get_tree().paused or index == 8):
 					fingers[event.index] = [ACTIONS[index]]
-					if index == 5:
+					if index == 5 and not competitive:
 						fingers[event.index].append(&"aim_down")
 					break
 			if not get_tree().paused and stick_id < 0 and event.position.distance_to(_stick_center()) < ZONE:
