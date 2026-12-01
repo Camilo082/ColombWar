@@ -23,7 +23,7 @@ var _base_offset := Vector2.ZERO
 var _cierre := CierreVisual.new()
 var _composite: Sprite2D
 
-func configure(member: Node, approved_clips: Dictionary) -> void:
+func configure(member: Node, approved_clips: Dictionary, texture_cache: Dictionary = {}) -> void:
 	if is_instance_valid(art):
 		return
 	actor = member
@@ -31,7 +31,7 @@ func configure(member: Node, approved_clips: Dictionary) -> void:
 	_base_scale = sprite.scale
 	_base_offset = sprite.offset
 	approved = approved_clips.duplicate()
-	art = Renderer.new()
+	art = Renderer.new(texture_cache)
 	sprite.add_child(art)
 	art.z_index = 1
 	art.hide()
@@ -111,14 +111,16 @@ func sync_pose() -> void:
 	if not approved.get("%s/%s/%s" % [fighter_name, approved_weapon, clip], false):
 		_restore()
 		return
+	var heading: Vector2 = actor.shot_direction
+	var airborne_shot := source_clip == "r_air_shoot"
+	var aimed_long_gun := airborne_shot or (source_clip == "r_shoot" and not is_zero_approx(heading.y))
 	var seq: Dictionary = art.catalog.get("characters", {}).get(fighter_name, {}).get("clips", {}).get(clip, {})
-	if seq.get("frames", []).size() != sprite.sprite_frames.get_frame_count(source_clip):
+	if not aimed_long_gun and seq.get("frames", []).size() != sprite.sprite_frames.get_frame_count(source_clip):
 		_show_composite_or_restore(fighter_name, clip, source_clip, weapon)
 		return
 	var angle := 0.0
 	var frame := sprite.frame
 	if source_clip in ["p_shoot", "p_air_rise", "p_air_fall"]:
-		var heading: Vector2 = actor.shot_direction
 		if heading.y != 0.0:
 			var pose_override: String = AIMED_POSES.get(fighter_name, {}).get(source_clip, "")
 			if not pose_override.is_empty() and _uses_authored_aim(pose_override, heading):
@@ -128,8 +130,19 @@ func sync_pose() -> void:
 				clip = "p_idle"
 				frame %= 2
 			angle = Vector2(absf(heading.x), heading.y).angle()
-	var pose := [fighter_name, clip, frame, weapon, sprite.flip_h, angle]
-	if pose != _last_pose and not art.show_candidate(fighter_name, clip, frame, weapon, sprite.flip_h, angle):
+	var facing_left := sprite.flip_h
+	if aimed_long_gun:
+		if not is_zero_approx(heading.x):
+			facing_left = heading.x < 0.0
+		angle = Vector2(absf(heading.x), heading.y).angle()
+	var pose := [fighter_name, clip, frame, weapon, facing_left, angle]
+	var ready := pose == _last_pose
+	if not ready:
+		if aimed_long_gun:
+			ready = art.show_long_gun_shot(fighter_name, frame, weapon, facing_left, angle, airborne_shot)
+		else:
+			ready = art.show_candidate(fighter_name, clip, frame, weapon, facing_left, angle)
+	if not ready:
 		# El atlas compuesto R7 lleva el rifle. Para otra arma conserva su silueta
 		# en la postura de porte cuando falta una celda modular compatible.
 		if _show_composite(fighter_name, clip, source_clip, weapon):

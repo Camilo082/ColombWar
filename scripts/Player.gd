@@ -1454,11 +1454,12 @@ func _try_hybrid_fire() -> void:
 	if bridge:
 		bridge.sync_pose()
 	var origin := DuelMasterArt.muzzle_global(self, clip)
-	if bridge and bridge.using_modular_pose():
+	var modular_muzzle: bool = bridge != null and bridge.using_modular_pose()
+	if modular_muzzle:
 		var barrel: Vector2 = data.get("barrel", Vector2(350, 45) if hybrid.mode == HybridLoadout.PRIMARY else Vector2(181, 28))
 		origin = bridge.art.weapon_point(barrel)
 	var body_origin := global_position + Vector2(0, -8)
-	if direction.y != 0 and not (bridge and bridge.using_modular_pose() and hybrid.mode == HybridLoadout.SECONDARY):
+	if direction.y != 0 and not modular_muzzle:
 		origin = body_origin + direction * 21.0
 	var muzzle_color: Color = data.get("ink", Color("#ffd099") if data.id == 1 else Color("#efcf95"))
 	var volley: Dictionary = {}
