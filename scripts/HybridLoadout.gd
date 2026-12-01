@@ -57,8 +57,8 @@ const ICONS := {
 	7: preload("res://assets/r8_modular/weapons/secundarias/pistola.png"),
 }
 const DATA := {
-	PRIMARY: {"id": 0, "title": "RIFLE", "capacity": 6, "reserve": 18, "reload": 0.85, "cadence": 0.38, "damage": 0.6},
-	SECONDARY: {"id": 7, "title": "PISTOLA", "capacity": 8, "reserve": 24, "reload": 0.70, "cadence": 0.29, "damage": 0.4},
+	PRIMARY: {"id": 0, "title": "RIFLE", "capacity": 6, "reserve": 18, "reload": 0.85, "cadence": 0.38, "damage": 0.6, "speed": 680.0, "flight": 0.55},
+	SECONDARY: {"id": 7, "title": "PISTOLA", "capacity": 8, "reserve": 24, "reload": 0.70, "cadence": 0.29, "damage": 0.4, "speed": 560.0, "flight": 0.39},
 }
 var blade := KNIFE
 var principal := 0

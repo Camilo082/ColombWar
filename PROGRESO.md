@@ -835,3 +835,9 @@ La rama `R11-remodelacion-integral` parte de `R10-CIERRE`. ColombWar tiene nombr
 La entrada de misión se presenta sobre su ilustración original. El HUD de campaña utiliza una hilera inferior de tarjetas para tres y cuatro jugadores, muestra vida, energía, granadas, arma, munición y estado de habilidad, y conserva el espacio de juego en el modo individual. Las capturas de Godot están en `Evidencia_R111_Interfaz`.
 
 Pasaron las pruebas de presentación para uno a cuatro jugadores, navegación, pausa y derrota, selección de personajes, interfaz LAN, resultados de versus y compras y equipamiento con un perfil limpio. Se revisaron capturas de Godot de la configuración de partida y pantalla, dificultad, audio, torneo, mapa, créditos, armería, mercado y victoria de campaña. El icono se comprobó desde el ejecutable Windows x64.
+
+## R11.2 · Armamento
+
+El catálogo híbrido define las velocidades y tiempos de vuelo del rifle y la pistola básicos con los valores que ya usaban los disparos. La armería muestra alcance estimado, daño base, cargador, reserva, cadencia, recarga, precio y efectos especiales a partir del mismo catálogo. El destello adicional sigue el color del arma. La prueba de mercado carga su propio guardado antes de comprar para que el resultado sea independiente del perfil abierto.
+
+Pasaron las pruebas de campaña, combate aéreo, versus y mercado. En el rifle modular, el disparo vertical y diagonal todavía usa el origen auxiliar de la trayectoria porque esas posturas no están resueltas en el arte aprobado. Queda la revisión visual de agarre y alineación por protagonista y arma.

@@ -1447,6 +1447,7 @@ func _try_hybrid_fire() -> void:
 	var body_origin := global_position + Vector2(0, -8)
 	if direction.y != 0 and not (bridge and bridge.using_modular_pose() and hybrid.mode == HybridLoadout.SECONDARY):
 		origin = body_origin + direction * 21.0
+	var muzzle_color: Color = data.get("ink", Color("#ffd099") if data.id == 1 else Color("#efcf95"))
 	var volley: Dictionary = {}
 	for radians: float in data.get("spread", [0.0]):
 		var shot := PROJECTILE_SCENE.instantiate() as Projectile
@@ -1465,11 +1466,11 @@ func _try_hybrid_fire() -> void:
 		shot.plasma_impact = data.get("plasma", false)
 		shot.explosive_radius = data.get("explosive", 0.0)
 		shot.volley = volley
-		shot.weapon_ink = data.get("ink", Color("#ffd099") if data.id == 1 else Color("#efcf95"))
+		shot.weapon_ink = muzzle_color
 		if data.id == WeaponCatalog.TRICOLOR:
 			shot.weapon_ink = Color("#ffe185") if radians < 0.0 else (Color("#79baff") if radians == 0.0 else Color("#ff6a5b"))
-		shot.speed = data.get("speed", 680.0 if hybrid.mode == HybridLoadout.PRIMARY else 560.0)
-		shot.time_left = data.get("flight", 0.55 if hybrid.mode == HybridLoadout.PRIMARY else 0.39)
+		shot.speed = data.speed
+		shot.time_left = data.flight
 		for member in get_tree().get_nodes_in_group(&"crew"):
 			if not duel or member == self or member.duel_team == duel_team:
 				shot.excluded.append(member.get_rid())
@@ -1477,7 +1478,7 @@ func _try_hybrid_fire() -> void:
 		shot.global_position = origin
 	var extra_flash: bool = direction.y != 0 or clip in [&"p_air_rise", &"p_air_fall"] or data.has("art") or (bridge and bridge.using_modular_pose())
 	if extra_flash and not (bridge and bridge.using_composite_pose()):
-		CombatEffect.burst(get_parent(), origin, Color("#efcf95"), 7 if data.id == 1 else 4, 12.0)
+		CombatEffect.burst(get_parent(), origin, muzzle_color, 7 if data.id == 1 else 4, 12.0)
 	shots_fired += 1
 	Sound.play(WeaponCatalog.ENTRIES[int(data["id"])].shot_cue)
 

@@ -476,8 +476,28 @@ func _weapon_stats(index: int) -> String:
 	var slot := Kit.slot_for_catalog(index)
 	if slot != Kit.HANDS:
 		var data: Dictionary = Kit.catalog_spec(index)
-		var impact := "Explosión" if data.has("explosive") else ("Ralentiza %.0f s" % data.slow if data.has("slow") else "Daño %.1f" % data.damage)
-		return "%d cargador · %d reserva\n%.2f s recarga · %.2f s cadencia\n%s · %d créditos" % [data.capacity, data.reserve, data.reload, data.cadence, impact, WeaponCatalog.PRICES.get(index, 0)]
+		var reach := roundi(float(data.speed) * float(data.flight))
+		var traits: PackedStringArray = []
+		var spread: Array = data.get("spread", [0.0])
+		if spread.size() > 1:
+			traits.append("%d proyectiles" % spread.size())
+		if data.has("explosive"):
+			traits.append("Explosión de %.0f px" % data.explosive)
+		if data.has("slow"):
+			traits.append("Ralentiza %.0f s" % data.slow)
+		if data.has("pierce"):
+			traits.append("Perfora")
+		if data.has("chain"):
+			traits.append("Descarga en cadena")
+		var lines := PackedStringArray([
+			"Daño %.2f · Alcance %d px" % [data.damage, reach],
+			"Cargador %d · Reserva %d" % [data.capacity, data.reserve],
+			"Recarga %.2f s · Cadencia %.2f s" % [data.reload, data.cadence],
+			"%d créditos" % WeaponCatalog.PRICES.get(index, 0),
+		])
+		if not traits.is_empty():
+			lines.insert(3, " · ".join(traits))
+		return "\n".join(lines)
 	return "%s\n%s · %s" % [WeaponCatalog.DETAILS[index], cadence, ammunition]
 
 

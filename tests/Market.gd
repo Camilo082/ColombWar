@@ -14,8 +14,9 @@ func _check(condition: bool, label: String) -> void:
 
 func _run() -> void:
 	var original_path := Campaign.save_path
-	var test_path := "res://.prototype-verification/mercado-prueba-%s.cfg" % OS.get_process_id()
+	var test_path := "user://mercado-prueba-%s.cfg" % OS.get_process_id()
 	Campaign.save_path = test_path
+	Campaign.load_progress()
 	Campaign.total_points = 40000
 	Campaign.spent = 0
 	Campaign.inventory = {"life": 9}
@@ -33,6 +34,12 @@ func _run() -> void:
 	if failures == 0:
 		await _exercise(market)
 		market._show_page("Armas")
+		_check(market._weapon_stats(0).contains("Alcance 374 px")
+			and market._weapon_stats(7).contains("Alcance 218 px"),
+			"La ficha compara el alcance del rifle y la pistola")
+		var cryo: String = market._weapon_stats(12)
+		_check(cryo.contains("Daño 0.40") and cryo.contains("Ralentiza 2 s"),
+			"El efecto especial conserva visible el daño base")
 		var all_count: int = market.weapon_cards.size()
 		await _capture("armeria-r8")
 		market.arsenal_filter.pressed.emit()
@@ -113,7 +120,7 @@ func _exercise(market) -> void:
 	var saved := ConfigFile.new()
 	_check(saved.load(Campaign.save_path) == OK and saved.get_value("market", "spent", 0) == 75, "Compra persistida en archivo aislado")
 	await _capture("mercado-ux")
-	await get_tree().create_timer(0.49).timeout
+	market.purchase_at = -500
 	Campaign.spent = 400
 	market._show_page("Mercado")
 	_check(market.buy_buttons["ammo"].disabled, "Bloquea compra sin saldo")
