@@ -22,7 +22,8 @@ func _on_body_entered(body: Node2D) -> void:
 	if player == null or player.health <= 0 or collected:
 		return
 
-	var added := player.grant_campaign_ammo(rounds) if refill_campaign_loadout and player.hybrid_combat() else player.grant_special_ammo(rounds, weapon)
+	var uses_reserves := player.campaign_hybrid or (refill_campaign_loadout and player.hybrid_combat())
+	var added := player.grant_campaign_ammo(rounds) if uses_reserves else player.grant_special_ammo(rounds, weapon)
 	if added == 0:
 		return
 

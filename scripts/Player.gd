@@ -495,8 +495,15 @@ func _try_drop_floor() -> bool:
 	var down := PhysicsRayQueryParameters2D.create(global_position, global_position + Vector2(0, 32), 1, [get_rid()])
 	var floor_hit := get_world_2d().direct_space_state.intersect_ray(down)
 	var floor_body := floor_hit.get("collider") as PhysicsBody2D
-	if floor_body == null or not floor_body.has_meta(&"drop_through"):
+	if floor_body == null:
 		return false
+	if not floor_body.has_meta(&"drop_through"):
+		if not campaign_hybrid:
+			return false
+		var owner_id := floor_body.shape_find_owner(floor_hit.shape)
+		var floor_shape := floor_body.shape_owner_get_owner(owner_id) as CollisionShape2D
+		if floor_shape == null or not floor_shape.one_way_collision:
+			return false
 	_clear_drop_floor()
 	ignored_drop_floor = floor_body
 	add_collision_exception_with(floor_body)
@@ -1321,7 +1328,8 @@ func _tick_duel_combat(delta: float) -> void:
 		duel_combo_display = 0
 	duel_stun_left = maxf(0.0, duel_stun_left - delta)
 	guard_left = maxf(0.0, guard_left - delta)
-	var wants_guard := is_on_floor() and hybrid.reload_left <= 0.0 and hybrid_shot_left <= 0.0 and duel_attack_left <= 0.0 and duel_stun_left <= 0.0 and maneuver_left <= 0.0 and (controls.pressed(&"grenade") or (controls.aim > 0.5 and controls.pressed(&"slide")))
+	var guard_button := controls.pressed(&"grenade") and (duel or grenades == 0)
+	var wants_guard := is_on_floor() and hybrid.reload_left <= 0.0 and hybrid_shot_left <= 0.0 and duel_attack_left <= 0.0 and duel_stun_left <= 0.0 and maneuver_left <= 0.0 and (guard_button or (controls.aim > 0.5 and controls.pressed(&"slide")))
 	if wants_guard and not guarding and combat_energy > 0.28:
 		guard_left = 0.14
 	guarding = wants_guard and (combat_energy > 0.28 or (guarding and combat_energy > 0.0))
@@ -1356,6 +1364,10 @@ func _tick_duel_attack(delta: float) -> void:
 	if sprite.animation == &"hurt" and sprite.is_playing():
 		sprite.stop()
 	if _priority_pose():
+		return
+	if campaign_hybrid and grenades > 0 and controls.just_pressed(&"grenade"):
+		_throw_grenade()
+		_play_action(&"throw")
 		return
 	if controls.just_pressed(&"ability"):
 		duel_buffer_left = 0.0
