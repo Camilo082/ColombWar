@@ -86,6 +86,9 @@ size = Vector2(56, 44)
 script = ExtResource("state")
 level_number = 2
 checkpoint_layout = "recuperacion-r8"
+legacy_checkpoints = Dictionary[String, String]({
+"Checkpoint/SpawnPoint": "Checkpoint/SpawnPoint"
+})
 finish_enemy_path = NodePath("Boss")
 mission_text = "Cruza la estación y los talleres"
 arena_entry_x = 21200.0
