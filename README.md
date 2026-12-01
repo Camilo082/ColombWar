@@ -2,6 +2,8 @@
 
 Campaña run and gun en pixel art y modo versus centrado en combate cuerpo a cuerpo, con cooperativo y partidas locales de dos a cuatro jugadores.
 
+La candidata `v0.2.0-rc1` está preparada para Windows x64. Extrae el ZIP completo y abre `ColombWar.exe` junto a `ColombWar.pck`. Consulta los [controles de la versión candidata](CONTROLES.md) y sus [novedades](NOVEDADES.md).
+
 ## Elenco oficial
 
 Abelardo, Petro, Uribe, Duque y Cepeda son los cinco personajes jugables. Las partidas anteriores conservan sus identificadores de personaje. Una partida guardada con el personaje retirado carga a Abelardo y conserva su progreso.

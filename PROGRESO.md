@@ -849,3 +849,7 @@ Los golpes con contacto tienen una señal distinta de los fallidos y las habilid
 ## R11.4 y R11.5 · Progresión y multijugador
 
 Pasaron la transición automatizada de los siete niveles en cooperativo y el flujo de selección de arena, rondas y revancha local. La prueba LAN ahora deja que el invitado reciba el estado del rifle antes de cambiar las tres ranuras y contempla la salida del anfitrión. En dos procesos por modo pasaron la sincronización de munición, arsenal y movimiento para cooperativo y versus, incluida la siguiente ronda de versus.
+
+## R12 · ColombWar v0.2.0-rc1
+
+La candidata para Windows x64 arranca con el PCK separado. Desde el PCK se comprobaron los siete niveles con sus jefes activos, las tres arenas con dos a cuatro participantes y la interfaz de campaña. El ZIP de Windows contiene el ejecutable y el PCK verificados. La entrega local está en `D:/ColombWar-v0.2.0-rc1`.
