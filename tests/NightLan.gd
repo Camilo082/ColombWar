@@ -54,6 +54,8 @@ func run() -> void:
 		var synced := false
 		for tick in 120:
 			await tree.physics_frame
+			if not is_instance_valid(first):
+				break
 			if first.hybrid.mode == 1 and first.hybrid.magazines[1] == 4 and (versus or first.campaign_hybrid):
 				synced = true
 				break
@@ -62,6 +64,9 @@ func run() -> void:
 			tree.quit(1)
 			return
 		print("R8_LAN_EQUIPO_OK ", "host" if server else "client")
+		if server and "arsenal" in OS.get_cmdline_user_args():
+			# Leave the rifle state visible on the wire before changing all three slots.
+			await tree.create_timer(0.85).timeout
 	if "arsenal" in OS.get_cmdline_user_args():
 		var first = stage.crew[0]
 		if server:
@@ -73,6 +78,8 @@ func run() -> void:
 		var synced_arsenal := false
 		for tick in 150:
 			await tree.physics_frame
+			if not is_instance_valid(first):
+				break
 			if first.hybrid.principal == 15 and first.hybrid.secondary == 13 and first.hybrid.blade == "sable" and first.hybrid.mode == 3 and first.hybrid.magazines[1] == 2:
 				synced_arsenal = true
 				break
@@ -129,6 +136,6 @@ func run() -> void:
 				break
 			await tree.physics_frame
 		moved = is_instance_valid(LanSession.stage) and LanSession.stage != stage and Campaign.duel_round_wins[0] == 1
-	await tree.create_timer(2.5 if server else 0.1).timeout
+	await tree.create_timer(7.0 if server else 0.1).timeout
 	print("LAN_NOCTURNO ", 0 if moved else 1, " ", "host" if server else "client")
 	tree.quit(int(not moved))

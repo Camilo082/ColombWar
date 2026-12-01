@@ -845,3 +845,7 @@ Pasaron las pruebas de campaña, combate aéreo, versus y mercado. En el rifle m
 ## R11.3 · Sonido de combate
 
 Los golpes con contacto tienen una señal distinta de los fallidos y las habilidades de los cinco protagonistas usan sonidos propios a partir de los recursos existentes. El limitador maestro se comprobó en Godot con una mezcla de estrés de ocho voces. El pico pasó de +6,54 dB a −2,10 dB en esa ejecución, con techo de −1 dB. La prueba de equilibrio de versus pasó sin fallos.
+
+## R11.4 y R11.5 · Progresión y multijugador
+
+Pasaron la transición automatizada de los siete niveles en cooperativo y el flujo de selección de arena, rondas y revancha local. La prueba LAN ahora deja que el invitado reciba el estado del rifle antes de cambiar las tres ranuras y contempla la salida del anfitrión. En dos procesos por modo pasaron la sincronización de munición, arsenal y movimiento para cooperativo y versus, incluida la siguiente ronda de versus.
