@@ -1,0 +1,9 @@
+[gd_resource type="AudioBusLayout" format=3 uid="uid://d1po1stusk4v3"]
+
+[sub_resource type="AudioEffectHardLimiter" id="MasterLimiter"]
+resource_name = "Límite de picos"
+ceiling_db = -1.0
+
+[resource]
+bus/0/effect/0/effect = SubResource("MasterLimiter")
+bus/0/effect/0/enabled = true

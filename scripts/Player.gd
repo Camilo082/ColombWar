@@ -19,6 +19,7 @@ const Roster = preload("res://scripts/Roster.gd")
 const PlayerControls = preload("res://scripts/PlayerControls.gd")
 const CombatArea = preload("res://scripts/CombatArea.gd")
 const CombatEffect = preload("res://scripts/CombatEffect.gd")
+const ABILITY_CUES := {0: &"firmes", 1: &"petro", 2: &"uribe", 4: &"duque", 5: &"cepeda"}
 const PROJECTILE_SCENE: PackedScene = preload("res://scenes/Projectile.tscn")
 const GRENADE_SCENE: PackedScene = preload("res://scenes/Grenade.tscn")
 const MAX_GRENADES: int = 6
@@ -1591,8 +1592,10 @@ func _resolve_duel_strike() -> void:
 		duel_hit_pause = 0.025 if kind == 1 else 0.045
 	CombatEffect.burst(get_parent(), at, profile.accent if kind != 1 else Color("#fff2cd"), 10 if landed else 3, 28.0 if kind != 1 else 16.0, landed)
 	var cue: StringName = &"heavy_melee" if kind != 1 else &"melee"
-	if hybrid.mode != HybridLoadout.HANDS and hybrid.blade != HybridLoadout.KNIFE:
-		cue = &"blade_impact" if hybrid.blade in ["garrote", "baston", "hacha_madera", "hacha_roja", "martillo", "mangual"] else &"blade_cut"
+	if landed:
+		cue = &"heavy_contact" if kind != 1 else &"melee_contact"
+		if hybrid.mode != HybridLoadout.HANDS and hybrid.blade != HybridLoadout.KNIFE:
+			cue = &"blade_impact" if hybrid.blade in ["garrote", "baston", "hacha_madera", "hacha_roja", "martillo", "mangual"] else &"blade_cut"
 	Sound.play(cue)
 
 
@@ -1638,7 +1641,7 @@ func _activate_secondary_power() -> void:
 		2:
 			energy_counter_left = 0.42
 			CombatEffect.burst(get_parent(), global_position + Vector2(18 * facing, -8), Color("#ffdb7c"), 9, 24.0)
-	Sound.play(&"ability")
+	Sound.play(ABILITY_CUES.get(profile_index, &"ability"))
 
 func activate_ability() -> void:
 	if ability_left > 0.0 or health <= 0:
@@ -1652,11 +1655,11 @@ func activate_ability() -> void:
 		_play_action(&"special")
 		_update_firmes_visual()
 		CombatEffect.burst(get_parent(), global_position, Color("#ffd16e"), 10, 29.0)
-		Sound.play(&"ability")
+		Sound.play(&"firmes")
 		return
 	ability_left = profile.cooldown
 	CombatEffect.burst(get_parent(), global_position, profile.accent, 8, 23.0)
-	Sound.play(profile.visual_theme if profile.visual_theme in [&"petro", &"uribe"] else &"ability")
+	Sound.play(ABILITY_CUES.get(profile_index, &"ability"))
 	match profile.ability:
 		0:
 			if duel:
@@ -1714,7 +1717,8 @@ func _activate_ultimate() -> bool:
 		bastion_center = global_position
 		CharacterSpecialAdapterScript.wave_at(self, bastion_center, 125.0, 1.25, true)
 	_play_action(&"ultimate" if sprite.sprite_frames.has_animation(&"ultimate") else &"special")
-	Sound.play({4: &"ultimate_duque", 5: &"ultimate_cepeda"}.get(profile_index, &"ability"))
+	var signature: StringName = ABILITY_CUES.get(profile_index, &"ability")
+	Sound.play({4: &"ultimate_duque", 5: &"ultimate_cepeda"}.get(profile_index, signature))
 	return true
 
 

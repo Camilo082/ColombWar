@@ -841,3 +841,7 @@ Pasaron las pruebas de presentación para uno a cuatro jugadores, navegación, p
 El catálogo híbrido define las velocidades y tiempos de vuelo del rifle y la pistola básicos con los valores que ya usaban los disparos. La armería muestra alcance estimado, daño base, cargador, reserva, cadencia, recarga, precio y efectos especiales a partir del mismo catálogo. El destello adicional sigue el color del arma. La prueba de mercado carga su propio guardado antes de comprar para que el resultado sea independiente del perfil abierto.
 
 Pasaron las pruebas de campaña, combate aéreo, versus y mercado. En el rifle modular, el disparo vertical y diagonal todavía usa el origen auxiliar de la trayectoria porque esas posturas no están resueltas en el arte aprobado. Queda la revisión visual de agarre y alineación por protagonista y arma.
+
+## R11.3 · Sonido de combate
+
+Los golpes con contacto tienen una señal distinta de los fallidos y las habilidades de los cinco protagonistas usan sonidos propios a partir de los recursos existentes. El limitador maestro se comprobó en Godot con una mezcla de estrés de ocho voces. El pico pasó de +6,54 dB a −2,10 dB en esa ejecución, con techo de −1 dB. La prueba de equilibrio de versus pasó sin fallos.
