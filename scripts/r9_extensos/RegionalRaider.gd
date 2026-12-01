@@ -4,7 +4,10 @@ extends "res://scripts/ShooterEnemy.gd"
 
 
 func _ready() -> void:
-	visual_sheet = load("res://assets/enemy/r9_originales/ruta_%d.png" % role) as Texture2D
+	if role == 0:
+		visual_frames = load("res://assets/enemy/r10/RondadorFrames.tres") as SpriteFrames
+	else:
+		visual_sheet = load("res://assets/enemy/r9_originales/ruta_%d.png" % role) as Texture2D
 	detection_range = [324.0, 360.0, 368.0, 278.0][role]
 	patrol_speed = [101.0, 115.0, 85.0, 80.0][role]
 	hit_points = [2, 3, 2, 4][role]

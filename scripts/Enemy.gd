@@ -28,6 +28,7 @@ var attack_spacing := 0.15
 @export var charge_attack: bool = false
 @export var hit_points: int = 1
 @export var visual_sheet: Texture2D
+@export var visual_frames: SpriteFrames
 @export_range(0.1, 1.0, 0.01) var melee_windup := 0.24
 @export_range(0.2, 2.0, 0.05) var melee_recovery := 0.65
 
@@ -73,7 +74,9 @@ func _ready() -> void:
 		circle = circle.duplicate() as CircleShape2D
 		circle.radius = detection_range
 		sensor.shape = circle
-	if visual_sheet != null:
+	if visual_frames != null:
+		sprite.texture = _dedicated_pose(&"patrol", 0)
+	elif visual_sheet != null:
 		for index in range(4):
 			var frame := AtlasTexture.new()
 			frame.atlas = visual_sheet
@@ -121,9 +124,13 @@ func _process(delta: float) -> void:
 		sprite.self_modulate = Color(1.65, 1.45, 1.24)
 		clip = &"hurt"
 		frame = 0 if visual_hit_time > 0.07 else 1
-	var texture := POSES.get_frame_texture(clip, frame)
-	if not alternate_poses.is_empty():
+	var texture: Texture2D
+	if visual_frames != null:
+		texture = _dedicated_pose(clip, frame)
+	elif not alternate_poses.is_empty():
 		texture = alternate_poses[3 if clip == &"attack" else frame]
+	else:
+		texture = POSES.get_frame_texture(clip, frame)
 	if sprite.texture != texture:
 		sprite.texture = texture
 	if settle_on_terrain:
@@ -131,6 +138,16 @@ func _process(delta: float) -> void:
 			var bounds := texture.get_image().get_used_rect()
 			foot_pixels[texture] = float(bounds.end.y) - texture.get_height() * 0.5
 		sprite.position.y = _foot_offset() - float(foot_pixels[texture]) * sprite.scale.y
+
+
+func _dedicated_pose(clip: StringName, frame: int) -> Texture2D:
+	if visual_frames.has_animation(clip):
+		var count := visual_frames.get_frame_count(clip)
+		if count > 0:
+			var texture := visual_frames.get_frame_texture(clip, mini(frame, count - 1))
+			if texture != null:
+				return texture
+	return POSES.get_frame_texture(clip, frame)
 
 
 func show_attack() -> void:
