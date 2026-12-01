@@ -91,9 +91,9 @@ func run() -> void:
 			check(a.energy_counter_left > 0.0, "Uribe prepara el contraataque")
 			a.facing = 1.0
 			b.global_position.x = a.global_position.x + 32
-			var old_fifths: float = b.partial_damage_fifths
+			var before: float = b.health * 5.0 - b.partial_damage_fifths
 			b.damage_cooldown = 0
-			check(not a.apply_rival_hit(b.player_slot, 1, true) and a.energy_counter_left == 0.0 and b.partial_damage_fifths > old_fifths, "El contraataque de Uribe consume su ventana y responde al golpe frontal")
+			check(not a.apply_rival_hit(b.player_slot, 1, true) and a.energy_counter_left == 0.0 and b.health * 5.0 - b.partial_damage_fifths < before, "El contraataque de Uribe consume su ventana y responde al golpe frontal")
 		if id == 5:
 			check(a.resonance_pulses > 0 and a.resonance_center != a.global_position, "Cepeda deja una zona de ralentización")
 		await create_timer(1.0).timeout
