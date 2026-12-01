@@ -84,6 +84,7 @@ func _enter() -> void:
 	camera.limit_right = roundi(global_position.x) + 1200
 	camera._snap_to_target()
 	camera.force_update_scroll()
+	stage.get_node("CheckpointArena").activate(stage.player)
 	$GateLeft/CollisionShape2D.set_deferred("disabled",false)
 	Sound.play(&"duel_ready")
 
@@ -96,7 +97,6 @@ func _finish_intro() -> void:
 	intro_left = 0.0
 	combat_ready = true
 	Campaign.plaza_intro_seen = true
-	stage.get_node("CheckpointArena").activate(stage.player)
 	if is_instance_valid(overlay):
 		overlay.queue_free()
 	stage.save_checkpoint()
