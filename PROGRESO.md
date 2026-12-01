@@ -853,3 +853,7 @@ Pasaron la transición automatizada de los siete niveles en cooperativo y el flu
 ## R12 · ColombWar v0.2.0-rc1
 
 La candidata para Windows x64 arranca con el PCK separado. Desde el PCK se comprobaron los siete niveles con sus jefes activos, las tres arenas con dos a cuatro participantes y la interfaz de campaña. El ZIP de Windows contiene el ejecutable y el PCK verificados. La entrega local está en `D:/ColombWar-v0.2.0-rc1`.
+
+## R12 · ColombWar v0.2.0-rc2
+
+El joystick táctil usa ocho sectores y libera las acciones al pausar. El rifle de Abelardo conserva el agarre modular en el disparo aéreo con un cuadro contiguo de su atlas. La sesión gráfica con cuatro CPU registró 50,9–57,2 FPS durante 120 segundos. El informe de entrega registra el alcance de las pruebas y los pendientes de campaña, agarres direccionales y dispositivos físicos.

@@ -7,12 +7,24 @@
 | Disparar o golpe ligero | J | I | X |
 | Golpe cercano o fuerte | L | H | B |
 | Habilidad | K | O | Y |
-| Guardia en versus | G | M | LB |
+| Granada en campaña o guardia en versus | G | M | LB |
 | Cambiar ranura | Q | Y | RB |
 | Deslizarse | C | Coma | Pulsar palanca izquierda |
 | Esquivar | Shift | Punto | Pulsar palanca derecha |
 
 - Mantén abajo y pulsa el cambio de ranura para recargar.
-- Usa **Esc** o **P** para pausar. Consulta **Opciones → Controles** para cambiar teclas.
+- Usa **Esc**, **P** o **Start** para pausar una partida local. En los menús, usa la cruceta para recorrer opciones, **A** para confirmar y **B** para volver donde esté disponible. Consulta **Opciones → Controles** para cambiar las teclas de J1.
+- Combina arriba o abajo con izquierda o derecha para disparar en diagonal. Suelta la dirección horizontal para disparar en vertical.
 - En versus, combina arriba con golpe fuerte para lanzar al rival, o encadena golpes ligeros a distancia corta.
 - Configura el número de jugadores en **Versus**. Los jugadores 3 y 4 pueden usar mando o CPU según el modo.
+
+## Android
+
+- Usa el joystick izquierdo para moverte y apuntar. Inclínalo hacia una esquina para apuntar en diagonal. Con el pulgar derecho, mantén pulsado el botón de disparo o toca el de salto para disparar y saltar según el arma equipada.
+- En campaña, **DISP** dispara, **GOLPE** ataca de cerca, **HAB** activa la habilidad, **ESQ** esquiva, **DEF** se desliza, **GRAN** lanza la granada y **ARMA** cambia de ranura. Para recargar, mantén el joystick abajo y pulsa **ARMA**.
+- En versus, **ATQ** dispara con un arma o hace el golpe ligero con los puños, **CER** ataca de cerca, **DESL** se desliza y **DEF** activa la guardia. El botón de pausa se muestra como **SALIR** durante una sesión LAN.
+
+## Partidas locales y LAN
+
+- En **Jugar**, elige campaña o versus. Configura los participantes antes de escoger personajes. En versus también puedes elegir entrenamiento, la modalidad contra CPU o el torneo.
+- En LAN, crea la sala en un equipo y usa su dirección IP y puerto para entrar desde el otro. Cada participante elige personaje y marca que está listo. El anfitrión inicia la partida.

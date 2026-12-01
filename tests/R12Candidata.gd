@@ -5,12 +5,12 @@ func _initialize() -> void:
 
 func run() -> void:
 	var failures := 0
-	if ProjectSettings.get_setting("application/config/version") != "0.2.0-rc1":
+	if ProjectSettings.get_setting("application/config/version") != "0.2.0-rc2":
 		failures += 1
 	if not AudioServer.get_bus_effect(0, 0) is AudioEffectHardLimiter:
 		failures += 1
 	var campaign := root.get_node("Campaign")
-	campaign.save_path = "user://rc1-pack-%d.cfg" % OS.get_process_id()
+	campaign.save_path = "user://rc2-pack-%d.cfg" % OS.get_process_id()
 	for level in range(1, 8):
 		campaign._load_level(level, {"crew": [{"profile": 1}]})
 		await scene_changed
@@ -18,7 +18,7 @@ func run() -> void:
 		var stage := current_scene
 		var boss: Node = stage.get_node_or_null("GateGuard") if level == 1 else stage.finish_enemy
 		var ok: bool = stage.level_number == level and stage.crew.size() == 1 and is_instance_valid(boss) and boss.hit_points > 0
-		print("RC1 PCK nivel %d %s" % [level, "OK" if ok else "FAIL"])
+		print("RC2 PCK nivel %d %s" % [level, "OK" if ok else "FAIL"])
 		failures += int(not ok)
 	for arena_id in range(3):
 		var choices: Array[int] = [1, 2]
@@ -40,7 +40,7 @@ func run() -> void:
 			ok = ok and fighters[one].profile_index == choices[one]
 			for other in range(one + 1, fighters.size()):
 				ok = ok and fighters[one].position.distance_to(fighters[other].position) >= 35.0
-		print("RC1 PCK arena %d / %d jugadores / %s" % [arena_id + 1, choices.size(), "OK" if ok else "FAIL"])
+		print("RC2 PCK arena %d / %d jugadores / %s" % [arena_id + 1, choices.size(), "OK" if ok else "FAIL"])
 		failures += int(not ok)
-	print("RC1_PCK_FAILS ", failures)
+	print("RC2_PCK_FAILS ", failures)
 	quit(int(failures != 0))
