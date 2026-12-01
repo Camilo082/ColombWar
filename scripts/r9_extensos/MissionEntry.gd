@@ -2,6 +2,7 @@ extends CanvasLayer
 
 const Regions = preload("res://scripts/r9_extensos/Regions.gd")
 const DisplayFont := preload("res://assets/ui/menu/fuente_arcade.ttf")
+const Style := preload("res://scripts/ArcadeMenuStyle.gd")
 const BACKDROPS := [
 	"congreso_art/portico/portada.png",
 	"plaza_estacion_v1/10-2-cielo.png",
@@ -45,12 +46,21 @@ func present(level: int, resuming: bool) -> void:
 	panel.add_child(shade)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
+	var frame := PanelContainer.new()
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var plaque := Style.plaque(Color("#191620ec"), accent.darkened(0.24))
+	plaque.content_margin_left = 24.0
+	plaque.content_margin_right = 24.0
+	plaque.content_margin_top = 17.0
+	plaque.content_margin_bottom = 16.0
+	frame.add_theme_stylebox_override("panel", plaque)
+	panel.add_child(frame)
 	var copy := VBoxContainer.new()
 	copy.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	copy.add_theme_constant_override("separation", 8)
-	panel.add_child(copy)
+	frame.add_child(copy)
 	_line(copy, Regions.PLACES[index], 18, accent)
-	var title := _line(copy, Regions.TITLES[index], 47, Color("#fff8e9"))
+	var title := _line(copy, Regions.TITLES[index], 40, Color("#fff0ce"))
 	title.name = "RegionTitle"
 	title.add_theme_font_override("font", DisplayFont)
 	var rule := ColorRect.new()
@@ -64,8 +74,10 @@ func present(level: int, resuming: bool) -> void:
 	_line(copy, "Reanudando misión…" if resuming else "Preparando misión…", 14, accent)
 	var layout := func() -> void:
 		var view := get_viewport().get_visible_rect().size
-		copy.position = (view * Vector2(0.095, 0.52)).round()
-		copy.size.x = floorf(view.x * 0.82)
+		frame.position = (view * Vector2(0.075, 0.49)).round()
+		var width := floorf(view.x * 0.82)
+		frame.size.x = width
+		frame.set_deferred(&"size", Vector2(width, 0.0))
 	get_viewport().size_changed.connect(layout)
 	layout.call()
 

@@ -827,3 +827,11 @@ Se incorporaron 16 atlas independientes con 628 cuadros transparentes y se conse
 La advertencia de cierre de Movie Maker se reprodujo con `metal_1.wav` y su instancia `AudioStreamPlaybackWAV`. La misma prueba sin grabación, el arranque gráfico normal y los combates de minijefes sin grabación cerraron sin el aviso.
 
 Pasaron las regresiones de los siete jefes y tres minijefes. El ejecutable Windows x64 arrancó y la prueba de enemigos pasó desde su PCK. Los siete videos y sus capturas están en `Evidencia_R105_Regionales`.
+
+## R11.1 · Identidad e interfaces
+
+La rama `R11-remodelacion-integral` parte de `R10-CIERRE`. ColombWar tiene nombre e icono propios en Windows. La ruta de partidas de Windows se conserva. La portada usa los marcos ornamentados con estados de ratón y mando, conserva la plaza y sus mascotas y comparte el tema con los selectores y pantallas de partida.
+
+La entrada de misión se presenta sobre su ilustración original. El HUD de campaña utiliza una hilera inferior de tarjetas para tres y cuatro jugadores, muestra vida, energía, granadas, arma, munición y estado de habilidad, y conserva el espacio de juego en el modo individual. Las capturas de Godot están en `Evidencia_R111_Interfaz`.
+
+Pasaron las pruebas de presentación para uno a cuatro jugadores, navegación, pausa y derrota, selección de personajes, interfaz LAN, resultados de versus y compras y equipamiento con un perfil limpio. Se revisaron capturas de Godot de la configuración de partida y pantalla, dificultad, audio, torneo, mapa, créditos, armería, mercado y victoria de campaña. El icono se comprobó desde el ejecutable Windows x64.

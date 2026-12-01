@@ -1,4 +1,4 @@
-# Videojuego Colombia
+# ColombWar
 
 Campaña run and gun en pixel art y modo versus centrado en combate cuerpo a cuerpo, con cooperativo y partidas locales de dos a cuatro jugadores.
 
@@ -8,7 +8,7 @@ Abelardo, Petro, Uribe, Duque y Cepeda son los cinco personajes jugables. Las pa
 
 ## Versión R8 estable
 
-La etiqueta local `R8-estable` identifica el cierre de R8. El proyecto se abre desde `project.godot` con el contenido versionado. Para jugar en Windows, extrae el ZIP y abre `Colombia.exe` en la misma carpeta que `Colombia.pck`. Las plantillas de exportación se instalan en Godot. Los paquetes de trabajo, las compilaciones y las cachés se mantienen fuera de Git. Las limitaciones y próximas tareas están en [PENDIENTES_POST_R8.md](PENDIENTES_POST_R8.md).
+La etiqueta local `R8-estable` identifica el cierre de R8. El proyecto se abre desde `project.godot` con el contenido versionado. Para jugar en Windows, extrae el ZIP y abre `ColombWar.exe` en la misma carpeta que `ColombWar.pck`. Las plantillas de exportación se instalan en Godot. Los paquetes de trabajo, las compilaciones y las cachés se mantienen fuera de Git. Las limitaciones y próximas tareas están en [PENDIENTES_POST_R8.md](PENDIENTES_POST_R8.md).
 
 ## Abrir el proyecto
 

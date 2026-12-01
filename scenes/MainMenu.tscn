@@ -403,7 +403,7 @@ horizontal_alignment = 1
 [node name="Detail" type="Label" parent="Center/Credits"]
 layout_mode = 2
 horizontal_alignment = 1
-text = "VIDEOJUEGO COLOMBIA\nObra de ficción y parodia política.\nLos diálogos y las habilidades son inventados."
+text = "ColombWar\nObra de ficción y parodia política.\nLos diálogos y las habilidades son inventados."
 
 [node name="Back" type="Button" parent="Center/Credits"]
 custom_minimum_size = Vector2(0, 42)

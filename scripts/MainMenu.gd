@@ -106,27 +106,30 @@ func _build_competitive_home() -> void:
 	$Backdrop.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	$Backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	$Backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	$Shade.color = Color(0.055, 0.035, 0.025, 0.48)
+	$Shade.color = Color(0.055, 0.035, 0.025, 0.60)
 	main_buttons.custom_minimum_size.x = 310
 	main_buttons.add_theme_constant_override("separation", 7)
 	for button in main_buttons.get_children():
 		if button is Button:
 			button.custom_minimum_size.y = 48
+			button.theme_type_variation = &"HomeArcadeButton"
 	# El título ocupa el espacio libre sobre la botonera, no sustituye el fondo.
 	var masthead := Label.new()
 	masthead.name = "RetroTitle"
-	masthead.text = "VIDEOJUEGO COLOMBIA"
+	masthead.text = "ColombWar"
 	masthead.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	masthead.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	masthead.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	masthead.add_theme_font_size_override("font_size", 28)
-	masthead.add_theme_color_override("font_color", Color("#512d23"))
-	masthead.add_theme_color_override("font_outline_color", Color("#f7e5bf"))
-	masthead.add_theme_constant_override("outline_size", 4)
+	masthead.add_theme_font_size_override("font_size", 44)
+	masthead.add_theme_color_override("font_color", Color("#ffe1a2"))
+	masthead.add_theme_color_override("font_outline_color", Color("#38212a"))
+	masthead.add_theme_constant_override("outline_size", 9)
+	masthead.add_theme_color_override("font_shadow_color", Color("#221725"))
+	masthead.add_theme_constant_override("shadow_offset_y", 4)
 	add_child(masthead)
 	masthead.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	masthead.offset_top = 30
-	masthead.offset_bottom = 82
+	masthead.offset_top = 28
+	masthead.offset_bottom = 99
 	main_page.visibility_changed.connect(func() -> void:
 		$Shade.visible = not main_page.visible
 		masthead.visible = main_page.visible

@@ -15,6 +15,7 @@ const SELECTED_STYLE := &"ArcadeSelectedButton"
 	set(value):
 		symbol = value
 		if is_node_ready():
+			_apply_button_role()
 			_apply_symbol()
 @export var feedback_sound := true
 @export var confirmation_sound := true
@@ -35,6 +36,7 @@ func _ready() -> void:
 	mouse_default_cursor_shape = CURSOR_POINTING_HAND
 	text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_base_modulate = self_modulate
+	_apply_button_role()
 	_apply_symbol()
 	_update_pivot()
 	resized.connect(_update_pivot)
@@ -47,6 +49,18 @@ func _ready() -> void:
 	mouse_entered.connect(_play_selection_on_hover)
 	focus_entered.connect(_play_selection_on_focus)
 	pressed.connect(_play_confirmation)
+
+
+func _apply_button_role() -> void:
+	if toggle_mode or theme_type_variation not in [&"", &"ArcadeConfirmButton", &"ArcadeCancelButton"]:
+		return
+	match symbol:
+		Symbol.CONFIRM, Symbol.RETRY:
+			theme_type_variation = &"ArcadeConfirmButton"
+		Symbol.BACK, Symbol.CLOSE:
+			theme_type_variation = &"ArcadeCancelButton"
+		_:
+			theme_type_variation = &""
 
 
 func _apply_symbol() -> void:
