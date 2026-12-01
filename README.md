@@ -1,52 +1,55 @@
-# Videojuego Colombia
+# ColombWar
 
-Campaña run and gun en pixel art y modo versus centrado en combate cuerpo a cuerpo, con cooperativo y partidas locales de dos a cuatro jugadores.
+ColombWar es un videojuego 2D de acción con pixel art y sátira política. La campaña recorre siete escenarios inspirados en Colombia, desde el recinto legislativo y los corredores ferroviarios hasta la costa Caribe, el Eje Cafetero y los Llanos. Cada nivel combina plataformas, combate y un jefe regional.
 
-## Elenco oficial
+## Qué incluye
 
-Abelardo, Petro, Uribe, Duque y Cepeda son los cinco personajes jugables. Las partidas anteriores conservan sus identificadores de personaje. Una partida guardada con el personaje retirado carga a Abelardo y conserva su progreso.
+- Campaña individual y cooperativa local de dos a cuatro jugadores.
+- Cinco personajes jugables con habilidades propias.
+- Combate híbrido con armas de fuego y ataques cuerpo a cuerpo, armería, equipamiento y guardado de campaña.
+- Versus local en tres arenas, con CPU, entrenamiento y torneo local. El juego también incluye salas por red local (LAN).
 
-## Versión R8 estable
+## Jugar en Windows
 
-La etiqueta local `R8-estable` identifica el cierre de R8. El proyecto se abre desde `project.godot` con el contenido versionado. Para jugar en Windows, extrae el ZIP y abre `Colombia.exe` en la misma carpeta que `Colombia.pck`. Las plantillas de exportación se instalan en Godot. Los paquetes de trabajo, las compilaciones y las cachés se mantienen fuera de Git. Las limitaciones y próximas tareas están en [PENDIENTES_POST_R8.md](PENDIENTES_POST_R8.md).
+1. Descarga `ColombWar-v0.1.0-win64.zip` desde [GitHub Releases](https://github.com/Camilo082/ColombWar/releases/tag/v0.1.0).
+2. Extrae el ZIP en una carpeta con permisos de escritura.
+3. Abre `ColombWar.exe`. Conserva `ColombWar.pck` en la misma carpeta.
 
-## Abrir el proyecto
-
-1. Instala Godot 4.7.2, la versión utilizada para verificar esta entrega.
-2. Extrae el proyecto manteniendo la estructura de carpetas. En el gestor de Godot selecciona **Importar** y abre `project.godot`.
-3. Espera a que termine la importación de recursos y pulsa **F6** para ejecutar la escena abierta o **F5** para arrancar el juego desde su menú.
-4. En **Versus → Combate local**, configura jugadores, duración y victorias. Selecciona y confirma un personaje por jugador. Usa **Versus → Configuración → Elegir arena** para cambiar de escenario.
+La compilación está dirigida a Windows x64 y utiliza el renderizador Compatibility. Requiere una GPU y controladores compatibles con OpenGL 3.3 o el backend de compatibilidad de Windows. Se puede jugar con teclado o mando. Para tres o cuatro jugadores humanos locales, conecta mandos adicionales.
 
 ## Controles predeterminados
 
 | Acción | Jugador 1 | Jugador 2 sin mando | Mando |
-|---|---|---|---|
-| Mover y apuntar | A/D y W/S | Flechas | Palanca izquierda o cruceta |
+| --- | --- | --- | --- |
+| Movimiento | A / D | ← / → | Palanca izquierda o cruceta |
+| Apuntar arriba / abajo | W / S | ↑ / ↓ | Palanca izquierda o cruceta |
 | Saltar | Espacio | U | A |
-| Disparar o golpe ligero | J | I | X |
+| Disparar o ataque ligero | J | I | X |
 | Habilidad | K | O | Y |
 | Ataque cercano o fuerte | L | H | B |
-| Guardia | G | M | LB |
 | Cambiar arma | Q | Y | RB |
+| Guardia en versus | G | M | LB |
 | Deslizar | C | Coma | Pulsar palanca izquierda |
-| Esquivar | Shift | Punto | Pulsar palanca derecha |
+| Esquivar | Mayús | Punto | Pulsar palanca derecha |
 
-En versus, pulsa ligero tres veces con ritmo y a distancia corta para encadenar impactos sobre el mismo rival. Arriba + fuerte realiza un lanzador; en el aire, ligero o fuerte ejecutan un golpe aéreo. Fuerte consume energía en tierra. Mantén Guardia (G/M/LB), o abajo + deslizar. Pulsa habilidad para activar el poder propio. Arriba + habilidad activa el segundo poder. Ataque cercano + habilidad activa la definitiva con energía suficiente y la habilidad disponible. Las teclas pueden reasignarse. Pausa con Esc o P. Los jugadores 3 y 4 pueden usar mandos o CPU. Consulta **Opciones → Controles** para ver y cambiar asignaciones.
+Pulsa abajo y cambiar arma para recargar en campaña. Combina el apuntado con izquierda o derecha para disparar en diagonal. Pulsa **Esc** o **P** para pausar y abre **Opciones → Controles** para consultar o reasignar teclas.
 
-## Prueba gráfica
+## Abrir el código fuente
 
-En Windows, con el ejecutable de consola de Godot, ejecuta el script del menú desde la raíz del proyecto. Cambia los tres argumentos por `1280 720 2` y `1920 1080 4` para cubrir los demás personajes y resoluciones.
+El proyecto usa **Godot 4.7.2**, GDScript, escenas 2D y el renderizador GL Compatibility.
 
-```powershell
-godot --windowed --fixed-fps 60 --script res://tests/RevisionMenuFlow.gd -- 960 540 0
-```
+1. Clona el repositorio y entra en la carpeta del proyecto.
 
-El identificador de salida esperado es `REVISION_MENU 0`. Para exportar builds instala las plantillas correspondientes a la versión de Godot y elige una ruta de salida local.
+   ```sh
+   git clone https://github.com/Camilo082/ColombWar.git
+   cd ColombWar
+   ```
 
+2. En el gestor de proyectos de Godot, selecciona **Importar** y abre `project.godot`.
+3. Espera a que termine la importación y pulsa **F5** para abrir el menú principal.
 
+Para compilar, instala las plantillas de exportación de la misma versión de Godot y selecciona el preset **Windows** en **Proyecto → Exportar**. El ejecutable necesita el PCK generado junto a él.
 
-En **Versus → Cooperativo local**, elige entre dos y cuatro jugadores antes de continuar al selector.
+## Versión preliminar
 
-### Controles R8
-
-Cambiar arma recorre puños, arma principal, arma secundaria y arma blanca. Abajo + cambio recarga el arma actual. Campaña y cooperativo inician con el kit híbrido. Usa arriba o abajo para apuntar y combina con izquierda o derecha para las diagonales. El kit permite disparar, cambiar de arma, recargar y usar el cuchillo en el aire. La acción básica dispara o golpea según la ranura. Con un arma de fuego, el ataque cercano usa el arma blanca de la ranura. Campaña y entrenamiento reconocen el equipamiento del mercado. Versus usa el mismo equipo inicial para todos.
+La versión 0.1.0 parte de R10.3 e incluye el arte renovado de los cuatro enemigos comunes y los siete jefes principales. Consulta las [notas de la versión](https://github.com/Camilo082/ColombWar/releases/tag/v0.1.0) para descargar la compilación.
