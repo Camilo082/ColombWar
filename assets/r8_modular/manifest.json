@@ -10906,15 +10906,13 @@
         "r_air_shoot": {
           "frames": [
             "r14",
-            "r19",
+            "r14",
             "r14"
           ],
-          "missing": [
-            "r19"
-          ],
+          "missing": [],
           "fps": 14,
           "loop": false,
-          "status": "incompleta",
+          "status": "candidata_revision",
           "source": "R7"
         },
         "r_reload": {
