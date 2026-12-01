@@ -41,11 +41,12 @@ func _run() -> void:
 		_check(cryo.contains("Daño 0.40") and cryo.contains("Ralentiza 2 s"),
 			"El efecto especial conserva visible el daño base")
 		var all_count: int = market.weapon_cards.size()
+		_check(not market.weapon_cards.has(14) and not market.weapon_cards.has(3), "El catálogo activo oculta armas retiradas")
 		await _capture("armeria-r8")
 		market.arsenal_filter.pressed.emit()
 		_check(market.weapon_cards.size() < all_count and market.weapon_cards.has(7), "Filtro de principales")
 		market.arsenal_filter.pressed.emit()
-		_check(not market.weapon_cards.has(7) and market.weapon_cards.has(4), "Filtro de secundarias")
+		_check(not market.weapon_cards.has(7) and market.weapon_cards.has(13), "Filtro de secundarias")
 		market.arsenal_filter.pressed.emit()
 		_check(market.weapon_cards.keys().all(market._owns_weapon), "Filtro de armas adquiridas")
 		market.arsenal_filter.pressed.emit()
@@ -63,21 +64,23 @@ func _run() -> void:
 		_check(Campaign.owns_blade("sable") and Campaign.equipped_blade == "sable", "Compra, equipo y persistencia del sable")
 		market.arsenal_filter.pressed.emit()
 		market.purchase_at = -500
-		_check(not market.weapon_cards[14].button.disabled, "Tricolor disponible en la armería")
-		market.weapon_cards[14].button.pressed.emit()
-		_check(Campaign.owns_secondary(14), "Compra Tricolor con créditos de campaña")
+		_check(Campaign.buy_secondary(14), "Simula una compra de Tricolor anterior a R13")
+		market.filter_index = 3
+		market._show_page("Armas")
+		_check(market.weapon_cards.has(14) and not market.weapon_cards[14].button.disabled, "El equipo anterior sigue disponible entre las compras")
 		market.purchase_at = -500
 		market.weapon_cards[14].button.pressed.emit()
 		_check(Campaign.equipped_secondary_index() == 14, "Equipa Tricolor en la ranura secundaria")
 		Campaign.load_progress()
 		_check(Campaign.equipped_secondary_index() == 14, "Conserva la secundaria equipada al recargar progreso")
+		market.filter_index = 0
 		market._show_page("Armas")
 		market.purchase_at = -500
-		market.weapon_cards[3].button.pressed.emit()
-		_check(Campaign.owns_primary(3), "Adquiere el lanzacohetes en la armería")
+		market.weapon_cards[18].button.pressed.emit()
+		_check(Campaign.owns_primary(18), "Adquiere el lanzador activo en la armería")
 		market.purchase_at = -500
-		market.weapon_cards[3].button.pressed.emit()
-		_check(Campaign.equipped_primary_index() == 3 and Campaign.equipped_secondary_index() == 14, "Las ranuras mantienen sus armas por separado")
+		market.weapon_cards[18].button.pressed.emit()
+		_check(Campaign.equipped_primary_index() == 18 and Campaign.equipped_secondary_index() == 14, "Las ranuras mantienen sus armas por separado")
 	var back := InputEventJoypadButton.new()
 	back.button_index = JOY_BUTTON_B
 	back.pressed = true
