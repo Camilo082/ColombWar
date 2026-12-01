@@ -232,7 +232,7 @@ func _on_back_pressed() -> void:
 
 
 func _on_quit_pressed() -> void:
-	get_tree().quit()
+	Sound.request_quit()
 
 
 func _on_audio_pressed() -> void:

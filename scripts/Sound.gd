@@ -62,10 +62,16 @@ var effects_level: float = 0.75
 var master_level := 1.0
 var ui_level := 0.75
 var audible: bool = true
+var quitting := false
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	var tree := get_tree()
+	tree.auto_accept_quit = false
+	tree.quit_on_go_back = false
+	tree.root.close_requested.connect(request_quit)
+	tree.root.go_back_requested.connect(request_quit)
 	audible = DisplayServer.get_name() != "headless"
 	master_level = Campaign.master_volume
 	ui_level = Campaign.interface_volume
@@ -112,6 +118,8 @@ func set_effects_level(value: float) -> void:
 
 
 func play(cue: StringName) -> void:
+	if quitting:
+		return
 	var local_ui := cue in [&"ui_button_select", &"ui_button_confirm", &"ui_market_coin"]
 	if not local_ui:
 		var session := get_tree().root.get_node_or_null("LanSession")
@@ -137,7 +145,7 @@ func play_stage(index: int) -> void:
 		play_music(STAGE_MUSIC[index])
 
 func play_music(track: StringName) -> void:
-	if track == current_track:
+	if quitting or track == current_track:
 		return
 	var path := "res://assets/audio/campana/%s.wav" % track
 	if track == &"menu":
@@ -184,7 +192,23 @@ func _start_track(player: AudioStreamPlayer, track: StringName, stream: AudioStr
 func _set_track_gain(gain: float, player: AudioStreamPlayer) -> void:
 	player.volume_db = linear_to_db(maxf(gain, db_to_linear(SILENCE_DB)))
 
+func request_quit() -> void:
+	if quitting:
+		return
+	quitting = true
+	_stop_audio()
+	var tree := get_tree()
+	# Godot libera los playbacks detenidos tras el siguiente ciclo de mezcla.
+	var drain_time := maxf(0.1, AudioServer.get_output_latency() * 2.0)
+	await tree.create_timer(drain_time, true, false, true).timeout
+	tree.quit()
+
+
 func _exit_tree() -> void:
+	_stop_audio()
+
+
+func _stop_audio() -> void:
 	if fade != null and fade.is_valid():
 		fade.kill()
 	for player in music_players + voices:
