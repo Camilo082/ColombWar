@@ -805,3 +805,11 @@ Se revisaron capturas de partidas en siete niveles y tres arenas. Pasaron las pr
 El Rondador quedó guardado en el commit local `c53f297`. Ariete, Vigía y Bastión recibieron atlas transparentes con 32, 33 y 37 cuadros propios. La selección visual sigue las fases de carga, disparo, retirada, preparación y recuperación existentes. El bloqueo de Bastión es una postura de guardia y conserva las reglas de daño. Las derrotas nuevas se reproducen fuera del cuerpo para retirarlo del combate al mismo tiempo que antes.
 
 La prueba de combate pasó en Godot y desde el PCK de Windows. Quedaron 12 capturas y un video de 25 segundos en `Evidencia_R10_Enemigos`. El ejecutable de `Entrega_R10_Enemigos` arrancó correctamente. Al terminar la grabación, Godot informó un recurso retenido durante el cierre.
+
+## R10.3 · Siete jefes principales
+
+Los cuatro enemigos comunes quedaron en el commit `706348b`. Los siete jefes principales tienen atlas propios de 63 cuadros transparentes cada uno. El Regente se integró primero y se ajustó su apoyo al suelo tras revisar su arena. Se ajustó el cuerpo del Tren Fantasma a la silueta de la locomotora y se mantuvo su zona de contacto. Los avisos, las fases, el ataque y la derrota reproducen cuadros propios desde los estados del encuentro.
+
+Las pruebas se ejecutaron en las arenas de campaña. Los videos muestran los ataques del juego y usan impactos controlados para reproducir los cambios de fase y la derrota. Hay 21 capturas y siete videos en `Evidencia_R103_Jefes`. La compilación Windows está en `Entrega_R103_Jefes`. Godot volvió a advertir sobre un recurso retenido al cerrar algunas grabaciones ya guardadas.
+
+El Arriero alterna dos animaciones de ataque sobre su proyectil raso existente, que es el mismo en ambos patrones de combate.
