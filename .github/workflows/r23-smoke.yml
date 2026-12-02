@@ -122,12 +122,12 @@ jobs:
         run: |
           set -euo pipefail
           /tmp/godot-bin --headless --path . --editor --import 2>&1 | tee /tmp/cw-export/import.log
-          ! grep -E 'SCRIPT ERROR: Parse Error|Failed to load script' /tmp/cw-export/import.log
+          if grep -E 'SCRIPT ERROR: Parse Error|Failed to load script' /tmp/cw-export/import.log; then exit 1; fi
           mkdir -p /tmp/cw-export/Windows
           /tmp/godot-bin --headless --path . --export-release Windows /tmp/cw-export/Windows/ColombWar.exe 2>&1 | tee /tmp/cw-export/windows.log
           test -s /tmp/cw-export/Windows/ColombWar.exe
           test -s /tmp/cw-export/Windows/ColombWar.pck
-          ! grep -E 'SCRIPT ERROR|Failed to export|Export failed' /tmp/cw-export/windows.log
+          if grep -E 'SCRIPT ERROR|Failed to export|Export failed' /tmp/cw-export/windows.log; then exit 1; fi
           printf 'ColombWar RC10 - feria\nExtrae la carpeta completa. Ejecuta ColombWar.exe.\nPara jugar por Internet: Conectar a ColombWar con la clave del anfitrion.\nTodos deben usar RC10. Playit y la sala anfitriona deben seguir abiertos.\n' >/tmp/cw-export/Windows/LEEME.txt
           (cd /tmp/cw-export && zip -q -r /tmp/cw-dist/ColombWar-v0.2.0-rc10-Windows-x64.zip Windows)
       - name: Windows candidate
@@ -168,7 +168,7 @@ jobs:
           printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' "$java" "$sdk" > "$settings"
           /tmp/godot-bin --headless --path . --export-release Android /tmp/cw-dist/ColombWar-v0.2.0-rc10-Android.apk 2>&1 | tee /tmp/cw-export/android.log
           test -s /tmp/cw-dist/ColombWar-v0.2.0-rc10-Android.apk
-          ! grep -E 'SCRIPT ERROR|Failed to export|Export failed' /tmp/cw-export/android.log
+          if grep -E 'SCRIPT ERROR|Failed to export|Export failed' /tmp/cw-export/android.log; then exit 1; fi
           signer="$sdk/build-tools/35.0.1/apksigner"
           curl --fail --location --retry 3 -o /tmp/rc9.apk https://github.com/Camilo082/ColombWar/releases/download/v0.2.0-rc9/ColombWar-v0.2.0-rc9-Android.apk
           old=$("$signer" verify --print-certs /tmp/rc9.apk | grep 'certificate SHA-256 digest:' | sort)
@@ -195,7 +195,13 @@ jobs:
             exit 1
           fi
           (cd /tmp/cw-dist && sha256sum *.zip *.apk > SHA256SUMS.txt)
-          gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "ColombWar RC10 - Edición feria" --notes-file docs/RC10_FERIA.md /tmp/cw-dist/*
+          gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --title "ColombWar RC10 - Edición feria" --notes-file docs/RC10_FERIA.md /tmp/cw-dist/*
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' > /tmp/cw-export/release-assets.txt
+          for filename in ColombWar-v0.2.0-rc10-Windows-x64.zip ColombWar-v0.2.0-rc10-Android.apk SHA256SUMS.txt; do
+            grep -Fx "$filename" /tmp/cw-export/release-assets.txt
+          done
+          test "$(git ls-remote origin refs/heads/r23/servidor-publico | cut -f1)" = "$GITHUB_SHA"
+          gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false
       - name: Export logs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
