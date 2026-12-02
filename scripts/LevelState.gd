@@ -208,12 +208,20 @@ func _setup_crew(state: Dictionary, resumed: bool) -> void:
 	add_child(hud)
 	hud.configure(crew)
 	if crew.size() > 1 and not LanSession.playing:
-		PlayerControls.reconcile_devices(crew)
+		_sync_campaign_devices()
 		Input.joy_connection_changed.connect(_on_controller_changed)
 
 
 func _on_controller_changed(_device: int, _connected: bool) -> void:
-	PlayerControls.reconcile_devices(crew)
+	_sync_campaign_devices()
+
+
+func _sync_campaign_devices() -> void:
+	var bindings := PlayerControls.campaign_assignments(crew.size(), Input.get_connected_joypads(), Campaign.local_campaign_devices)
+	Campaign.local_campaign_devices = bindings
+	for index in crew.size():
+		crew[index].controls.locked_slot = true
+		crew[index].controls.assigned_joypad = bindings[index]
 
 
 func _process(delta: float) -> void:

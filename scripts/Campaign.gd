@@ -71,6 +71,7 @@ var duel_team_mode := false
 var duel_teams: Array[int] = [0, 1, 0, 1]
 var duel_round_target := 2
 var duel_devices: Array[int] = []
+var local_campaign_devices: Array[int] = []
 var duel_training := false
 var duel_quick_mode := false
 var duel_cpu_level := 1
@@ -412,7 +413,7 @@ func next_duel_round() -> void:
 	_change_scene("res://scenes/DuelArena.tscn")
 
 
-func start_with_roster(level: int, choices: Array[int]) -> bool:
+func start_with_roster(level: int, choices: Array[int], devices: Array[int] = []) -> bool:
 	if loading or level < 1 or level > unlocked_level or choices.is_empty() or choices.size() > 4:
 		return false
 	var crew: Array[Dictionary] = []
@@ -425,6 +426,7 @@ func start_with_roster(level: int, choices: Array[int]) -> bool:
 		pending_slot = -1
 		pending_overwrite = false
 	last_profile = CHARACTER_ROSTER.playable_id(choices[0])
+	local_campaign_devices = devices.duplicate()
 	_load_level(level, {"crew": crew})
 	return true
 

@@ -35,6 +35,8 @@ func sample() -> void:
 	var device := devices[pad_index] if (slot > 0 or solo or competitive) and pad_index < devices.size() else -1
 	if assigned_joypad >= 0 or locked_slot:
 		device = assigned_joypad
+	if not devices.has(device):
+		device = -1
 	using_pad = device >= 0 and (competitive or Input.is_joy_button_pressed(device, JOY_BUTTON_X))
 	var keyboard := slot == 0
 	var partner_keyboard := slot == 1 and device < 0
@@ -89,6 +91,23 @@ func _sample_remote() -> void:
 		held[ACTIONS[index]] = fresh and (remote_held & bit) != 0
 		edges[ACTIONS[index]] = fresh and (remote_edges & bit) != 0
 	remote_edges = 0
+
+
+static func campaign_assignments(count: int, connected: Array, preferred: Array) -> Array[int]:
+	var result: Array[int] = []
+	result.resize(count)
+	result.fill(-1)
+	var remaining := connected.duplicate()
+	for index in mini(count, preferred.size()):
+		var device: int = preferred[index]
+		result[index] = device
+		remaining.erase(device)
+	# Con un mando, se conserva el esquema de teclado J1 y mando J2.
+	var order := range(count) if connected.size() > 1 else range(1, count)
+	for index in order:
+		if not remaining.is_empty() and not connected.has(result[index]):
+			result[index] = remaining.pop_front()
+	return result
 
 
 static func reconcile_devices(crew: Array[Node]) -> void:

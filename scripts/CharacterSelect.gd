@@ -1,5 +1,6 @@
 extends Control
 
+const PlayerControls := preload("res://scripts/PlayerControls.gd")
 const DuelMasterArt := preload("res://scripts/DuelMasterArt.gd")
 
 const Roster = preload("res://scripts/Roster.gd")
@@ -51,6 +52,8 @@ var duel_abilities: CheckButton
 var duel_grenades: CheckButton
 var selected_teams: Array[int] = []
 var selected_devices: Array[int] = []
+var campaign_devices: Array[int] = []
+var confirming_campaign_pad := false
 var nameplate: Label
 var stats_panel: PanelContainer
 var stat_values: Array[Label] = []
@@ -191,6 +194,9 @@ func _ready() -> void:
 	resized.connect(_layout)
 	if round_config:
 		round_config.minimum_size_changed.connect(_layout_settings, CONNECT_DEFERRED)
+	if not Campaign.duel_requested and Campaign.requested_crew > 1:
+		_on_campaign_devices_changed(0, false)
+		Input.joy_connection_changed.connect(_on_campaign_devices_changed)
 	_layout()
 	_refresh()
 	if Campaign.viewing_roster and Campaign.roster_preview_focus:
@@ -511,7 +517,7 @@ func _show_master_art() -> void:
 	master_showcase.texture = Roster.master_art(profile_ids[selected])
 	master_showcase.visible = master_showcase.texture != null
 	showcase.visible = not master_showcase.visible
-	art_caption.text = "DISEÑO APROBADO" if master_showcase.visible else "SPRITE JUGABLE"
+	art_caption.text = "" if master_showcase.visible else "SPRITE JUGABLE"
 
 
 func _preview_ability() -> void:
@@ -569,15 +575,46 @@ func _refresh() -> void:
 		duel_device.set_item_metadata(duel_device.item_count - 1, -2)
 		duel_device.select(0)
 	heading.text = "JUGADOR %d  /  %d" % [chosen.size() + 1, Campaign.requested_crew] if Campaign.requested_crew > 1 else "SELECCIÓN DE PERSONAJE"
-	help.visible = Campaign.duel_requested or chosen.size() == 1
+	help.visible = Campaign.duel_requested or Campaign.requested_crew > 1
 	if Campaign.duel_requested:
 		help.text = "Versus: disparo = ligero · cuerpo a cuerpo = fuerte · granada = guardia · arriba + fuerte = lanzador."
 	elif help.visible:
-		help.text = "J1: %s · J2 usa el primer mando o flechas si no hay mando" % Roster.profile(chosen[0]).title
+		_update_campaign_readiness()
 	_select(profile_ids.find(Roster.playable_id(Campaign.requested_profile)) if Campaign.requested_crew == 1 else 0)
 
 
+func _on_campaign_devices_changed(_device: int, _connected: bool) -> void:
+	campaign_devices = PlayerControls.campaign_assignments(Campaign.requested_crew, Input.get_connected_joypads(), campaign_devices)
+	_update_campaign_readiness()
+
+
+func _update_campaign_readiness() -> void:
+	if chosen.size() >= campaign_devices.size():
+		return
+	var ready_names := PackedStringArray()
+	for index in chosen.size():
+		ready_names.append("J%d listo: %s" % [index + 1, Roster.profile(chosen[index]).title])
+	var device := campaign_devices[chosen.size()]
+	if device >= 0:
+		var connected := Input.get_connected_joypads().has(device)
+		ready_names.append("J%d: %s" % [chosen.size() + 1, "mando %d, confirma con A" % (device + 1) if connected else "reconecta tu mando"])
+	else:
+		ready_names.append("J%d: elige y confirma" % (chosen.size() + 1))
+	help.text = " · ".join(ready_names)
+
+
 func _input(event: InputEvent) -> void:
+	if chosen.size() < campaign_devices.size() and (event is InputEventJoypadButton or event is InputEventJoypadMotion):
+		var assigned := campaign_devices[chosen.size()]
+		if assigned != event.device:
+			get_viewport().set_input_as_handled()
+			return
+		if event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_A:
+			get_viewport().set_input_as_handled()
+			confirming_campaign_pad = true
+			_choose(selected)
+			confirming_campaign_pad = false
+			return
 	var joy := event as InputEventJoypadButton
 	if event.is_action_pressed(&"ui_cancel") or (joy and joy.pressed and joy.button_index == JOY_BUTTON_B):
 		get_viewport().set_input_as_handled()
@@ -620,6 +657,10 @@ func _input(event: InputEvent) -> void:
 
 
 func _choose(index: int) -> void:
+	if chosen.size() >= Campaign.requested_crew:
+		return
+	if chosen.size() < campaign_devices.size() and campaign_devices[chosen.size()] >= 0 and not confirming_campaign_pad:
+		return
 	if Campaign.duel_requested:
 		selected_teams.append(duel_team_choice.selected)
 		selected_devices.append(int(duel_device.get_item_metadata(duel_device.selected)))
@@ -649,7 +690,7 @@ func _choose(index: int) -> void:
 			Campaign.begin_tournament(chosen, int(round_time.value))
 		else:
 			Campaign.confirm_duel_roster(chosen, int(round_time.value))
-	elif not Campaign.start_with_roster(Campaign.requested_level, chosen):
+	elif not Campaign.start_with_roster(Campaign.requested_level, chosen, campaign_devices):
 		chosen.clear()
 		_refresh()
 		help.text = "No se pudo guardar. Tu partida anterior se conserva."

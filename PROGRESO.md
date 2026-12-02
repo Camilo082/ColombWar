@@ -877,3 +877,7 @@ Versus local añade vidas con reaparición, ajustes de arsenal y habilidades, su
 Versus local comienza con cuatro corazones, tres vidas configurables y armas mixtas. El fusil de asalto usa 18 balas y 54 de reserva. La protección de reaparición dura hasta dos segundos y cede al atacar. La CPU comprueba la línea de tiro, se separa, esquiva, usa plataformas y busca suministros. Los suministros llevan iconos y cada jugador tiene un color propio.
 
 Las rondas automatizadas por K.O. con dos, tres y cuatro participantes duraron 29.8, 37.7 y 44.6 segundos en la arena Café. El perfil gráfico con cuatro participantes registró 56.9 FPS de promedio en combate. R13 queda recuperable en la etiqueta local `R13-rc4`. Compilaciones y evidencias en `D:/ColombWar-v0.2.0-rc5`.
+
+## R14 · Campaña cooperativa local
+
+Se retiró la leyenda «DISEÑO APROBADO». La selección por turnos confirma cada jugador desde su mando asignado y conserva los puestos al cambiar de nivel o reconectar. Con un solo mando se mantiene la configuración teclado y mando. Pasaron las pruebas automatizadas de los siete niveles, el selector, guardados, versus y torneo. Los cinco libreros conservaron sus colisiones y visibilidad lógica en la prueba del Congreso. La intermitencia visual y los reemplazos que carecen de una referencia inequívoca quedan pendientes, al igual que la prueba con dos mandos físicos.
