@@ -131,13 +131,13 @@ func _ready() -> void:
 		var match_rules := _settings_row()
 		duel_stocks = _setting(match_rules, "Vidas", 1, 4, Campaign.duel_lives)
 		duel_kit = OptionButton.new()
-		for title in ["Clásico", "Solo cuerpo a cuerpo", "Armas al inicio", "Armas aleatorias"]:
+		for title in ["Clásico", "Puños y cuchillo", "Inicio armado", "Armas al azar"]:
 			duel_kit.add_item(title)
 		duel_kit.select(Campaign.duel_loadout)
 		match_rules.add_child(duel_kit)
 		duel_supplies = OptionButton.new()
 		for interval in [0, 10, 16, 24]:
-			duel_supplies.add_item("Sin suministros" if interval == 0 else "Suministros · %d s" % interval, interval)
+			duel_supplies.add_item("Sin cajas" if interval == 0 else "Cajas · %d s" % interval, interval)
 		duel_supplies.select(maxi(0, duel_supplies.get_item_index(int(Campaign.duel_supply_interval))))
 		match_rules.add_child(duel_supplies)
 		duel_abilities = CheckButton.new()
