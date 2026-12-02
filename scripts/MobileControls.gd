@@ -33,14 +33,35 @@ func _ready() -> void:
 	resized.connect(queue_redraw)
 
 
+func _safe_rect() -> Rect2:
+	var bounds := Rect2(Vector2.ZERO, size)
+	if not OS.has_feature("android"):
+		return bounds
+	var screen := Vector2(get_window().size)
+	var safe := DisplayServer.get_display_safe_area()
+	if screen.x <= 0 or screen.y <= 0 or not safe.has_area():
+		return bounds
+	var scale_to_view := size / screen
+	var usable := bounds.intersection(Rect2(Vector2(safe.position) * scale_to_view, Vector2(safe.size) * scale_to_view))
+	return usable if usable.has_area() else bounds
+
+
+func _control_scale(bounds: Rect2) -> float:
+	return clampf(minf(bounds.size.x / 720.0, bounds.size.y / 480.0), 0.5, 1.0)
+
+
 func _stick_center() -> Vector2:
-	return Vector2(106.0, size.y - 113.0)
+	var bounds := _safe_rect()
+	var factor := _control_scale(bounds)
+	return Vector2(bounds.position.x, bounds.end.y) + Vector2(106, -113) * factor
 
 
 func _button_center(index: int) -> Vector2:
+	var bounds := _safe_rect()
+	var factor := _control_scale(bounds)
 	if index == 8:
-		return Vector2(size.x - 34, 105)
-	return Vector2(size.x - 48 - (index % 4) * 59, size.y - 44 - floorf(index / 4.0) * 57)
+		return Vector2(bounds.end.x, bounds.position.y) + Vector2(-34, 105) * factor
+	return bounds.end + Vector2(-48 - (index % 4) * 59, -44 - floorf(index / 4.0) * 57) * factor
 
 
 func _set_competitive_grenades(count: int) -> void:
@@ -69,19 +90,22 @@ func _process(_delta: float) -> void:
 
 func _draw() -> void:
 	var font := ThemeDB.fallback_font
-	draw_circle(_stick_center(), ZONE * 0.75, Color(0.12, 0.13, 0.20, 0.64))
-	draw_circle(_stick_center() + stick_offset.limit_length(37.0), 23, Color(0.81, 0.66, 0.44, 0.76))
+	var factor := _control_scale(_safe_rect())
+	var label_size := maxi(8, roundi(10.0 * factor))
+	draw_circle(_stick_center(), ZONE * 0.75 * factor, Color(0.12, 0.13, 0.20, 0.64))
+	draw_circle(_stick_center() + stick_offset.limit_length(37.0 * factor), 23 * factor, Color(0.81, 0.66, 0.44, 0.76))
 	for index in ACTIONS.size():
 		var point := _button_center(index)
 		var tint := Color("#9d704a") if held.has(ACTIONS[index]) else Color(0.18, 0.15, 0.23, 0.73)
-		draw_circle(point, 24, tint)
-		draw_circle(point, 24, Color(0.86, 0.71, 0.48, 0.8), false, 2.0)
+		draw_circle(point, 24 * factor, tint)
+		draw_circle(point, 24 * factor, Color(0.86, 0.71, 0.48, 0.8), false, 2.0)
 		var caption := _caption(index)
-		var width := font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
-		draw_string(font, point + Vector2(-width * 0.5, 4), caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#ffe2b9"))
+		var width := font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, label_size).x
+		draw_string(font, point + Vector2(-width * 0.5, 4), caption, HORIZONTAL_ALIGNMENT_LEFT, -1, label_size, Color("#ffe2b9"))
 
 
 func _input(event: InputEvent) -> void:
+	var factor := _control_scale(_safe_rect())
 	if event is InputEventScreenTouch:
 		if not event.pressed or event.canceled:
 			if event.index not in fingers:
@@ -92,12 +116,12 @@ func _input(event: InputEvent) -> void:
 				stick_offset = Vector2.ZERO
 		else:
 			for index in ACTIONS.size():
-				if event.position.distance_to(_button_center(index)) <= 25.0 and (not get_tree().paused or index == 8):
+				if event.position.distance_to(_button_center(index)) <= 25.0 * factor and (not get_tree().paused or index == 8):
 					fingers[event.index] = [ACTIONS[index]]
 					if index == 5 and not competitive:
 						fingers[event.index].append(&"aim_down")
 					break
-			if not get_tree().paused and stick_id < 0 and event.position.distance_to(_stick_center()) < ZONE:
+			if not get_tree().paused and stick_id < 0 and event.position.distance_to(_stick_center()) < ZONE * factor:
 				stick_id = event.index
 				_move_stick(event.position)
 			if event.index not in fingers:
@@ -114,7 +138,8 @@ func _input(event: InputEvent) -> void:
 func _move_stick(at: Vector2) -> void:
 	stick_offset = at - _stick_center()
 	var actions: Array[StringName] = []
-	if stick_offset.length_squared() > DEAD_ZONE * DEAD_ZONE:
+	var dead_zone := DEAD_ZONE * _control_scale(_safe_rect())
+	if stick_offset.length_squared() > dead_zone * dead_zone:
 		var heading := Vector2.from_angle(snappedf(stick_offset.angle(), PI / 4.0))
 		if absf(heading.x) > 0.5:
 			actions.append(&"move_right" if heading.x > 0 else &"move_left")

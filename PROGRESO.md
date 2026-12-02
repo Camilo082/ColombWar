@@ -899,3 +899,7 @@ Siguen pendientes las sustituciones del personaje, el enemigo morado y la bander
 ## R16 · Habilidades especiales
 
 Las habilidades y definitivas de Abelardo, Petro, Uribe, Duque y Cepeda usan partículas diferenciadas durante la preparación y el impacto, con sonidos existentes para distinguir el golpe de cada definitiva. Se conservan las transformaciones, el daño y los tiempos de recarga. Pasaron las pruebas automatizadas de las habilidades en multijugador, balance, campaña e inicio cooperativo.
+
+## R17 · Android
+
+RC6 adapta los controles táctiles al tamaño de pantalla y al área segura. La exportación Android conserva orientación horizontal, mandos mediante la entrada existente, ARM64 y el permiso de Internet. Se excluyeron referencias artísticas de desarrollo. La prueba táctil automatizada y la firma de distribución pasaron. APK en D:/ColombWar-v0.2.0-rc6. La clave quedó fuera del repositorio. Pendiente probar el inicio y los mandos Bluetooth en un dispositivo.

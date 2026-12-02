@@ -58,6 +58,29 @@ func run() -> void:
 	slide.pressed = true
 	panel._input(slide)
 	assert(Input.is_action_pressed(&"slide") and not Input.is_action_pressed(&"aim_down"))
+	slide.pressed = false
+	panel._input(slide)
+	movement.pressed = false
+	panel._input(movement)
+	for dimensions: Vector2 in [Vector2(480, 270), Vector2(960, 540), Vector2(1280, 540)]:
+		panel.size = dimensions
+		var bounds := panel._safe_rect()
+		var factor := panel._control_scale(bounds)
+		for index in panel.ACTIONS.size():
+			var center: Vector2 = panel._button_center(index)
+			assert(bounds.grow(-25.0 * factor).has_point(center))
+			assert(center.distance_to(panel._stick_center()) > 111.0 * factor)
+			if index == 8:
+				continue
+			var tap := InputEventScreenTouch.new()
+			tap.index = 7
+			tap.position = center
+			tap.pressed = true
+			panel._input(tap)
+			assert(Input.is_action_pressed(panel.ACTIONS[index]))
+			tap.pressed = false
+			panel._input(tap)
+			assert(not Input.is_action_pressed(panel.ACTIONS[index]))
 	panel.free()
 	assert(not Input.is_action_pressed(&"move_right"))
 	print("TACTIL 0")
