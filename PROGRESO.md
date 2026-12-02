@@ -915,3 +915,7 @@ Las habilidades y definitivas de Abelardo, Petro, Uribe, Duque y Cepeda usan par
 ## R17 · Android
 
 RC6 adapta los controles táctiles al tamaño de pantalla y al área segura. La exportación Android conserva orientación horizontal, mandos mediante la entrada existente, ARM64 y el permiso de Internet. Se excluyeron referencias artísticas de desarrollo. La prueba táctil automatizada y la firma de distribución pasaron. APK en D:/ColombWar-v0.2.0-rc6. La clave quedó fuera del repositorio. Pendiente probar el inicio y los mandos Bluetooth en un dispositivo.
+
+## R24 · RC10 Edición feria (candidata)
+
+R23.2 superó importación, controles táctiles, menú/arte base y torneo dedicado de tres procesos. R24 añade revisión automatizada de los siete niveles, reemplazo del rondador antiguo, recuperación de espera de sala y exportación Windows/Android con comprobación de firma RC9. Se conserva RC9 hasta completar el pipeline. No hay verificación física ni despliegue de servidor autónomo.

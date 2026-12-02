@@ -49,6 +49,14 @@ jobs:
           timeout 60s /tmp/godot-bin --headless --path . --script res://tests/R23MenuArt.gd 2>&1 | tee /tmp/cw-logs/menu-art.log
           grep -F "R23_UI_ART OK" /tmp/cw-logs/menu-art.log
           if grep -E "SCRIPT ERROR|Assertion failed" /tmp/cw-logs/menu-art.log; then exit 1; fi
+      - name: Seven campaign levels and enemy visual regression
+        if: always()
+        shell: bash
+        run: |
+          set -eo pipefail
+          timeout 180s /tmp/godot-bin --headless --path . --script res://tests/R24Fair.gd 2>&1 | tee /tmp/cw-logs/fair.log
+          grep -F "R24_FAIR OK" /tmp/cw-logs/fair.log
+          if grep -E "SCRIPT ERROR|Assertion failed" /tmp/cw-logs/fair.log; then exit 1; fi
       - name: Dedicated tournament with three processes
         if: always()
         shell: bash
@@ -76,5 +84,123 @@ jobs:
         with:
           name: r23-smoke-logs
           path: /tmp/cw-logs/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  package:
+    needs: smoke
+    if: github.ref == 'refs/heads/r23/servidor-publico'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: v0.2.0-rc10
+      GODOT_VERSION: 4.7.2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install verified Godot editor and official templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 -o /tmp/godot.zip https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  /tmp/godot.zip' | sha256sum -c -
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          install -m 755 /tmp/godot/Godot_v4.7.2-stable_linux.x86_64 /tmp/godot-bin
+          asset=Godot_v4.7.2-stable_export_templates.tpz
+          digest=$(gh api repos/godotengine/godot-builds/releases/tags/4.7.2-stable --jq ".assets[] | select(.name == \"$asset\") | .digest")
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          curl --fail --location --retry 3 -o /tmp/templates.tpz "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/$asset"
+          echo "${digest#sha256:}  /tmp/templates.tpz" | sha256sum -c -
+          unzip -q /tmp/templates.tpz -d /tmp/godot-templates
+          mkdir -p "$HOME/.local/share/godot/export_templates"
+          mv /tmp/godot-templates/templates "$HOME/.local/share/godot/export_templates/4.7.2.stable"
+          mkdir -p /tmp/cw-dist /tmp/cw-export
+      - name: Import and Windows export
+        shell: bash
+        run: |
+          set -euo pipefail
+          /tmp/godot-bin --headless --path . --editor --import 2>&1 | tee /tmp/cw-export/import.log
+          ! grep -E 'SCRIPT ERROR: Parse Error|Failed to load script' /tmp/cw-export/import.log
+          mkdir -p /tmp/cw-export/Windows
+          /tmp/godot-bin --headless --path . --export-release Windows /tmp/cw-export/Windows/ColombWar.exe 2>&1 | tee /tmp/cw-export/windows.log
+          test -s /tmp/cw-export/Windows/ColombWar.exe
+          test -s /tmp/cw-export/Windows/ColombWar.pck
+          ! grep -E 'SCRIPT ERROR|Failed to export|Export failed' /tmp/cw-export/windows.log
+          printf 'ColombWar RC10 - feria\nExtrae la carpeta completa. Ejecuta ColombWar.exe.\nPara jugar por Internet: Conectar a ColombWar con la clave del anfitrion.\nTodos deben usar RC10. Playit y la sala anfitriona deben seguir abiertos.\n' >/tmp/cw-export/Windows/LEEME.txt
+          (cd /tmp/cw-export && zip -q -r /tmp/cw-dist/ColombWar-v0.2.0-rc10-Windows-x64.zip Windows)
+      - name: Windows candidate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rc10-windows-candidate
+          path: /tmp/cw-dist/ColombWar-v0.2.0-rc10-Windows-x64.zip
+          retention-days: 14
+          if-no-files-found: error
+      - name: Android signing preflight and export
+        id: android
+        shell: bash
+        env:
+          CW_KEYSTORE_B64: ${{ secrets.CW_ANDROID_KEYSTORE_B64 }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER: ${{ secrets.CW_ANDROID_KEY_ALIAS }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ${{ secrets.CW_ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$CW_KEYSTORE_B64" || -z "$GODOT_ANDROID_KEYSTORE_RELEASE_USER" || -z "$GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD" ]]; then
+            echo 'signed=false' >> "$GITHUB_OUTPUT"
+            echo 'Android bloqueado: faltan los secretos de la clave original. RC9 se conserva.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          umask 077
+          keyfile=$(mktemp "$RUNNER_TEMP/cw-key.XXXXXX")
+          trap 'rm -f "$keyfile"' EXIT
+          printf '%s' "$CW_KEYSTORE_B64" | base64 --decode > "$keyfile"
+          unset CW_KEYSTORE_B64
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$keyfile"
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          java="${JAVA_HOME_17_X64:-${JAVA_HOME:-}}"
+          test -d "$sdk" && test -d "$java"
+          export JAVA_HOME="$java"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          "$sdk/cmdline-tools/latest/bin/sdkmanager" --install "platform-tools" "build-tools;35.0.1" "platforms;android-35"
+          settings="$HOME/.config/godot/editor_settings-4.7.tres"
+          mkdir -p "$(dirname "$settings")"
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' "$java" "$sdk" > "$settings"
+          /tmp/godot-bin --headless --path . --export-release Android /tmp/cw-dist/ColombWar-v0.2.0-rc10-Android.apk 2>&1 | tee /tmp/cw-export/android.log
+          test -s /tmp/cw-dist/ColombWar-v0.2.0-rc10-Android.apk
+          ! grep -E 'SCRIPT ERROR|Failed to export|Export failed' /tmp/cw-export/android.log
+          signer="$sdk/build-tools/35.0.1/apksigner"
+          curl --fail --location --retry 3 -o /tmp/rc9.apk https://github.com/Camilo082/ColombWar/releases/download/v0.2.0-rc9/ColombWar-v0.2.0-rc9-Android.apk
+          old=$("$signer" verify --print-certs /tmp/rc9.apk | grep 'certificate SHA-256 digest:' | sort)
+          new=$("$signer" verify --print-certs /tmp/cw-dist/ColombWar-v0.2.0-rc10-Android.apk | grep 'certificate SHA-256 digest:' | sort)
+          test -n "$old" && test "$old" = "$new"
+          echo 'signed=true' >> "$GITHUB_OUTPUT"
+      - name: Android candidate
+        if: steps.android.outputs.signed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rc10-android-candidate
+          path: /tmp/cw-dist/ColombWar-v0.2.0-rc10-Android.apk
+          retention-days: 14
+          if-no-files-found: error
+      - name: Publish both verified builds as RC10
+        if: steps.android.outputs.signed == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          current=$(git ls-remote origin refs/heads/r23/servidor-publico | cut -f1)
+          test "$current" = "$GITHUB_SHA"
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'RC10 ya existe. No se sobrescriben archivos publicados.'
+            exit 1
+          fi
+          (cd /tmp/cw-dist && sha256sum *.zip *.apk > SHA256SUMS.txt)
+          gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "ColombWar RC10 - Edición feria" --notes-file docs/RC10_FERIA.md /tmp/cw-dist/*
+      - name: Export logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rc10-export-logs
+          path: /tmp/cw-export/*.log
           retention-days: 7
           if-no-files-found: ignore

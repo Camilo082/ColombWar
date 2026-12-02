@@ -41,11 +41,15 @@ func _ready() -> void:
 	scale_slider.step = 0.05
 	scale_slider.custom_minimum_size.x = 90
 	toolbar.add_child(scale_slider)
-	scale_slider.value_changed.connect(func(value: float): preview.set_control_value(selected, "scale", value))
+	scale_slider.value_changed.connect(func(value: float):
+		preview.set_control_value(selected, "scale", value)
+		_validate_preview())
 	visible_toggle = CheckButton.new()
 	visible_toggle.text = "Visible"
 	toolbar.add_child(visible_toggle)
-	visible_toggle.toggled.connect(func(value: bool): preview.set_control_value(selected, "visible", value))
+	visible_toggle.toggled.connect(func(value: bool):
+		preview.set_control_value(selected, "visible", value)
+		_validate_preview())
 	var opacity_label := Label.new()
 	opacity_label.text = "Opacidad"
 	toolbar.add_child(opacity_label)
@@ -64,7 +68,7 @@ func _ready() -> void:
 	_button(actions, "Restaurar", _reset)
 	_button(actions, "Cancelar", _back)
 	status = Label.new()
-	status.text = "Selecciona un control. Puedes ocultarlo o cambiar su tamaño."
+	status.text = "Arrastra, cambia tamaño u oculta. Guarda al terminar."
 	status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	actions.add_child(status)
@@ -74,6 +78,7 @@ func _ready() -> void:
 	preview.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_child(preview)
 	preview.selected_control.connect(_select)
+	preview.resized.connect(_validate_preview)
 	opacity_slider.set_value_no_signal(preview._opacity())
 	_select(-1)
 
@@ -101,6 +106,11 @@ func _reset() -> void:
 	opacity_slider.set_value_no_signal(preview._opacity())
 	_select(-1)
 	status.text = "Distribución restaurada. Guarda para aplicarla."
+
+
+func _validate_preview() -> void:
+	if is_instance_valid(preview) and preview.size.x > 0 and preview.size.y > 0:
+		status.text = "Distribución lista para guardar." if preview.layout_valid() else "Separa los controles superpuestos antes de guardar."
 
 
 func _save() -> void:

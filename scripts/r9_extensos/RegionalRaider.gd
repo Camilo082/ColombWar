@@ -28,7 +28,14 @@ func _ready() -> void:
 	melee_windup = 0.30
 	melee_recovery = 0.72
 	super()
-	if role != 0:
+	if role == 0:
+		# Use the existing full regional guard animation instead of the older patrol sheet.
+		var art := load("res://assets/enemy/r10/regionales/guardia-colonial/EnemyFrames.tres") as SpriteFrames
+		if art and not is_instance_valid(regional_visual):
+			var presentation := RegionalEnemyVisual.new()
+			presentation.install(self, art)
+			regional_visual = presentation
+	else:
 		sprite.scale = Vector2.ONE
 		sprite.texture = visual_frames.get_frame_texture(&"idle", 0)
 

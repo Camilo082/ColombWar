@@ -658,7 +658,7 @@ func _physics_process(delta: float) -> void:
 		announcement.reply(hosting_port, not room_key.is_empty())
 	if join_timeout > 0.0:
 		var peer := multiplayer.multiplayer_peer
-		if peer is ENetMultiplayerPeer and peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTING:
+		if peer is ENetMultiplayerPeer and not roster.has(multiplayer.get_unique_id()):
 			join_timeout -= delta
 			if join_timeout <= 0.0:
 				var target := join_target
@@ -1001,7 +1001,6 @@ func _on_connected(id: int) -> void:
 
 
 func _on_joined() -> void:
-	join_timeout = 0.0
 	if not is_host():
 		_status("Conectado · Elige personaje y confirma")
 
@@ -1113,6 +1112,8 @@ func _receive_dedicated_room(organizer: int) -> void:
 @rpc("authority", "call_remote", "reliable")
 func _receive_lobby(players: Dictionary) -> void:
 	roster = players.duplicate(true)
+	if roster.has(multiplayer.get_unique_id()):
+		join_timeout = 0.0
 	lobby_changed.emit()
 
 
