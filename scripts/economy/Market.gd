@@ -169,8 +169,8 @@ func _label(parent: Control, caption: String, pixels: int, color: Color, body :=
 	label.text = caption
 	label.add_theme_color_override("font_color", color)
 	label.add_theme_font_size_override("font_size", pixels)
-	if body:
-		label.add_theme_font_override("font", ThemeDB.fallback_font)
+	if not body:
+		label.theme_type_variation = &"InterfaceHeading"
 	parent.add_child(label)
 	return label
 

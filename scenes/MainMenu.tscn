@@ -52,7 +52,7 @@ theme_override_constants/separation = 7
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
-text = "VERSUS"
+text = "MULTIJUGADOR"
 script = ExtResource("5_button")
 symbol = 11
 
@@ -60,7 +60,7 @@ symbol = 11
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
-text = "JUGAR"
+text = "CAMPAÑA"
 script = ExtResource("5_button")
 symbol = 1
 
@@ -109,6 +109,13 @@ theme_override_font_sizes/font_size = 22
 text = "OPCIONES"
 script = ExtResource("5_button")
 symbol = 4
+
+[node name="Credits" type="Button" parent="Home/Panel/Buttons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "CRÉDITOS"
+script = ExtResource("5_button")
+symbol = 9
 
 [node name="Quit" type="Button" parent="Home/Panel/Buttons"]
 custom_minimum_size = Vector2(0, 56)
@@ -219,8 +226,9 @@ theme_override_constants/separation = 9
 
 [node name="Title" type="Label" parent="Center/Multiplayer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "Versus"
+theme_type_variation = &"GothicHeading"
+theme_override_font_sizes/font_size = 26
+text = "Multijugador"
 horizontal_alignment = 1
 
 [node name="Duel" type="Button" parent="Center/Multiplayer"]

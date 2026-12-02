@@ -1,7 +1,6 @@
 extends Control
 
 const Roster = preload("res://scripts/Roster.gd")
-const MenuBackdrop = preload("res://scripts/MenuBackdrop.gd")
 const ArcadeStyle := preload("res://scripts/ArcadeMenuStyle.gd")
 const MENU_THEME := preload("res://assets/ui/arcade/ArcadeTheme.tres")
 
@@ -19,7 +18,12 @@ var versus_button: ArcadeButton
 
 func _ready() -> void:
 	theme = MENU_THEME
-	var scenery := MenuBackdrop.new()
+	var scenery := TextureRect.new()
+	scenery.texture = preload("res://assets/levels/campaign_art/faroles_panorama.png")
+	scenery.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	scenery.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	scenery.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	scenery.self_modulate = Color("#51414d")
 	scenery.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	scenery.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	add_child(scenery)
@@ -27,7 +31,7 @@ func _ready() -> void:
 	center.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	add_child(center)
 	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel", ArcadeStyle.plaque(Color("#241c28"), Color("#c49152")))
+	frame.add_theme_stylebox_override("panel", ArcadeStyle.window_frame(Color("#241c28")))
 	center.add_child(frame)
 	var panel := VBoxContainer.new()
 	panel.custom_minimum_size.x = 490
@@ -90,7 +94,7 @@ func _ready() -> void:
 	for title_text in preload("res://scripts/DuelStages.gd").TITLES:
 		arenas.add_item(title_text)
 	options.add_child(arenas)
-	versus_button = _button(panel, "Iniciar versus", ArcadeButton.Symbol.MULTIPLAYER,
+	versus_button = _button(panel, "Iniciar multijugador", ArcadeButton.Symbol.MULTIPLAYER,
 		func() -> void: LanSession.start_versus(arenas.selected))
 	_button(panel, "Volver al menú", ArcadeButton.Symbol.BACK, LanSession.leave)
 	LanSession.lobby_changed.connect(_refresh)

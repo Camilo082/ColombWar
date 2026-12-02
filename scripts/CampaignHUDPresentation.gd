@@ -109,8 +109,8 @@ func _install_hud() -> void:
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	slot_label = _label(left, "PRINCIPAL", Rect2(39, 55, 130, 13), 9)
 	slot_detail_label = _label(left, "SECUNDARIA", Rect2(217, 55, 140, 13), 9)
-	primary_label = _label(left, "", Rect2(39, 68, 138, 16), 12)
-	secondary_weapon_label = _label(left, "", Rect2(217, 68, 140, 16), 12)
+	primary_label = _label(left, "", Rect2(39, 68, 140, 16), 11)
+	secondary_weapon_label = _label(left, "", Rect2(217, 68, 149, 16), 11)
 	primary_label.clip_text = true
 	secondary_weapon_label.clip_text = true
 	_place_status(hud, "ScoreStatus/Lives", Rect2(173, 46, 78, 17), 12)
@@ -246,6 +246,7 @@ func _pause_from_hud() -> void:
 
 func _place_status(hud: Node, path: String, region: Rect2, font_size := 14) -> void:
 	var label := hud.get_node(path) as Label
+	label.theme_type_variation = &"HudReadout"
 	label.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	label.position = region.position
 	label.size = region.size
@@ -281,6 +282,7 @@ func _icon(parent: Node, key: String, region: Rect2) -> TextureRect:
 
 func _label(parent: Control, caption: String, region: Rect2, font_size: int) -> Label:
 	var label := Label.new()
+	label.theme_type_variation = &"HudReadout"
 	label.text = caption
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_color_override("font_outline_color", SHADOW)

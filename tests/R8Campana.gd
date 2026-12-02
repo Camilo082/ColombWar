@@ -51,6 +51,7 @@ func run() -> void:
 		await create_timer(0.65).timeout
 	for index in [1,8,2,9,3,15,16,17,18]:
 		actor.hybrid.set_principal(index)
+		var rounds_before: int = actor.hybrid.magazines[1]
 		shots.clear()
 		actor.controls.receive(1,0,2,2)
 		await create_timer(0.065).timeout
@@ -61,12 +62,14 @@ func run() -> void:
 		var bridge = actor.get_node("R8VisualBridge")
 		check(bridge._was_active, "Arma modular %d en el disparo" % index)
 		var kit = actor.hybrid.get_script().new()
+		kit.set_campaign(true)
 		kit.restore(actor.hybrid.snapshot())
-		check(kit.principal == index and kit.magazines[1] == {1: 3, 8: 11, 2: 15, 9: 21, 3: 1, 15: 2, 16: 3, 17: 9, 18: 0}[index], "Guarda arma y munición %d" % index)
+		check(kit.principal == index and kit.magazines[1] == rounds_before - 1, "Guarda arma y munición %d" % index)
 		await create_timer(0.9).timeout
 	actor.hybrid.mode = 2
 	for index in [10,14,12,11,13]:
 		actor.hybrid.set_secondary(index)
+		var rounds_before: int = actor.hybrid.magazines[2]
 		shots.clear()
 		actor.controls.receive(1,0,2,2)
 		await create_timer(0.065).timeout
@@ -77,8 +80,9 @@ func run() -> void:
 		var bridge = actor.get_node("R8VisualBridge")
 		check(bridge._was_active, "Secundaria %d con capas modulares" % index)
 		var kit = actor.hybrid.get_script().new()
+		kit.set_campaign(true)
 		kit.restore(actor.hybrid.snapshot())
-		check(kit.secondary == index and kit.magazines[2] == {10: 4, 14: 5, 12: 5, 11: 4, 13: 3}[index], "Guarda secundaria %d y cargador" % index)
+		check(kit.secondary == index and kit.magazines[2] == rounds_before - 1, "Guarda secundaria %d y cargador" % index)
 		await create_timer(0.7).timeout
 	actor.hybrid.set_blade("sable")
 	actor.hybrid.mode = 3

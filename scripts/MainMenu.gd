@@ -26,13 +26,17 @@ const DIFFICULTY := preload("res://scripts/CampaignDifficulty.gd")
 	options_page: $Home/Panel/Buttons/Options,
 	control_page: $Center/Options/Controls,
 	audio_page: $Center/Options/Audio,
-	$Center/Credits: $Center/Options/Credits,
+	$Center/Credits: $Home/Panel/Buttons/Credits,
 }
 
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_build_competitive_home()
+	for section in sections:
+		var title := section.get_node_or_null("Title") as Label
+		if title and title.theme_type_variation == &"":
+			title.theme_type_variation = &"InterfaceHeading"
 	Sound.play_stage(0)
 	$Center/Audio/Music.set_value_no_signal(Sound.music_level)
 	$Center/Audio/Effects.set_value_no_signal(Sound.effects_level)
@@ -64,7 +68,16 @@ func _ready() -> void:
 	$Center/Roster/Abilities.pressed.connect(Campaign.open_roster_gallery.bind(true))
 	$Center/Roster/Profiles.pressed.connect(Campaign.open_roster_gallery)
 	$Home/Panel/Buttons/Options.pressed.connect(_open_section.bind(options_page))
-	$Center/Options/Credits.pressed.connect(_open_section.bind($Center/Credits))
+	for credits: Button in [$Home/Panel/Buttons/Credits, $Center/Options/Credits]:
+		credits.pressed.connect(func() -> void:
+			sections[$Center/Credits as Control] = credits
+			_open_section($Center/Credits)
+		)
+	var character_button: Button = $Home/Panel/Buttons/Characters
+	character_button.reparent(play_page, false)
+	play_page.move_child(character_button, play_page.get_node("Back").get_index())
+	character_button.theme_type_variation = &""
+	character_button.text = "Personajes"
 	$Center/Options/Display.pressed.connect(func() -> void: DisplayPreferences.open_panel(self))
 	$Center/History/Market.pressed.connect(func() -> void: Campaign.open_market(self, "Mercado"))
 	_refresh_difficulty()
@@ -99,40 +112,70 @@ func _ready() -> void:
 		create_tween().tween_property($Home, "modulate:a", 1.0, 0.42)
 
 
-# Recupera el fondo cinematográfico original y su tema arcade. Sin retratos jugables.
 func _build_competitive_home() -> void:
-	$Backdrop.texture = preload("res://assets/ui/menu/plaza_cine_colombiano.png")
+	var cover := preload("res://assets/ui/r15/paisaje.tres")
+	var submenu_cover := preload("res://assets/levels/campaign_art/estacion_panorama.png")
+	$Backdrop.texture = cover
 	$Backdrop.modulate = Color.WHITE
 	$Backdrop.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	$Backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	$Backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	$Shade.color = Color(0.055, 0.035, 0.025, 0.60)
-	main_buttons.custom_minimum_size.x = 310
-	main_buttons.add_theme_constant_override("separation", 7)
+	$Backdrop.stretch_mode = TextureRect.STRETCH_SCALE
+	var divider := 570.0 / 1670.0
+	$Backdrop.set_anchor_and_offset(SIDE_LEFT, divider, 0)
+	var side := TextureRect.new()
+	side.name = "PanelLateral"
+	side.texture = preload("res://assets/ui/r15/panel-lateral.tres")
+	side.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	side.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	side.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	add_child(side)
+	move_child(side, $Backdrop.get_index() + 1)
+	side.set_anchor_and_offset(SIDE_RIGHT, divider, 0)
+	side.set_anchor_and_offset(SIDE_BOTTOM, 1.0, 0)
+	$Shade.color = Color("#130d16b8")
+	main_page.set_anchor_and_offset(SIDE_LEFT, 0.053, 0)
+	main_page.set_anchor_and_offset(SIDE_RIGHT, 0.315, 0)
+	main_page.set_anchor_and_offset(SIDE_TOP, 0.229, 0)
+	main_page.set_anchor_and_offset(SIDE_BOTTOM, 0.799, 0)
+	main_buttons.custom_minimum_size.x = 229
+	main_buttons.add_theme_constant_override("separation", 9)
+	main_buttons.move_child(new_button, 0)
+	var home_icons := {
+		&"New": preload("res://assets/ui/r15/campana.png"),
+		&"Versus": preload("res://assets/ui/r15/multijugador.png"),
+		&"Options": preload("res://assets/ui/r15/opciones.png"),
+		&"Credits": preload("res://assets/ui/r15/creditos.png"),
+		&"Quit": preload("res://assets/ui/r15/salir.png"),
+	}
 	for button in main_buttons.get_children():
 		if button is Button:
-			button.custom_minimum_size.y = 48
+			button.custom_minimum_size = Vector2(0, 49)
 			button.theme_type_variation = &"HomeArcadeButton"
-	# El título ocupa el espacio libre sobre la botonera, no sustituye el fondo.
-	var masthead := Label.new()
+			button.add_theme_font_size_override("font_size", 18)
+			button.add_theme_constant_override("icon_max_width", 29)
+			if home_icons.has(button.name):
+				button.icon = home_icons[button.name]
+				for state in [&"icon_normal_color", &"icon_focus_color", &"icon_hover_color", &"icon_pressed_color"]:
+					button.add_theme_color_override(state, Color.WHITE)
+	var masthead := TextureRect.new()
 	masthead.name = "RetroTitle"
-	masthead.text = "ColombWar"
 	masthead.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	masthead.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	masthead.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	masthead.add_theme_font_size_override("font_size", 44)
-	masthead.add_theme_color_override("font_color", Color("#ffe1a2"))
-	masthead.add_theme_color_override("font_outline_color", Color("#38212a"))
-	masthead.add_theme_constant_override("outline_size", 9)
-	masthead.add_theme_color_override("font_shadow_color", Color("#221725"))
-	masthead.add_theme_constant_override("shadow_offset_y", 4)
+	masthead.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	masthead.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	masthead.texture = preload("res://assets/ui/r15/logotipo.png")
+	masthead.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	add_child(masthead)
-	masthead.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	masthead.offset_top = 28
-	masthead.offset_bottom = 99
+	masthead.set_anchor_and_offset(SIDE_RIGHT, 0.966, 0)
+	masthead.set_anchor_and_offset(SIDE_LEFT, 0.449, 0)
+	masthead.set_anchor_and_offset(SIDE_BOTTOM, 0.460, 0)
+	masthead.set_anchor_and_offset(SIDE_TOP, 0.002, 0)
 	main_page.visibility_changed.connect(func() -> void:
 		$Shade.visible = not main_page.visible
 		masthead.visible = main_page.visible
+		side.visible = main_page.visible
+		$Backdrop.set_anchor_and_offset(SIDE_LEFT, divider if main_page.visible else 0, 0)
+		$Backdrop.stretch_mode = TextureRect.STRETCH_SCALE if main_page.visible else TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		$Backdrop.texture = cover if main_page.visible else submenu_cover
 	)
 
 

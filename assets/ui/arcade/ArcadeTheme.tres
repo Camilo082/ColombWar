@@ -1,91 +1,100 @@
-[gd_resource type="Theme" load_steps=25 format=3]
+[gd_resource type="Theme" load_steps=27 format=3]
 
-[ext_resource type="FontFile" path="res://assets/ui/menu/fuente_arcade.ttf" id="1"]
+[ext_resource type="FontFile" path="res://assets/ui/r15/cormorantgaramond.ttf" id="1"]
 
-[ext_resource type="Texture2D" path="res://assets/ui/arcade/marcos.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/boton_normal.png" id="3_home"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/boton_hover.png" id="4_home"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/boton_presionado.png" id="5_home"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/boton_desactivado.png" id="6_home"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu/panel_marco.png" id="7_panel"]
 
+[ext_resource type="FontFile" path="res://assets/ui/r15/cinzel.ttf" id="8_display"]
+[ext_resource type="FontFile" path="res://assets/ui/r15/cinzeldecorative.ttf" id="9_heading"]
+[ext_resource type="Texture2D" path="res://assets/ui/r15/marco.png" id="10_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/r15/carmesi.png" id="11_focus"]
+
+[sub_resource type="FontVariation" id="Prose"]
+base_font = ExtResource("1")
+variation_opentype = {2003265652: 550}
+
+[sub_resource type="FontVariation" id="ButtonFace"]
+base_font = ExtResource("8_display")
+variation_opentype = {2003265652: 580}
+
 [sub_resource type="StyleBoxTexture" id="Normal"]
-content_margin_left = 22.0
-content_margin_top = 8.0
-content_margin_right = 22.0
-content_margin_bottom = 11.0
-texture = ExtResource("2")
-region_rect = Rect2(0, 0, 144, 42)
-texture_margin_left = 19.0
+content_margin_left = 16.0
+content_margin_top = 5.0
+content_margin_right = 16.0
+content_margin_bottom = 7.0
+texture = ExtResource("10_frame")
+texture_margin_left = 34.0
 texture_margin_top = 11.0
-texture_margin_right = 19.0
-texture_margin_bottom = 13.0
+texture_margin_right = 34.0
+texture_margin_bottom = 11.0
+
 [sub_resource type="StyleBoxTexture" id="Hover"]
-content_margin_left = 22.0
-content_margin_top = 8.0
-content_margin_right = 22.0
-content_margin_bottom = 11.0
-texture = ExtResource("2")
-region_rect = Rect2(0, 42, 144, 42)
-texture_margin_left = 19.0
+content_margin_left = 16.0
+content_margin_top = 5.0
+content_margin_right = 16.0
+content_margin_bottom = 7.0
+texture = ExtResource("10_frame")
+texture_margin_left = 34.0
 texture_margin_top = 11.0
-texture_margin_right = 19.0
-texture_margin_bottom = 13.0
+texture_margin_right = 34.0
+texture_margin_bottom = 11.0
+modulate_color = Color(1.13, 1.05, 0.95, 1)
+
 [sub_resource type="StyleBoxTexture" id="Pressed"]
-content_margin_left = 22.0
-content_margin_top = 8.0
-content_margin_right = 22.0
-content_margin_bottom = 11.0
-texture = ExtResource("2")
-region_rect = Rect2(0, 84, 144, 42)
-texture_margin_left = 19.0
+content_margin_left = 16.0
+content_margin_top = 5.0
+content_margin_right = 16.0
+content_margin_bottom = 7.0
+texture = ExtResource("11_focus")
+texture_margin_left = 34.0
 texture_margin_top = 11.0
-texture_margin_right = 19.0
-texture_margin_bottom = 13.0
+texture_margin_right = 34.0
+texture_margin_bottom = 11.0
+modulate_color = Color(0.68, 0.62, 0.58, 1)
+
 [sub_resource type="StyleBoxTexture" id="Selected"]
-content_margin_left = 22.0
-content_margin_top = 8.0
-content_margin_right = 22.0
-content_margin_bottom = 11.0
-texture = ExtResource("2")
-region_rect = Rect2(0, 126, 144, 42)
-texture_margin_left = 19.0
+content_margin_left = 16.0
+content_margin_top = 5.0
+content_margin_right = 16.0
+content_margin_bottom = 7.0
+texture = ExtResource("11_focus")
+texture_margin_left = 34.0
 texture_margin_top = 11.0
-texture_margin_right = 19.0
-texture_margin_bottom = 13.0
+texture_margin_right = 34.0
+texture_margin_bottom = 11.0
+
 [sub_resource type="StyleBoxTexture" id="SelectedHover"]
-content_margin_left = 22.0
-content_margin_top = 8.0
-content_margin_right = 22.0
-content_margin_bottom = 11.0
-texture = ExtResource("2")
-region_rect = Rect2(0, 168, 144, 42)
-texture_margin_left = 19.0
+content_margin_left = 16.0
+content_margin_top = 5.0
+content_margin_right = 16.0
+content_margin_bottom = 7.0
+texture = ExtResource("11_focus")
+texture_margin_left = 34.0
 texture_margin_top = 11.0
-texture_margin_right = 19.0
-texture_margin_bottom = 13.0
+texture_margin_right = 34.0
+texture_margin_bottom = 11.0
+modulate_color = Color(1.13, 1, 0.88, 1)
+
 [sub_resource type="StyleBoxTexture" id="Disabled"]
-content_margin_left = 22.0
-content_margin_top = 8.0
-content_margin_right = 22.0
-content_margin_bottom = 11.0
-texture = ExtResource("2")
-region_rect = Rect2(0, 210, 144, 42)
-texture_margin_left = 19.0
+content_margin_left = 16.0
+content_margin_top = 5.0
+content_margin_right = 16.0
+content_margin_bottom = 7.0
+texture = ExtResource("10_frame")
+texture_margin_left = 34.0
 texture_margin_top = 11.0
-texture_margin_right = 19.0
-texture_margin_bottom = 13.0
+texture_margin_right = 34.0
+texture_margin_bottom = 11.0
+modulate_color = Color(0.55, 0.55, 0.59, 0.76)
+
 [sub_resource type="StyleBoxTexture" id="Focus"]
-content_margin_left = 22.0
-content_margin_top = 8.0
-content_margin_right = 22.0
-content_margin_bottom = 11.0
-texture = ExtResource("2")
-region_rect = Rect2(0, 252, 144, 42)
-texture_margin_left = 19.0
+texture = ExtResource("11_focus")
+draw_center = false
+texture_margin_left = 34.0
 texture_margin_top = 11.0
-texture_margin_right = 19.0
-texture_margin_bottom = 13.0
+texture_margin_right = 34.0
+texture_margin_bottom = 11.0
+modulate_color = Color(1.12, 1.05, 0.91, 0.44)
 
 [sub_resource type="StyleBoxFlat" id="Popup"]
 content_margin_left = 8.0
@@ -118,48 +127,51 @@ bg_color = Color(0.35, 0.62, 0.55, 1)
 bg_color = Color(0.57, 0.80, 0.71, 1)
 
 [sub_resource type="StyleBoxTexture" id="HomeNormal"]
-content_margin_left = 35.0
-content_margin_top = 8.0
-content_margin_right = 35.0
-content_margin_bottom = 11.0
-texture = ExtResource("3_home")
+content_margin_left = 21.0
+content_margin_top = 6.0
+content_margin_right = 21.0
+content_margin_bottom = 7.0
+texture = ExtResource("10_frame")
 texture_margin_left = 34.0
-texture_margin_top = 13.0
+texture_margin_top = 11.0
 texture_margin_right = 34.0
-texture_margin_bottom = 13.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="HomeHover"]
-content_margin_left = 35.0
-content_margin_top = 8.0
-content_margin_right = 35.0
-content_margin_bottom = 11.0
-texture = ExtResource("4_home")
+content_margin_left = 21.0
+content_margin_top = 6.0
+content_margin_right = 21.0
+content_margin_bottom = 7.0
+texture = ExtResource("10_frame")
 texture_margin_left = 34.0
-texture_margin_top = 13.0
+texture_margin_top = 11.0
 texture_margin_right = 34.0
-texture_margin_bottom = 13.0
+texture_margin_bottom = 11.0
+modulate_color = Color(1.16, 1.09, 0.97, 1)
 
 [sub_resource type="StyleBoxTexture" id="HomePressed"]
-content_margin_left = 35.0
-content_margin_top = 8.0
-content_margin_right = 35.0
-content_margin_bottom = 11.0
-texture = ExtResource("5_home")
+content_margin_left = 21.0
+content_margin_top = 6.0
+content_margin_right = 21.0
+content_margin_bottom = 7.0
+texture = ExtResource("11_focus")
 texture_margin_left = 34.0
-texture_margin_top = 13.0
+texture_margin_top = 11.0
 texture_margin_right = 34.0
-texture_margin_bottom = 13.0
+texture_margin_bottom = 11.0
+modulate_color = Color(0.70, 0.64, 0.60, 1)
 
 [sub_resource type="StyleBoxTexture" id="HomeDisabled"]
-content_margin_left = 35.0
-content_margin_top = 8.0
-content_margin_right = 35.0
-content_margin_bottom = 11.0
-texture = ExtResource("6_home")
+content_margin_left = 21.0
+content_margin_top = 6.0
+content_margin_right = 21.0
+content_margin_bottom = 7.0
+texture = ExtResource("10_frame")
 texture_margin_left = 34.0
-texture_margin_top = 13.0
+texture_margin_top = 11.0
 texture_margin_right = 34.0
-texture_margin_bottom = 13.0
+texture_margin_bottom = 11.0
+modulate_color = Color(0.58, 0.56, 0.60, 0.8)
 
 [sub_resource type="StyleBoxTexture" id="ArcadePanel"]
 content_margin_left = 24.0
@@ -175,9 +187,15 @@ axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 modulate_color = Color(0.8, 0.77, 0.77, 1)
 
+[sub_resource type="StyleBoxTexture" id="Separator"]
+texture = ExtResource("10_frame")
+region_rect = Rect2(34, 0, 232, 11)
+texture_margin_left = 12.0
+texture_margin_right = 12.0
+
 [resource]
-default_font = ExtResource("1")
-default_font_size = 16
+default_font = SubResource("Prose")
+default_font_size = 18
 Button/constants/h_separation = 8
 Button/colors/font_color = Color(0.99, 0.91, 0.76, 1)
 Button/colors/font_focus_color = Color(1, 0.97, 0.86, 1)
@@ -238,3 +256,41 @@ PopupMenu/styles/hover = SubResource("PopupHover")
 HSlider/styles/slider = SubResource("SliderTrack")
 HSlider/styles/grabber_area = SubResource("SliderFill")
 HSlider/styles/grabber_area_highlight = SubResource("SliderHighlight")
+
+Button/fonts/font = SubResource("ButtonFace")
+Button/font_sizes/font_size = 16
+OptionButton/fonts/font = SubResource("ButtonFace")
+OptionButton/font_sizes/font_size = 14
+CheckButton/fonts/font = SubResource("ButtonFace")
+CheckButton/font_sizes/font_size = 14
+PopupMenu/fonts/font = ExtResource("8_display")
+PopupMenu/font_sizes/font_size = 14
+GothicHeading/base_type = &"Label"
+GothicHeading/fonts/font = ExtResource("9_heading")
+Label/colors/font_color = Color(0.98, 0.91, 0.77, 1)
+RichTextLabel/colors/default_color = Color(0.98, 0.91, 0.77, 1)
+Panel/styles/panel = SubResource("ArcadePanel")
+PanelContainer/styles/panel = SubResource("ArcadePanel")
+Window/styles/embedded_border = SubResource("ArcadePanel")
+ProgressBar/styles/background = SubResource("SliderTrack")
+ProgressBar/styles/fill = SubResource("SliderFill")
+LineEdit/styles/normal = SubResource("Popup")
+LineEdit/styles/focus = SubResource("Focus")
+ItemList/styles/panel = SubResource("Popup")
+ItemList/styles/selected = SubResource("PopupHover")
+ArcadeFocusButton/base_type = &"Button"
+ArcadeFocusButton/styles/normal = SubResource("Selected")
+ArcadeFocusButton/styles/hover = SubResource("SelectedHover")
+HomeFocusButton/base_type = &"HomeArcadeButton"
+HomeFocusButton/styles/normal = SubResource("Selected")
+HomeFocusButton/styles/hover = SubResource("SelectedHover")
+HudReadout/base_type = &"Label"
+HudReadout/fonts/font = ExtResource("8_display")
+Button/colors/icon_normal_color = Color(1, 0.80, 0.43, 1)
+Button/colors/icon_focus_color = Color(1, 0.87, 0.53, 1)
+Button/colors/icon_hover_color = Color(1, 0.89, 0.58, 1)
+Button/colors/icon_pressed_color = Color(0.91, 0.65, 0.36, 1)
+InterfaceHeading/base_type = &"Label"
+InterfaceHeading/fonts/font = ExtResource("8_display")
+HSeparator/constants/separation = 5
+HSeparator/styles/separator = SubResource("Separator")

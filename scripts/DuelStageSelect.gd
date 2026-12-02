@@ -28,6 +28,7 @@ func _ready() -> void:
 	for index in stage_buttons.size():
 		var button := stage_buttons[index]
 		button.text = STAGES.TITLES[index]
+		button.add_theme_font_size_override("font_size", 13)
 		button.focus_entered.connect(_select.bind(index))
 		button.pressed.connect(_select.bind(index))
 	confirm_button.pressed.connect(_confirm)

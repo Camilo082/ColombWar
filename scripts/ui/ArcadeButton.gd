@@ -32,7 +32,7 @@ var _target := Vector2.ZERO
 func _ready() -> void:
 	if theme == null:
 		theme = SKIN
-	texture_filter = TEXTURE_FILTER_NEAREST
+	texture_filter = TEXTURE_FILTER_LINEAR
 	mouse_default_cursor_shape = CURSOR_POINTING_HAND
 	text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_base_modulate = self_modulate
@@ -80,10 +80,15 @@ func _apply_symbol() -> void:
 
 
 func _sync_feedback() -> void:
-	if theme_type_variation in [&"", SELECTED_STYLE]:
-		var variation: StringName = SELECTED_STYLE if toggle_mode and button_pressed and not _held else &""
-		if theme_type_variation != variation:
-			theme_type_variation = variation
+	var focused := has_focus() and not disabled
+	var variation := theme_type_variation
+	match theme_type_variation:
+		&"", SELECTED_STYLE, &"ArcadeFocusButton":
+			variation = SELECTED_STYLE if toggle_mode and button_pressed and not _held else &"ArcadeFocusButton" if focused else &""
+		&"HomeArcadeButton", &"HomeFocusButton":
+			variation = &"HomeFocusButton" if focused else &"HomeArcadeButton"
+	if theme_type_variation != variation:
+		theme_type_variation = variation
 
 	var highlighted := not disabled and (is_hovered() or has_focus())
 	var target := Vector2(float(highlighted), float(not disabled and _held))

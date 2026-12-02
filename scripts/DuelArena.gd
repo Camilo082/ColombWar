@@ -590,14 +590,15 @@ func _finish(winner: int) -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.add_child(center)
 	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel", ArcadeStyle.plaque(Color("#321d26"), Color("#e5aa54")))
+	frame.add_theme_stylebox_override("panel", ArcadeStyle.window_frame(Color("#321d26")))
 	center.add_child(frame)
 	var panel := VBoxContainer.new()
 	panel.custom_minimum_size.x = 294
 	panel.add_theme_constant_override("separation", 8)
 	frame.add_child(panel)
 	var title := Label.new()
-	title.add_theme_font_size_override("font_size", 34)
+	title.theme_type_variation = &"GothicHeading"
+	title.add_theme_font_size_override("font_size", 28)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_color_override("font_color", Color("#ffcb67"))
 	title.text = "¡VICTORIA!"

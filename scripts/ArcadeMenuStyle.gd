@@ -34,3 +34,13 @@ static func plaque(fill: Color, edge: Color) -> StyleBoxFlat:
 	style.content_margin_top = 6
 	style.content_margin_bottom = 6
 	return style
+
+
+static func window_frame(tint: Color) -> StyleBoxTexture:
+	var frame := ARCADE.get_stylebox("panel", "ArcadeModalPanel").duplicate() as StyleBoxTexture
+	frame.modulate_color *= tint.lerp(Color.WHITE, 0.73)
+	frame.content_margin_left = 14
+	frame.content_margin_right = 14
+	frame.content_margin_top = 6
+	frame.content_margin_bottom = 6
+	return frame

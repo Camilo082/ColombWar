@@ -881,3 +881,9 @@ Las rondas automatizadas por K.O. con dos, tres y cuatro participantes duraron 2
 ## R14 · Campaña cooperativa local
 
 Se retiró la leyenda «DISEÑO APROBADO». La selección por turnos confirma cada jugador desde su mando asignado y conserva los puestos al cambiar de nivel o reconectar. Con un solo mando se mantiene la configuración teclado y mando. Pasaron las pruebas automatizadas de los siete niveles, el selector, guardados, versus y torneo. Los cinco libreros conservaron sus colisiones y visibilidad lógica en la prueba del Congreso. La intermitencia visual y los reemplazos que carecen de una referencia inequívoca quedan pendientes, al igual que la prueba con dos mandos físicos.
+
+## R15 · Interfaz gótica
+
+La portada usa la referencia aprobada con paisaje, panel lateral, logotipo, iconos y botones separados. El tema compartido aplica marcos, estados y tres familias tipográficas con licencia OFL a los menús y al HUD. La entrada «Multijugador» conserva las modalidades locales y LAN, y el acceso a personajes está en Campaña.
+
+La prueba gráfica pasó en 1280 × 720, 1366 × 768, 1920 × 1080 y 2560 × 1440, incluida navegación con teclado, ratón y un evento de mando simulado. Pasaron las regresiones de los siete niveles, guardados, torneo, versus y LAN entre procesos. El ensayo de salto al balcón de embajadores falla también en R13.1. Comparación y registros en `D:/ColombWar-R14-R15`.

@@ -106,11 +106,9 @@ func _ready() -> void:
 	photograph.add_child(preview)
 	status = _label(details, "", 13, GOLD)
 	objective = _label(details, "", 15, Color("#f2e5ca"))
-	objective.add_theme_font_override("font",ThemeDB.fallback_font)
 	objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	objective.custom_minimum_size.y = 41
 	reward = _label(details, "", 13, MINT)
-	reward.add_theme_font_override("font",ThemeDB.fallback_font)
 	reward.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	reward.custom_minimum_size.y = 28
 	play = _action(details, "JUGAR", ArcadeButton.Symbol.PLAY, _play)

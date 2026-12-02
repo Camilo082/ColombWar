@@ -35,13 +35,15 @@ func configure(crew: Array[Node]) -> void:
 		content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		strip.add_child(content)
 		var label := Label.new()
+		label.theme_type_variation = &"HudReadout"
 		label.add_theme_font_size_override("font_size", 14)
 		label.add_theme_color_override("font_color", Color("#ffdaa3"))
 		content.add_child(label)
 		labels.append(label)
-		health_bars.append(_bar(content, Color("#e3655c"), 8))
-		energy_bars.append(_bar(content, Color("#62d7df"), 5))
+		health_bars.append(_bar(content, Color("#cf564f"), 8))
+		energy_bars.append(_bar(content, Color("#76c7c5"), 5))
 		var ability := Label.new()
+		ability.theme_type_variation = &"HudReadout"
 		ability.add_theme_font_size_override("font_size", 11)
 		content.add_child(ability)
 		abilities.append(ability)
@@ -56,7 +58,9 @@ func _bar(parent: Control, ink: Color, height: float) -> ProgressBar:
 	bar.custom_minimum_size.y = height
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var background := StyleBoxFlat.new()
-	background.bg_color = Color("#17141d")
+	background.bg_color = Color("#19151e")
+	background.border_color = Color("#8c6439")
+	background.set_border_width_all(1)
 	var fill := StyleBoxFlat.new()
 	fill.bg_color = ink
 	bar.add_theme_stylebox_override("background", background)

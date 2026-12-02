@@ -1,7 +1,7 @@
 extends CanvasLayer
 
 const Regions = preload("res://scripts/r9_extensos/Regions.gd")
-const DisplayFont := preload("res://assets/ui/menu/fuente_arcade.ttf")
+const DisplayFont := preload("res://assets/ui/r15/cinzeldecorative.ttf")
 const Style := preload("res://scripts/ArcadeMenuStyle.gd")
 const BACKDROPS := [
 	"congreso_art/portico/portada.png",
@@ -48,7 +48,7 @@ func present(level: int, resuming: bool) -> void:
 
 	var frame := PanelContainer.new()
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var plaque := Style.plaque(Color("#191620ec"), accent.darkened(0.24))
+	var plaque := Style.window_frame(Color("#191620ec"))
 	plaque.content_margin_left = 24.0
 	plaque.content_margin_right = 24.0
 	plaque.content_margin_top = 17.0

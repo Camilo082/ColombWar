@@ -20,7 +20,7 @@ func _ready() -> void:
 	center.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	add_child(center)
 	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel", ArcadeStyle.plaque(Color("#192724f4"), Color("#b98f52")))
+	frame.add_theme_stylebox_override("panel", ArcadeStyle.window_frame(Color("#192724f4")))
 	center.add_child(frame)
 	var panel := VBoxContainer.new()
 	panel.custom_minimum_size.x = 540
@@ -59,7 +59,6 @@ func _ready() -> void:
 	panel.add_child(shake)
 	status = Label.new()
 	status.text = "Selecciona una acción para cambiar su tecla."
-	status.add_theme_font_override("font", ThemeDB.fallback_font)
 	status.add_theme_color_override("font_color", Color("#a1cfb9"))
 	panel.add_child(status)
 	var actions := HBoxContainer.new()

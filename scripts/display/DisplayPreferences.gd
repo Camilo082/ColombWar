@@ -21,8 +21,12 @@ var restore_state: Dictionary = {}
 var preview_timer: Timer
 var panel: CanvasLayer
 var native := false
+var interface_theme: Theme
 
 func _ready() -> void:
+	interface_theme = load("res://assets/ui/arcade/ArcadeTheme.tres") as Theme
+	get_window().theme = interface_theme
+	get_tree().node_added.connect(_theme_canvas_root)
 	process_mode = PROCESS_MODE_ALWAYS
 	native = DisplayServer.get_name() != "headless"
 	preview_timer = Timer.new()
@@ -31,6 +35,12 @@ func _ready() -> void:
 	add_child(preview_timer)
 	preview_timer.timeout.connect(revert)
 	load_preferences()
+
+func _theme_canvas_root(node: Node) -> void:
+	var control := node as Control
+	if control and control.theme == null and not control.get_parent() is Control:
+		control.theme = interface_theme
+
 
 func load_preferences() -> void:
 	var file := ConfigFile.new()

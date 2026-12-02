@@ -80,7 +80,9 @@ func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	light = _make_spotlight()
 	heading = _label(self, "SELECCIÓN DE PERSONAJE", 14, GOLD)
-	nameplate = _label(self, "", 48, IVORY)
+	heading.theme_type_variation = &"GothicHeading"
+	nameplate = _label(self, "", 43, IVORY)
+	nameplate.add_theme_font_override("font", preload("res://assets/ui/r15/cinzel.ttf"))
 	nameplate.add_theme_color_override("font_outline_color", Color("#161321"))
 	nameplate.add_theme_constant_override("outline_size", 5)
 	help = _label(self, "", 13, IVORY, true)
@@ -214,8 +216,8 @@ func _label(parent: Control, caption: String, pixels: int, color: Color, prose :
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_font_size_override("font_size", pixels)
 	label.add_theme_color_override("font_color", color)
-	if prose:
-		label.add_theme_font_override("font", ThemeDB.fallback_font)
+	if not prose:
+		label.theme_type_variation = &"InterfaceHeading"
 	parent.add_child(label)
 	return label
 
@@ -255,8 +257,7 @@ func _arrow(caption: String, direction: int) -> void:
 func _build_details() -> void:
 	stats_panel = PanelContainer.new()
 	stats_panel.custom_minimum_size.x = 244.0
-	var box := ArcadeStyle.plaque(Color("#111e25ed"), Color("#ac8150"))
-	box.set_corner_radius_all(4)
+	var box := ArcadeStyle.window_frame(Color("#111e25ed"))
 	box.content_margin_top = 13.0
 	box.content_margin_bottom = 13.0
 	stats_panel.add_theme_stylebox_override("panel", box)
@@ -350,7 +351,7 @@ func _layout() -> void:
 	carousel.position = Vector2(floorf((size.x - carousel.size.x) / 2), floor_y - 14)
 	back_button.size = Vector2(139, 42)
 	back_button.position = Vector2(margin, floor_y + 54)
-	confirm_button.size = Vector2(157, 42)
+	confirm_button.size = Vector2(178, 42)
 	confirm_button.position = Vector2(size.x - margin - confirm_button.size.x, floor_y + 54)
 	help.position = Vector2(margin, floor_y - 39)
 	help.size.x = size.x - 2 * margin
@@ -525,7 +526,7 @@ func _preview_ability() -> void:
 	if showcase.sprite_frames.has_animation(animation):
 		master_showcase.hide()
 		showcase.show()
-		art_caption.text = "ANIMACIÓN VERSUS" if Campaign.duel_requested else "ANIMACIÓN DE CAMPAÑA"
+		art_caption.text = "ANIMACIÓN MULTIJUGADOR" if Campaign.duel_requested else "ANIMACIÓN DE CAMPAÑA"
 		showcase.stop()
 		showcase.play(animation)
 
@@ -577,7 +578,7 @@ func _refresh() -> void:
 	heading.text = "JUGADOR %d  /  %d" % [chosen.size() + 1, Campaign.requested_crew] if Campaign.requested_crew > 1 else "SELECCIÓN DE PERSONAJE"
 	help.visible = Campaign.duel_requested or Campaign.requested_crew > 1
 	if Campaign.duel_requested:
-		help.text = "Versus: disparo = ligero · cuerpo a cuerpo = fuerte · granada = guardia · arriba + fuerte = lanzador."
+		help.text = "Disparo: ligero · cuerpo a cuerpo: fuerte · granada: guardia · arriba + fuerte: lanzador."
 	elif help.visible:
 		_update_campaign_readiness()
 	_select(profile_ids.find(Roster.playable_id(Campaign.requested_profile)) if Campaign.requested_crew == 1 else 0)

@@ -17,8 +17,8 @@
 - Combina arriba o abajo con izquierda o derecha para disparar en diagonal. Suelta la dirección horizontal para disparar en vertical.
 - En campaña, mantén abajo y pulsa salto para bajar de una plataforma de un solo sentido. Mantén abajo y pulsa deslizarse para hacer guardia.
 - En versus, combina arriba con golpe fuerte para lanzar al rival, o encadena golpes ligeros a distancia corta.
-- Configura el número de jugadores en **Versus**. Los jugadores 3 y 4 pueden usar mando o CPU según el modo.
-- En **Versus → Configurar combate → Seleccionar personajes**, ajusta vidas, victorias, duración, equipo, CPU, arsenal inicial y suministros. Puedes activar o desactivar granadas y habilidades. El modo de puños y cuchillo admite suministros de vida y energía, y conserva las habilidades si están habilitadas.
+- Configura el número de jugadores en **Multijugador**. Los jugadores 3 y 4 pueden usar mando o CPU según el modo.
+- En **Multijugador → Configurar combate → Seleccionar personajes**, ajusta vidas, victorias, duración, equipo, CPU, arsenal inicial y suministros. Puedes activar o desactivar granadas y habilidades. El modo de puños y cuchillo admite suministros de vida y energía, y conserva las habilidades si están habilitadas.
 - En versus, si activas granadas, **G**, **M** o **LB** lanza una cuando tienes existencias. Usa abajo + deslizarse para defender mientras llevas una granada.
 - El versus local comienza con tres vidas y armas mixtas. Al reaparecer tienes hasta dos segundos de protección, que se cancela si atacas.
 - En versus, si activas granadas, **G**, **M** o **LB** lanza una cuando tienes existencias. Usa abajo + deslizarse para defender mientras llevas una granada.

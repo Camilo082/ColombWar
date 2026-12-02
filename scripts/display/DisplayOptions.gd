@@ -26,7 +26,7 @@ func _ready() -> void:
 	scrim.add_child(center)
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel", ArcadeStyle.plaque(Color("#202e2d"), Color("#c79b65")))
+	frame.add_theme_stylebox_override("panel", ArcadeStyle.window_frame(Color("#202e2d")))
 	center.add_child(frame)
 	var body := VBoxContainer.new()
 	body.add_theme_constant_override("separation", 9)

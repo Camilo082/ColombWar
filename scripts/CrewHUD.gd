@@ -46,6 +46,7 @@ func configure(crew: Array[Node]) -> void:
 		stack.add_theme_constant_override("separation", 1)
 		card.add_child(stack)
 		var title := Label.new()
+		title.theme_type_variation = &"HudReadout"
 		var label := Label.new()
 		for line in [title, label]:
 			line.add_theme_font_size_override("font_size", 12 if row != null else 13)
@@ -67,13 +68,20 @@ func _process(delta: float) -> void:
 
 
 func _refresh() -> void:
+	var connected := Input.get_connected_joypads()
 	for index in range(players.size()):
 		var player = players[index]
 		var ability: String = player.ability_status()
 		var weapon: String = player.weapon_title()
 		var extras := ""
-		if not LanSession.playing and index > 0 and player.controls.locked_slot and player.controls.assigned_joypad < 0:
-			extras = " · Teclado" if index == 1 else " · Conecta mando"
+		if not LanSession.playing and player.controls.locked_slot:
+			var device: int = player.controls.assigned_joypad
+			if device >= 0:
+				extras = " · Mando %d" % (device + 1) if connected.has(device) else " · Mando desconectado"
+			elif index < 2:
+				extras = " · Teclado"
+			else:
+				extras = " · Conecta mando"
 		if player.boost_left > 0.0:
 			extras += " · Mejora %.0f s" % ceilf(player.boost_left)
 		titles[index].text = "J%d  %s%s" % [index + 1, player.profile.title, extras]
