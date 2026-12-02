@@ -28,7 +28,8 @@ func run() -> void:
 		else:
 			LanSession.start()
 	else:
-		LanSession.join("127.0.0.1", port, code)
+		var host_address := OS.get_environment("R22_LAN_ADDRESS").strip_edges()
+		LanSession.join(host_address if not host_address.is_empty() else "127.0.0.1", port, code)
 		for tick in 540:
 			if LanSession.roster.has(multiplayer.get_unique_id()):
 				break

@@ -9,6 +9,7 @@ const CombatEffect = preload("res://scripts/CombatEffect.gd")
 const MAX_PEERS: int = 4
 const TOURNAMENT_LIMIT := 8
 const BRACKET := preload("res://scripts/OnlineBracket.gd")
+const Discovery := preload("res://scripts/LanDiscovery.gd")
 const DYNAMIC_SCENES := [
 	"res://scenes/Projectile.tscn", "res://scenes/EnemyProjectile.tscn",
 	"res://scenes/Grenade.tscn", "res://scenes/Pickup.tscn", "res://scenes/AmmoBox.tscn",
@@ -53,6 +54,10 @@ var tournament_rounds := 1
 var tournament_seconds := 90
 var local_device := -1
 var tournament_ties := 0
+var connection_mode := "lan"
+var hosting_port := 0
+var host_endpoint := ""
+var announcement := Discovery.new()
 
 
 func _ready() -> void:
@@ -75,7 +80,8 @@ func is_host() -> bool:
 	return active() and multiplayer.is_server()
 
 
-func open_lobby() -> void:
+func open_lobby(mode := "lan") -> void:
+	connection_mode = mode
 	get_tree().change_scene_to_file(LOBBY)
 
 
@@ -85,6 +91,7 @@ func host(port: int, code := "") -> void:
 		_status("El puerto UDP debe estar entre 1024 y 65535.")
 		return
 	var peer := ENetMultiplayerPeer.new()
+	peer.set_bind_ip("0.0.0.0")
 	var result := peer.create_server(port, TOURNAMENT_LIMIT - 1)
 	if result != OK:
 		_status("No se pudo alojar: %s" % error_string(result))
@@ -93,10 +100,20 @@ func host(port: int, code := "") -> void:
 	multiplayer.multiplayer_peer = peer
 	roster[1] = [0, false]
 	var addresses: Array[String] = []
+	var overlay_addresses: Array[String] = []
 	for address in IP.get_local_addresses():
 		if address.contains(".") and not address.begins_with("127.") and not address.begins_with("169.254."):
-			addresses.append(address)
-	_status("UDP %d · IP: %s" % [port, ", ".join(addresses) if not addresses.is_empty() else "127.0.0.1"])
+			var octets := address.split(".")
+			if octets[0] == "100" and int(octets[1]) in range(64, 128):
+				overlay_addresses.append(address)
+			else:
+				addresses.append(address)
+	hosting_port = port
+	host_endpoint = "UDP %d · %s" % [port, ", ".join(addresses) if not addresses.is_empty() else "Sin IPv4 local detectada"]
+	if not overlay_addresses.is_empty():
+		host_endpoint += "\nRed privada 100.64/10 · " + ", ".join(overlay_addresses)
+	var discovery_ok := connection_mode == "internet" or announcement.listen() == OK
+	_status("Sala creada." if discovery_ok else "Sala creada. Búsqueda LAN no disponible; comparte la IP y el puerto.")
 
 
 func join(address: String, port: int, code := "") -> void:
@@ -117,10 +134,14 @@ func join(address: String, port: int, code := "") -> void:
 	multiplayer.multiplayer_peer = peer
 	join_target = "%s:%d" % [target, port]
 	join_timeout = 12.0
+	host_endpoint = join_target
 	_status("Conectando a %s por UDP…" % join_target)
 
 
 func disconnect_session() -> void:
+	announcement.socket.close()
+	hosting_port = 0
+	host_endpoint = ""
 	source = PlayerControls.new()
 	online_bracket = null
 	bracket_text = ""
@@ -186,6 +207,7 @@ func _room_auth_failed(peer_id: int) -> void:
 func leave() -> void:
 	disconnect_session()
 	get_tree().paused = false
+	Campaign.duel_menu_focus = &"LAN"
 	get_tree().change_scene_to_file(Campaign.MENU)
 
 
@@ -380,35 +402,27 @@ func _start_versus(arena_id: int, ids: Array[int], choices: Array[int], scores: 
 
 func attach_versus(arena: Node) -> void:
 	stage = arena
-	if not tournament_rules.is_empty():
-		_configure_tournament_inputs(arena)
-		if not is_host():
-			arena.set_physics_process(false)
-			arena.set_process(false)
-		return
 	if is_host():
-		for index in range(1, arena.crew.size()):
-			arena.crew[index].controls.remote = true
+		for index in arena.crew.size():
+			arena.crew[index].controls.remote = slot_ids[index] != 1
+			if slot_ids[index] == 1:
+				_configure_assigned_input(arena.crew[index].controls)
 	else:
 		arena.set_physics_process(false)
 		arena.set_process(false)
+		_configure_assigned_input(source)
 
 
-func _configure_tournament_inputs(arena: Node) -> void:
-	source.slot = 0
-	source.locked_slot = true
-	source.assigned_joypad = maxi(-1, local_device)
-	source.device_only = local_device >= 0
-	source.competitive = true
-	if is_host():
-		for index in arena.crew.size():
-			var controls = arena.crew[index].controls
-			controls.remote = slot_ids[index] != 1
-			controls.slot = 0
-			controls.locked_slot = true
-			controls.fixed_device = true
-			controls.assigned_joypad = source.assigned_joypad
-			controls.device_only = source.device_only
+func _configure_assigned_input(controls: RefCounted) -> void:
+	var local: Array = roster.get(multiplayer.get_unique_id(), [])
+	if local.size() < 4:
+		return
+	controls.slot = 0
+	controls.locked_slot = true
+	controls.fixed_device = true
+	controls.assigned_joypad = maxi(-1, local_device)
+	controls.device_only = local_device >= 0
+	controls.competitive = true
 
 
 func leave_versus() -> void:
@@ -480,7 +494,10 @@ func attach(level: Node) -> void:
 			var member = level.crew[index]
 			member.controls.remote = slot_ids[index] != 1
 			member.controls.solo = true
+			if slot_ids[index] == 1:
+				_configure_assigned_input(member.controls)
 		return
+	_configure_assigned_input(source)
 	level.process_mode = Node.PROCESS_MODE_DISABLED
 	level.get_node("LevelCamera").process_mode = Node.PROCESS_MODE_ALWAYS
 	level.get_node("CrewStatus").process_mode = Node.PROCESS_MODE_ALWAYS
@@ -501,6 +518,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if hosting_port > 0 and not playing and announcement.socket.is_bound():
+		announcement.reply(hosting_port, not room_key.is_empty())
 	if join_timeout > 0.0:
 		var peer := multiplayer.multiplayer_peer
 		if peer is ENetMultiplayerPeer and peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTING:

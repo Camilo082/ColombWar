@@ -56,11 +56,9 @@ func _ready() -> void:
 	)
 	new_button.pressed.connect(_open_section.bind(play_page))
 	$Center/Play/History.pressed.connect(_open_section.bind(history_page))
-	$Center/Multiplayer/Setup.pressed.connect(_open_section.bind($Center/DuelSetup))
 	$Center/Multiplayer/Coop.pressed.connect(_open_section.bind($Center/CoopSetup))
 	$Center/Controls/Diagnostics.pressed.connect(_open_diagnostics)
-	$Center/Multiplayer/Fair.pressed.connect(Campaign.start_fair)
-	$Center/Multiplayer/Tournament.pressed.connect(Campaign.request_tournament)
+	_build_multiplayer_pages()
 	$Center/Play/Training.pressed.connect(Campaign.start_training)
 	$Center/DuelSetup/Arena.pressed.connect(Campaign.open_duel_stage_select)
 	$Home/Panel/Buttons/Characters.pressed.connect(_open_section.bind($Center/Roster))
@@ -169,6 +167,19 @@ func _build_competitive_home() -> void:
 	masthead.set_anchor_and_offset(SIDE_LEFT, 0.449, 0)
 	masthead.set_anchor_and_offset(SIDE_BOTTOM, 0.460, 0)
 	masthead.set_anchor_and_offset(SIDE_TOP, 0.002, 0)
+	var version := str(ProjectSettings.get_setting("application/config/version"))
+	var version_label := Label.new()
+	version_label.text = "ColombWar " + version
+	version_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	version_label.add_theme_color_override("font_color", Color("#e7cda6"))
+	add_child(version_label)
+	version_label.set_anchors_and_offsets_preset(PRESET_BOTTOM_RIGHT)
+	version_label.position -= Vector2(16, 14)
+	version_label.grow_horizontal = GROW_DIRECTION_BEGIN
+	version_label.grow_vertical = GROW_DIRECTION_BEGIN
+	version_label.mouse_filter = MOUSE_FILTER_IGNORE
+	main_page.visibility_changed.connect(func() -> void: version_label.visible = main_page.visible)
+	$Center/Options/Title.text = "Opciones · " + version
 	main_page.visibility_changed.connect(func() -> void:
 		$Shade.visible = not main_page.visible
 		masthead.visible = main_page.visible
@@ -177,6 +188,55 @@ func _build_competitive_home() -> void:
 		$Backdrop.stretch_mode = TextureRect.STRETCH_SCALE if main_page.visible else TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		$Backdrop.texture = cover if main_page.visible else submenu_cover
 	)
+
+
+func _build_multiplayer_pages() -> void:
+	var menu: VBoxContainer = $Center/Multiplayer
+	var local: VBoxContainer = $Center/DuelSetup
+	var local_entry: Button = $Center/Multiplayer/Duel
+	var quick: Button = $Center/Multiplayer/Fair
+	var setup: Button = $Center/Multiplayer/Setup
+	var tournament_entry: Button = $Center/Multiplayer/Tournament
+	quick.reparent(local, false)
+	local.move_child(quick, 2)
+	quick.pressed.connect(Campaign.start_fair)
+	setup.queue_free()
+	sections[local] = local_entry
+	$Center/DuelSetup/Title.text = "Multijugador local"
+	local_entry.text = "Multijugador local"
+	local_entry.pressed.connect(_open_section.bind(local))
+	local.move_child(_network_menu_button(local, "Combate local", _on_duel_pressed), 1)
+	$Center/Multiplayer/Coop.text = "Cooperativo"
+	$Center/Multiplayer/LAN.text = "Partida LAN"
+	var internet := _network_menu_button(menu, "Partida por Internet", LanSession.open_lobby.bind("internet"))
+	var tournament_page := VBoxContainer.new()
+	tournament_page.custom_minimum_size.x = 306
+	tournament_page.add_theme_constant_override("separation", 9)
+	$Center.add_child(tournament_page)
+	tournament_page.hide()
+	sections[tournament_page] = tournament_entry
+	var title := Label.new()
+	title.text = "Torneo"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.theme_type_variation = &"GothicHeading"
+	tournament_page.add_child(title)
+	_network_menu_button(tournament_page, "Torneo local", Campaign.request_tournament)
+	_network_menu_button(tournament_page, "Torneo en red", LanSession.open_lobby.bind("tournament"))
+	_network_menu_button(tournament_page, "Volver", _on_back_pressed)
+	tournament_entry.text = "Torneo"
+	tournament_entry.pressed.connect(_open_section.bind(tournament_page))
+	menu.move_child(internet, $Center/Multiplayer/LAN.get_index() + 1)
+	menu.move_child(tournament_entry, internet.get_index() + 1)
+
+
+func _network_menu_button(parent: VBoxContainer, caption: String, action: Callable) -> ArcadeButton:
+	var button := ArcadeButton.new()
+	button.text = caption
+	button.custom_minimum_size.y = 42
+	button.symbol = ArcadeButton.Symbol.MULTIPLAYER
+	parent.add_child(button)
+	button.pressed.connect(action)
+	return button
 
 
 func _open_diagnostics() -> void:

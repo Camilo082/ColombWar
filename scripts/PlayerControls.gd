@@ -1,9 +1,9 @@
 extends RefCounted
 
-const ACTIONS := [&"jump", &"shoot", &"ability", &"weapon_cycle", &"melee", &"grenade", &"slide", &"dodge"]
+const ACTIONS := [&"jump", &"shoot", &"ability", &"weapon_cycle", &"melee", &"grenade", &"slide", &"dodge", &"ultimate_touch", &"reload_touch"]
 const BUTTONS := [JOY_BUTTON_A, JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_B, JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_LEFT_STICK, JOY_BUTTON_RIGHT_STICK]
 const PARTNER_KEYS := [KEY_U, KEY_I, KEY_O, KEY_Y, KEY_H, KEY_M, KEY_COMMA, KEY_PERIOD]
-const ACTION_MASK := 255
+const ACTION_MASK := 1791
 const ASSIST_FLAG := 256
 
 var slot: int = 0
@@ -59,8 +59,8 @@ func sample() -> void:
 
 	for index in range(ACTIONS.size()):
 		var action: StringName = ACTIONS[index]
-		var pad_held := device >= 0 and Input.is_joy_button_pressed(device, BUTTONS[index])
-		var fallback_held := partner_keyboard and Input.is_physical_key_pressed(PARTNER_KEYS[index])
+		var pad_held := index < BUTTONS.size() and device >= 0 and Input.is_joy_button_pressed(device, BUTTONS[index])
+		var fallback_held := index < PARTNER_KEYS.size() and partner_keyboard and Input.is_physical_key_pressed(PARTNER_KEYS[index])
 		var current := (keyboard and Input.is_action_pressed(action)) or pad_held or fallback_held
 		edges[action] = (keyboard and Input.is_action_just_pressed(action)) or (current and not held.get(action, false))
 		held[action] = current
@@ -70,7 +70,7 @@ func mask(states: Dictionary) -> int:
 	var bits := 0
 	for index in range(ACTIONS.size()):
 		if states.get(ACTIONS[index], false):
-			bits |= 1 << index
+			bits |= _action_bit(index)
 	return bits
 
 
@@ -89,10 +89,15 @@ func _sample_remote() -> void:
 	move = remote_move if fresh else 0.0
 	aim = remote_aim if fresh else 0.0
 	for index in range(ACTIONS.size()):
-		var bit := 1 << index
+		var bit := _action_bit(index)
 		held[ACTIONS[index]] = fresh and (remote_held & bit) != 0
 		edges[ACTIONS[index]] = fresh and (remote_edges & bit) != 0
 	remote_edges = 0
+
+
+static func _action_bit(index: int) -> int:
+	# Bit 8 remains reserved for the aim assist flag on the network.
+	return 1 << (index + int(index >= BUTTONS.size()))
 
 
 static func campaign_assignments(count: int, connected: Array, preferred: Array) -> Array[int]:

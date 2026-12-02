@@ -1,8 +1,8 @@
 extends Control
 
 const Roster = preload("res://scripts/Roster.gd")
-const ArcadeStyle := preload("res://scripts/ArcadeMenuStyle.gd")
 const MENU_THEME := preload("res://assets/ui/arcade/ArcadeTheme.tres")
+const Discovery := preload("res://scripts/LanDiscovery.gd")
 
 var address: LineEdit
 var room_code: LineEdit
@@ -21,16 +21,25 @@ var alias_field: LineEdit
 var device_select: OptionButton
 var rules_select: OptionButton
 var custom_rules: Array[CheckBox] = []
+var discovery := Discovery.new()
+var search_left := 0.0
+var found_rooms: OptionButton
+var search_button: ArcadeButton
+var endpoint: Label
+var connection_panel: VBoxContainer
+var waiting_panel: VBoxContainer
+var internet_mode := false
 
 
 func _ready() -> void:
 	theme = MENU_THEME
+	internet_mode = LanSession.connection_mode == "internet"
 	var scenery := TextureRect.new()
 	scenery.texture = preload("res://assets/levels/campaign_art/faroles_panorama.png")
 	scenery.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	scenery.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	scenery.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	scenery.self_modulate = Color("#51414d")
+	scenery.self_modulate = Color("#302635")
 	scenery.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	scenery.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	add_child(scenery)
@@ -38,63 +47,94 @@ func _ready() -> void:
 	center.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	add_child(center)
 	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel", ArcadeStyle.window_frame(Color("#241c28")))
+	var surface := StyleBoxFlat.new()
+	surface.bg_color = Color("#211921f5")
+	surface.border_color = Color("#8e6a42")
+	surface.set_border_width_all(1)
+	surface.set_content_margin_all(16)
+	frame.add_theme_stylebox_override("panel", surface)
 	center.add_child(frame)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.custom_minimum_size = Vector2(510, 474)
+	_fit_scroll(scroll)
+	resized.connect(_fit_scroll.bind(scroll))
+	scroll.follow_focus = true
 	frame.add_child(scroll)
 	var panel := VBoxContainer.new()
-	panel.custom_minimum_size.x = minf(490.0, maxf(260.0, get_viewport_rect().size.x - 32.0))
 	panel.size_flags_horizontal = SIZE_EXPAND_FILL
 	panel.add_theme_constant_override("separation", 9)
 	scroll.add_child(panel)
 	var title := Label.new()
-	title.text = "Sala de red"
+	title.text = {"internet": "Partida por Internet", "tournament": "Torneo en red"}.get(LanSession.connection_mode, "Partida LAN")
 	title.add_theme_font_size_override("font_size", 36)
 	title.add_theme_color_override("font_color", Color(0.97, 0.77, 0.52))
 	panel.add_child(title)
+	state = Label.new()
+	state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	panel.add_child(state)
+	endpoint = Label.new()
+	endpoint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	panel.add_child(endpoint)
+	connection_panel = VBoxContainer.new()
+	panel.add_child(connection_panel)
 	var connection := HBoxContainer.new()
-	panel.add_child(connection)
+	connection_panel.add_child(connection)
 	address = LineEdit.new()
 	address.placeholder_text = "IP o nombre del anfitrión"
 	address.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_URL
 	address.virtual_keyboard_enabled = true
 	address.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_plain_field(address)
 	connection.add_child(address)
 	port = SpinBox.new()
 	port.custom_minimum_size.x = 100
 	port.min_value = 1024
 	port.max_value = 65535
 	port.value = 24680
-	connection.add_child(port)
+	var advanced := CheckButton.new()
+	advanced.text = "Puerto avanzado"
+	connection_panel.add_child(advanced)
+	connection_panel.add_child(port)
+	port.hide()
+	advanced.toggled.connect(func(enabled: bool) -> void: port.visible = enabled)
 	var network_hint := Label.new()
-	network_hint.text = "El anfitrión comparte la IP y el puerto UDP indicados en esta sala. 127.0.0.1 solo sirve en el mismo equipo."
+	network_hint.text = "Usa una red privada compartida como Tailscale. Crea la sala y comparte la IPv4 de esa red y el puerto UDP." if internet_mode else "Conecta ambos dispositivos a la misma red. Si la búsqueda falla, escribe la IPv4 del anfitrión."
 	network_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	panel.add_child(network_hint)
+	connection_panel.add_child(network_hint)
 	room_code = LineEdit.new()
-	room_code.placeholder_text = "Código de sala privado (opcional)"
+	room_code.placeholder_text = "Contraseña de sala (opcional)"
 	room_code.secret = true
 	room_code.max_length = 64
-	panel.add_child(room_code)
+	_plain_field(room_code)
+	connection_panel.add_child(room_code)
 	var buttons := HBoxContainer.new()
 	buttons.add_theme_constant_override("separation", 10)
-	panel.add_child(buttons)
-	var host_button := _button(buttons, "Alojar por UDP", ArcadeButton.Symbol.MULTIPLAYER,
+	connection_panel.add_child(buttons)
+	var host_button := _button(buttons, "Crear sala", ArcadeButton.Symbol.MULTIPLAYER,
 		func() -> void: LanSession.host(int(port.value), room_code.text))
-	_button(buttons, "Unirse", ArcadeButton.Symbol.PLAY, func() -> void: LanSession.join(address.text, int(port.value), room_code.text))
-	state = Label.new()
-	state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	panel.add_child(state)
+	_button(buttons, "Unirse por IP", ArcadeButton.Symbol.PLAY, func() -> void: LanSession.join(address.text, int(port.value), room_code.text))
+	search_button = _button(buttons, "Buscar salas", ArcadeButton.Symbol.MAP, _search)
+	search_button.visible = not internet_mode
+	found_rooms = OptionButton.new()
+	found_rooms.item_selected.connect(_select_room)
+	connection_panel.add_child(found_rooms)
+	found_rooms.hide()
+	waiting_panel = VBoxContainer.new()
+	waiting_panel.add_theme_constant_override("separation", 8)
+	panel.add_child(waiting_panel)
+	var waiting_title := Label.new()
+	waiting_title.text = "Sala de espera"
+	waiting_title.theme_type_variation = &"GothicHeading"
+	waiting_panel.add_child(waiting_title)
 	listing = Label.new()
-	listing.custom_minimum_size.y = 78
-	panel.add_child(listing)
+	listing.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	waiting_panel.add_child(listing)
 	bracket_label = Label.new()
 	bracket_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	panel.add_child(bracket_label)
+	waiting_panel.add_child(bracket_label)
 	var options := HBoxContainer.new()
 	options.add_theme_constant_override("separation", 10)
-	panel.add_child(options)
+	waiting_panel.add_child(options)
 	choice = OptionButton.new()
 	for id in Roster.PROFILES:
 		choice.add_item(Roster.profile(id).title, id)
@@ -103,38 +143,98 @@ func _ready() -> void:
 	ready_button = CheckButton.new()
 	ready_button.text = "Preparado"
 	options.add_child(ready_button)
-	ready_button.toggled.connect(func(value: bool) -> void: LanSession.set_choice(choice.get_selected_id(), value))
+	ready_button.toggled.connect(_toggle_ready)
 	map_select = OptionButton.new()
 	for level in range(1, Campaign.unlocked_level + 1):
 		map_select.add_item("Nivel %d" % level)
 	options.add_child(map_select)
-	play_button = _button(panel, "Iniciar misión", ArcadeButton.Symbol.PLAY,
+	play_button = _button(waiting_panel, "Iniciar cooperativo", ArcadeButton.Symbol.PLAY,
 		func() -> void: LanSession.start(map_select.selected + 1))
 	var arenas := OptionButton.new()
 	for title_text in preload("res://scripts/DuelStages.gd").TITLES:
 		arenas.add_item(title_text)
 	options.add_child(arenas)
-	versus_button = _button(panel, "Iniciar multijugador", ArcadeButton.Symbol.MULTIPLAYER,
+	versus_button = _button(waiting_panel, "Iniciar combate", ArcadeButton.Symbol.MULTIPLAYER,
 		func() -> void: LanSession.start_versus(arenas.selected))
 	var tournament_panel := VBoxContainer.new()
-	tournament_panel.hide()
-	_button(panel, "Opciones de torneo ENet", ArcadeButton.Symbol.MULTIPLAYER, func() -> void:
+	tournament_panel.visible = LanSession.connection_mode == "tournament"
+	_button(waiting_panel, "Reglas y cuadro del torneo", ArcadeButton.Symbol.MULTIPLAYER, func() -> void:
 		tournament_panel.visible = not tournament_panel.visible
 		if tournament_panel.visible:
-			scroll.ensure_control_visible(alias_field))
-	panel.add_child(tournament_panel)
+			scroll.ensure_control_visible.call_deferred(rules_select))
+	waiting_panel.add_child(tournament_panel)
 	_build_tournament(tournament_panel, arenas)
-	_button(panel, "Volver al menú", ArcadeButton.Symbol.BACK, LanSession.leave)
+	var back := _button(panel, "Abandonar sala / Volver", ArcadeButton.Symbol.BACK, LanSession.leave)
 	LanSession.lobby_changed.connect(_refresh)
 	_refresh()
-	host_button.grab_focus()
+	(ready_button if waiting_panel.visible and not ready_button.disabled else host_button if connection_panel.visible else back).grab_focus()
+
+
+func _fit_scroll(scroll: ScrollContainer) -> void:
+	var viewport_size := get_viewport_rect().size
+	scroll.custom_minimum_size = Vector2(minf(620.0, viewport_size.x - 52.0), minf(464.0, viewport_size.y - 52.0))
+
+
+func _toggle_ready(value: bool) -> void:
+	if not value:
+		LanSession.set_choice(choice.get_selected_id(), false)
+		return
+	var local: Array = LanSession.roster.get(multiplayer.get_unique_id(), [])
+	if local.size() >= 4 and alias_field.text.strip_edges().is_empty():
+		LanSession.set_choice(choice.get_selected_id(), true)
+	elif alias_field.text.strip_edges().is_empty():
+		ready_button.set_pressed_no_signal(false)
+		state.text = "Escribe un alias para confirmar tu participación."
+		alias_field.grab_focus()
+	else:
+		ready_button.set_pressed_no_signal(false)
+		LanSession.register_tournament(alias_field.text, device_select.get_selected_metadata(), choice.get_selected_id())
+
+
+func _search() -> void:
+	found_rooms.clear()
+	found_rooms.add_item("Selecciona una sala")
+	found_rooms.set_item_disabled(0, true)
+	found_rooms.show()
+	if discovery.search() != OK:
+		state.text = "No se pudo iniciar la búsqueda UDP. Usa la IPv4 manual."
+		return
+	search_left = 2.0
+	state.text = "Buscando salas en la red local…"
+
+
+func _process(delta: float) -> void:
+	if search_left <= 0.0:
+		return
+	for room in discovery.results():
+		var key := "%s:%d%s" % [room.ip, room.port, " · privada" if room.private else ""]
+		var listed := false
+		for index in found_rooms.item_count:
+			listed = listed or found_rooms.get_item_text(index) == key
+		if not listed and found_rooms.item_count < 20:
+			found_rooms.add_item(key)
+			found_rooms.set_item_metadata(found_rooms.item_count - 1, room)
+	search_left -= delta
+	if search_left <= 0.0:
+		discovery.socket.close()
+		state.text = "Selecciona la sala y pulsa Unirse." if found_rooms.item_count > 1 else "No se encontraron salas. Comprueba el Wi-Fi y el firewall o usa la IPv4 manual."
+
+
+func _select_room(index: int) -> void:
+	var room: Dictionary = found_rooms.get_item_metadata(index)
+	address.text = room.ip
+	port.value = room.port
+	if room.private:
+		room_code.grab_focus()
 
 
 func _build_tournament(panel: VBoxContainer, arenas: OptionButton) -> void:
 	alias_field = LineEdit.new()
 	alias_field.placeholder_text = "Alias obligatorio"
 	alias_field.max_length = 22
-	panel.add_child(alias_field)
+	_plain_field(alias_field)
+	waiting_panel.add_child(alias_field)
+	waiting_panel.move_child(alias_field, 2)
 	device_select = OptionButton.new()
 	device_select.add_item("Teclado")
 	device_select.set_item_metadata(0, -1)
@@ -147,10 +247,12 @@ func _build_tournament(panel: VBoxContainer, arenas: OptionButton) -> void:
 	for index in device_select.item_count:
 		if device_select.get_item_metadata(index) == LanSession.local_device:
 			device_select.select(index)
-	panel.add_child(device_select)
-	register_button = _button(panel, "Registrar alias y confirmar personaje", ArcadeButton.Symbol.PLAY,
+	waiting_panel.add_child(device_select)
+	waiting_panel.move_child(device_select, 3)
+	register_button = _button(waiting_panel, "Registrar alias y confirmar personaje", ArcadeButton.Symbol.PLAY,
 		func() -> void: LanSession.register_tournament(alias_field.text,
 			device_select.get_selected_metadata(), choice.get_selected_id()))
+	waiting_panel.move_child(register_button, 7)
 	alias_field.text_changed.connect(func(_value: String) -> void: _refresh())
 	rules_select = OptionButton.new()
 	for name_text in ["Combate libre", "Solo armas de fuego", "Solo cuerpo a cuerpo", "Armas y cuerpo a cuerpo sin poderes", "Reglas personalizadas"]:
@@ -202,13 +304,41 @@ func _button(parent: Control, label: String, symbol: ArcadeButton.Symbol, callba
 	button.symbol = symbol
 	button.custom_minimum_size.y = 42
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.add_theme_stylebox_override("normal", _surface(Color("#332532"), Color("#81613e")))
+	button.add_theme_stylebox_override("hover", _surface(Color("#4a3040"), Color("#c29454")))
+	button.add_theme_stylebox_override("pressed", _surface(Color("#5a353e"), Color("#e8b775")))
+	button.add_theme_stylebox_override("disabled", _surface(Color("#271f27"), Color("#514151")))
+	var focus := _surface(Color.TRANSPARENT, Color("#efbd76"))
+	focus.set_border_width_all(2)
+	button.add_theme_stylebox_override("focus", focus)
 	button.pressed.connect(callback)
 	parent.add_child(button)
 	return button
 
 
+func _surface(fill: Color, border: Color) -> StyleBoxFlat:
+	var box := StyleBoxFlat.new()
+	box.bg_color = fill
+	box.border_color = border
+	box.set_border_width_all(1)
+	box.set_corner_radius_all(4)
+	box.set_content_margin_all(7)
+	return box
+
+
+func _plain_field(field: LineEdit) -> void:
+	field.add_theme_stylebox_override("normal", _surface(Color("#19141c"), Color("#81613e")))
+	var focus := _surface(Color.TRANSPARENT, Color("#efbd76"))
+	focus.set_border_width_all(2)
+	field.add_theme_stylebox_override("focus", focus)
+
+
 func _refresh() -> void:
 	state.text = LanSession.status
+	endpoint.text = LanSession.host_endpoint
+	if LanSession.is_host() and OS.has_feature("windows"):
+		endpoint.text += "\nEn Windows, ejecuta Permitir-LAN.ps1 como administrador si el firewall bloquea la sala."
+	endpoint.visible = not endpoint.text.is_empty()
 	bracket_label.text = LanSession.bracket_text
 	bracket_label.visible = not bracket_label.text.is_empty()
 	var rows: Array[String] = []
@@ -222,6 +352,14 @@ func _refresh() -> void:
 		rows.append("%s · %s · %s" % [player_name, profile.title, "Preparado" if entry[1] else "Esperando"])
 	listing.text = "\n".join(rows) if not rows.is_empty() else "Aún no hay jugadores conectados."
 	var local: Array = LanSession.roster.get(multiplayer.get_unique_id(), [])
+	var was_waiting := waiting_panel.visible
+	waiting_panel.visible = not local.is_empty()
+	connection_panel.visible = local.is_empty()
+	if waiting_panel.visible:
+		search_left = 0.0
+		discovery.socket.close()
+		if not was_waiting:
+			choice.grab_focus()
 	choice.disabled = local.is_empty()
 	ready_button.disabled = local.is_empty()
 	if not local.is_empty():

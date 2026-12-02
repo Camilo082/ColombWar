@@ -1,5 +1,9 @@
 # Recuperación de la remodelación · 25 de noviembre de 2026
 
+## R22 · Conexión y controles · RC9
+
+La sala usa ENet IPv4 y búsqueda UDP separada. Se detectó un firewall de entrada público cuyas reglas de ColombWar apuntaban al ejecutable RC6. El ZIP incluye un script para autorizar la ruta que se usa y los puertos de juego y búsqueda. El menú separa partidas locales, cooperativo, LAN, conexión por una red privada y torneo. Android incorpora una cruceta analógica, grupos laterales y acceso directo a definitiva y recarga. Aún quedan por probar dispositivos físicos y conexiones entre redes distintas.
+
 ## R21 · Habilidades y torneo · RC8
 
 El selector demuestra especiales y definitivas con el personaje jugable en un panel aislado. El cuadro de eliminación admite 2 a 8 participantes y se comparte entre torneo local y ENet. La sala de red registra alias, personaje y controles por dispositivo, y el anfitrión aplica las reglas y adjudica resultados. Las pruebas del selector, cuadro y torneo entre tres procesos en localhost pasaron. Quedan pendientes las pruebas entre redes y con Android físico.

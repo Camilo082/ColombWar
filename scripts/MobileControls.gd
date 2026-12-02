@@ -1,9 +1,13 @@
 extends Control
 
-const ZONE := 86.0
-const DEAD_ZONE := 16.0
-const ACTIONS := [&"shoot", &"melee", &"jump", &"ability", &"dodge", &"slide", &"grenade", &"weapon_cycle", &"pause"]
-const LABELS := ["DISP", "GOLPE", "SALTO", "HAB", "ESQ", "DEF", "GRAN", "ARMA", "II"]
+const ZONE := 69.0
+const DEAD_ZONE := 14.0
+const ACTIONS := [&"shoot", &"melee", &"jump", &"ability", &"dodge", &"slide", &"grenade", &"weapon_cycle", &"pause", &"aim_down", &"ultimate_touch", &"reload_touch"]
+const LABELS := ["DISPARO", "GOLPE", "SALTO", "HAB.", "ESQ.", "DESL.", "GRAN.", "ARMA", "II", "ABAJO", "ULT.", "REC."]
+const OFFSETS := [Vector2(-53, -112), Vector2(-115, -77), Vector2(-49, -43),
+	Vector2(-116, -196), Vector2(-49, -179), Vector2(153, -43),
+	Vector2(208, -67), Vector2(-180, -77), Vector2(-40, 130),
+	Vector2(204, -128), Vector2(-180, -143), Vector2(-116, -135)]
 var competitive := false
 var competitive_grenades := 0
 var fingers: Dictionary = {}
@@ -37,32 +41,33 @@ func _safe_rect() -> Rect2:
 	var bounds := Rect2(Vector2.ZERO, size)
 	if not OS.has_feature("android"):
 		return bounds
-	var screen := Vector2(get_window().size)
+	var window := get_window()
 	var safe := DisplayServer.get_display_safe_area()
-	if screen.x <= 0 or screen.y <= 0 or not safe.has_area():
+	if not safe.has_area():
 		return bounds
-	var scale_to_view := size / screen
-	var usable := bounds.intersection(Rect2(Vector2(safe.position) * scale_to_view, Vector2(safe.size) * scale_to_view))
+	var inverse := get_viewport().get_stretch_transform().affine_inverse()
+	var window_area := Rect2(Vector2(safe.position - window.position), Vector2(safe.size))
+	var usable := bounds.intersection(inverse * window_area)
 	return usable if usable.has_area() else bounds
 
 
 func _control_scale(bounds: Rect2) -> float:
-	return clampf(minf(bounds.size.x / 720.0, bounds.size.y / 480.0), 0.5, 1.0)
+	return maxf(0.25, minf(1.0, minf(bounds.size.x / 620.0, bounds.size.y / 420.0)))
 
 
 func _stick_center() -> Vector2:
 	var bounds := _safe_rect()
 	var factor := _control_scale(bounds)
-	return Vector2(bounds.position.x, bounds.end.y) + Vector2(106, -113) * factor
+	return Vector2(bounds.position.x, bounds.end.y) + Vector2(84, -116) * factor
 
 
 func _button_center(index: int) -> Vector2:
 	var bounds := _safe_rect()
 	var factor := _control_scale(bounds)
-	if index == 8:
-		return Vector2(bounds.end.x, bounds.position.y) + Vector2(-34, 105) * factor
-	# Deja margen para la zona de gestos inferior y separa las dos filas táctiles.
-	return bounds.end + Vector2(-48 - (index % 4) * 59, -64 - floorf(index / 4.0) * 58) * factor
+	var offset: Vector2 = OFFSETS[index]
+	var x := bounds.position.x if offset.x > 0 else bounds.end.x
+	var y := bounds.position.y if index == 8 else bounds.end.y
+	return Vector2(x, y) + offset * factor
 
 
 func _set_competitive_grenades(count: int) -> void:
@@ -74,7 +79,10 @@ func _caption(index: int) -> String:
 	if index == 8 and LanSession.playing:
 		return "SALIR"
 	if competitive:
-		return ["ATQ", "CER", "SALTO", "HAB", "ESQ", "DESL", "GRAN" if competitive_grenades > 0 else "DEF", "ARMA", "II"][index]
+		if index == 0:
+			return "ATAQUE"
+		if index == 6 and competitive_grenades == 0:
+			return "GUARD."
 	return LABELS[index]
 
 
@@ -92,12 +100,13 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	var font := ThemeDB.fallback_font
 	var factor := _control_scale(_safe_rect())
-	var label_size := maxi(8, roundi(10.0 * factor))
-	draw_circle(_stick_center(), ZONE * 0.75 * factor, Color(0.12, 0.13, 0.20, 0.64))
+	var label_size := maxi(7, roundi(11.0 * factor))
+	draw_circle(_stick_center(), ZONE * 0.85 * factor, Color(0.08, 0.09, 0.13, 0.53))
+	draw_circle(_stick_center(), ZONE * 0.85 * factor, Color("#ad946499"), false, 1.5)
 	draw_circle(_stick_center() + stick_offset.limit_length(37.0 * factor), 23 * factor, Color(0.81, 0.66, 0.44, 0.76))
 	for index in ACTIONS.size():
 		var point := _button_center(index)
-		var tint := Color("#9d704a") if held.has(ACTIONS[index]) else Color(0.18, 0.15, 0.23, 0.73)
+		var tint := Color("#9d704ad9") if held.has(ACTIONS[index]) else Color(0.12, 0.10, 0.15, 0.58)
 		draw_circle(point, 24 * factor, tint)
 		draw_circle(point, 24 * factor, Color(0.86, 0.71, 0.48, 0.8), false, 2.0)
 		var caption := _caption(index)
@@ -119,10 +128,8 @@ func _input(event: InputEvent) -> void:
 			for index in ACTIONS.size():
 				if event.position.distance_to(_button_center(index)) <= 25.0 * factor and (not get_tree().paused or index == 8):
 					fingers[event.index] = [ACTIONS[index]]
-					if index == 5 and not competitive:
-						fingers[event.index].append(&"aim_down")
 					break
-			if not get_tree().paused and stick_id < 0 and event.position.distance_to(_stick_center()) < ZONE * factor:
+			if event.index not in fingers and not get_tree().paused and stick_id < 0 and event.position.distance_to(_stick_center()) < ZONE * factor:
 				stick_id = event.index
 				_move_stick(event.position)
 			if event.index not in fingers:

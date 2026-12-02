@@ -521,7 +521,6 @@ symbol = 6
 [connection signal="pressed" from="Center/History/Load" to="." method="_on_load_pressed"]
 [connection signal="pressed" from="Center/CoopSetup/Launch" to="." method="_on_coop_pressed"]
 [connection signal="pressed" from="Center/Multiplayer/LAN" to="." method="_on_lan_pressed"]
-[connection signal="pressed" from="Center/Multiplayer/Duel" to="." method="_on_duel_pressed"]
 [connection signal="pressed" from="Center/DuelSetup/Characters" to="." method="_on_duel_characters_pressed"]
 [connection signal="pressed" from="Center/Play/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="Center/History/Select" to="." method="_on_select_pressed"]

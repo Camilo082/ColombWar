@@ -137,6 +137,8 @@ func _run() -> void:
 	_check_button(lobby.play_button, "Inicio de misión LAN")
 	_check(lobby.choice.disabled and lobby.ready_button.disabled and lobby.play_button.disabled and not lobby.map_select.visible,
 		"La sala mantiene las restricciones sin conexión")
+	lobby.port.show()
+	await get_tree().process_frame
 	var port_field: LineEdit = lobby.port.get_line_edit()
 	var port_text_width := port_field.get_theme_font("font").get_string_size("65535",
 		HORIZONTAL_ALIGNMENT_LEFT, -1, port_field.get_theme_font_size("font_size")).x
@@ -144,7 +146,7 @@ func _run() -> void:
 	_check(port_field_width >= port_text_width, "El campo de puerto muestra los cinco dígitos (%.0f de %.0f px)" % [
 		port_text_width, port_field_width])
 	var lobby_focus := get_viewport().gui_get_focus_owner() as Button
-	_check(lobby_focus != null and lobby_focus.text == "Alojar por UDP", "La sala permite empezar con teclado o mando")
+	_check(lobby_focus != null and lobby_focus.text == "Crear sala", "La sala permite empezar con teclado o mando")
 	if DisplayServer.get_name() != "headless":
 		await _capture("arcade-lan")
 	lobby.queue_free()

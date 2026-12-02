@@ -49,9 +49,9 @@ func run() -> void:
 	assert(Input.is_action_pressed(&"move_right"))
 	panel.competitive = true
 	panel._set_competitive_grenades(1)
-	assert(panel._caption(6) == "GRAN")
+	assert(panel._caption(6) == "GRAN.")
 	panel._set_competitive_grenades(0)
-	assert(panel._caption(6) == "DEF")
+	assert(panel._caption(6) == "GUARD.")
 	var slide := InputEventScreenTouch.new()
 	slide.index = 2
 	slide.position = panel._button_center(5)
@@ -69,7 +69,9 @@ func run() -> void:
 		for index in panel.ACTIONS.size():
 			var center: Vector2 = panel._button_center(index)
 			assert(bounds.grow(-25.0 * factor).has_point(center))
-			assert(center.distance_to(panel._stick_center()) > 111.0 * factor)
+			assert(center.distance_to(panel._stick_center()) >= (panel.ZONE + 25.0) * factor)
+			for other in index:
+				assert(center.distance_to(panel._button_center(other)) >= 50.0 * factor)
 			if index == 8:
 				continue
 			var tap := InputEventScreenTouch.new()

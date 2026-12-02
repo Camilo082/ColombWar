@@ -353,8 +353,8 @@ func _physics_process(delta: float) -> void:
 	if controls.just_pressed(&"weapon_cycle"):
 		_cycle_weapon()
 		fire_buffer_left = 0.0
-	if controls.just_pressed(&"ability") and not guarding:
-		_dispatch_power()
+	if (controls.just_pressed(&"ability") or controls.just_pressed(&"ultimate_touch")) and not guarding:
+		_dispatch_power(controls.just_pressed(&"ultimate_touch"))
 	_tick_smg(delta)
 	var melee_pressed := controls.just_pressed(&"melee") and not controls.just_pressed(&"ability")
 	melee_buffer_left = melee_buffer_time if melee_pressed else maxf(0.0, melee_buffer_left - delta)
@@ -1413,10 +1413,10 @@ func _tick_duel_attack(delta: float) -> void:
 		_throw_grenade()
 		_play_action(&"throw")
 		return
-	if controls.just_pressed(&"ability") and (not duel or duel_abilities_enabled):
+	if (controls.just_pressed(&"ability") or controls.just_pressed(&"ultimate_touch")) and (not duel or duel_abilities_enabled):
 		duel_buffer_left = 0.0
 		_reset_duel_combo()
-		_dispatch_power()
+		_dispatch_power(controls.just_pressed(&"ultimate_touch"))
 		return
 	if hybrid.armed() and not controls.just_pressed(&"melee") and not controls.just_pressed(&"weapon_cycle") and (controls.just_pressed(&"shoot") or (controls.pressed(&"shoot") and hybrid.spec(hybrid.mode).get("automatic", false))):
 		duel_buffer_left = 0.0
@@ -1441,10 +1441,12 @@ func _tick_hybrid(delta: float) -> void:
 	hybrid_shot_left = maxf(0.0, hybrid_shot_left - delta)
 	if was_reloading and hybrid.reload_left <= 0.0:
 		sprite.stop()
-	if not controls.just_pressed(&"weapon_cycle") or guarding or duel_attack_left > 0.0 or duel_stun_left > 0.0 or (hybrid_shot_left > 0.0 and is_on_floor()) or _priority_pose() or maneuver_left > 0.0 or duel_damage_locked:
+	var reload_requested := controls.just_pressed(&"reload_touch")
+	if not (controls.just_pressed(&"weapon_cycle") or reload_requested) or guarding or duel_attack_left > 0.0 or duel_stun_left > 0.0 or (hybrid_shot_left > 0.0 and is_on_floor()) or _priority_pose() or maneuver_left > 0.0 or duel_damage_locked:
 		return
-	if controls.aim > 0.5 and hybrid.armed():
-		_begin_hybrid_reload()
+	if reload_requested or (controls.aim > 0.5 and hybrid.armed()):
+		if hybrid.armed():
+			_begin_hybrid_reload()
 		return
 	if hybrid.reload_left > 0.0:
 		hybrid.cancel_reload()
@@ -1699,9 +1701,9 @@ func _melee() -> void:
 	_play_action(&"melee" if sprite.sprite_frames.has_animation(&"melee") else &"throw")
 
 
-func _dispatch_power() -> void:
+func _dispatch_power(ultimate := false) -> void:
 	var ready := ability_left <= 0.0
-	if controls.pressed(&"melee"):
+	if ultimate or controls.pressed(&"melee"):
 		_activate_ultimate()
 	elif controls.aim < -0.5:
 		_activate_secondary_power()
