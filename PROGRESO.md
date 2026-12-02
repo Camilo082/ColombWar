@@ -921,3 +921,7 @@ RC6 adapta los controles táctiles al tamaño de pantalla y al área segura. La 
 R23.2 superó importación, controles táctiles, menú/arte base y torneo dedicado de tres procesos. R24 añade revisión automatizada de los siete niveles, reemplazo del rondador antiguo, recuperación de espera de sala y exportación Windows/Android con comprobación de firma RC9. Se conserva RC9 hasta completar el pipeline. No hay verificación física ni despliegue de servidor autónomo.
 
 Android feria: controles principales en arco, evasión a la izquierda y recarga y definitiva visibles. El editor conserva ajustes. NightTouch: TACTIL 0 en tres tamaños simulados.
+
+## RC10.1 — Controles móviles
+
+Integración del cambio adbfaec. Se conserva firma RC10, versionCode 11. Publicación automática únicamente si las pruebas, las dos compilaciones y la coincidencia del certificado son correctas.

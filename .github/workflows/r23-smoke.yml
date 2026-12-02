@@ -96,7 +96,7 @@ jobs:
       contents: write
     env:
       GH_TOKEN: ${{ github.token }}
-      RELEASE_TAG: v0.2.0-rc10
+      RELEASE_TAG: v0.2.0-rc10.1
       GODOT_VERSION: 4.7.2
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -128,13 +128,13 @@ jobs:
           test -s /tmp/cw-export/Windows/ColombWar.exe
           test -s /tmp/cw-export/Windows/ColombWar.pck
           if grep -E 'SCRIPT ERROR|Failed to export|Export failed' /tmp/cw-export/windows.log; then exit 1; fi
-          printf 'ColombWar RC10 - feria\nExtrae la carpeta completa. Ejecuta ColombWar.exe.\nPara jugar por Internet: Conectar a ColombWar con la clave del anfitrion.\nTodos deben usar RC10. Playit y la sala anfitriona deben seguir abiertos.\n' >/tmp/cw-export/Windows/LEEME.txt
-          (cd /tmp/cw-export && zip -q -r /tmp/cw-dist/ColombWar-v0.2.0-rc10-Windows-x64.zip Windows)
+          printf 'ColombWar RC10.1 - feria\nExtrae la carpeta completa. Ejecuta ColombWar.exe.\nPara jugar por Internet: Conectar a ColombWar con la clave del anfitrion.\nTodos deben usar RC10.1. Playit y la sala anfitriona deben seguir abiertos.\n' >/tmp/cw-export/Windows/LEEME.txt
+          (cd /tmp/cw-export && zip -q -r /tmp/cw-dist/ColombWar-v0.2.0-rc10.1-Windows-x64.zip Windows)
       - name: Windows candidate
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: rc10-windows-candidate
-          path: /tmp/cw-dist/ColombWar-v0.2.0-rc10-Windows-x64.zip
+          name: rc10.1-windows-candidate
+          path: /tmp/cw-dist/ColombWar-v0.2.0-rc10.1-Windows-x64.zip
           retention-days: 14
           if-no-files-found: error
       - name: Android signing preflight and export
@@ -147,7 +147,7 @@ jobs:
         run: |
           set -euo pipefail
           if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo 'RC10 ya existe; no se genera ni cambia su clave.'
+            echo 'RC10.1 ya existe; no se genera ni cambia su clave.'
             exit 1
           fi
           umask 077
@@ -159,54 +159,37 @@ jobs:
           test -d "$sdk" && test -d "$java"
           export JAVA_HOME="$java"
           export PATH="$JAVA_HOME/bin:$PATH"
-          generated=false
-          if [[ -z "$CW_KEYSTORE_B64" && -z "$GODOT_ANDROID_KEYSTORE_RELEASE_USER" && -z "$GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD" ]]; then
-            generated=true
-            export GODOT_ANDROID_KEYSTORE_RELEASE_USER=colombwar
-            export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=$(openssl rand -hex 32)
-            echo "::add-mask::$GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD"
-            keytool -genkeypair -keystore "$keyfile" -storetype JKS -alias colombwar -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=ColombWar, O=ColombWar" -storepass:env GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD -keypass:env GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD
-            printf '%s\n' "$GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD" > "$keydir/password.txt"
-            printf '%s\n' "$GODOT_ANDROID_KEYSTORE_RELEASE_USER" > "$keydir/alias.txt"
-            tar -czf "$keydir/backup.tar.gz" -C "$keydir" colombwar.jks password.txt alias.txt
-            openssl cms -encrypt -binary -aes-256-gcm -in "$keydir/backup.tar.gz" -out /tmp/cw-dist/RC10-firma-respaldo-cifrado.cms -outform DER -recip deploy/rc10-recovery-public.pem -keyopt rsa_padding_mode:oaep -keyopt rsa_oaep_md:sha256
-            test -s /tmp/cw-dist/RC10-firma-respaldo-cifrado.cms
-            echo 'Nueva clave de distribución RC10 autorizada. Respaldo cifrado generado; RC9 debe desinstalarse una vez.' >> "$GITHUB_STEP_SUMMARY"
-          elif [[ -z "$CW_KEYSTORE_B64" || -z "$GODOT_ANDROID_KEYSTORE_RELEASE_USER" || -z "$GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD" ]]; then
-            echo 'Configuración parcial de firma. No se sustituye una clave parcialmente configurada.'
+          if [[ -z "$CW_KEYSTORE_B64" || -z "$GODOT_ANDROID_KEYSTORE_RELEASE_USER" || -z "$GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD" ]]; then
+            echo "::error::Configura los tres secretos de firma recuperados de RC10. No se genera otra clave."
             exit 1
-          else
-            printf '%s' "$CW_KEYSTORE_B64" | base64 --decode > "$keyfile"
           fi
+          printf '%s' "$CW_KEYSTORE_B64" | base64 --decode > "$keyfile"
           unset CW_KEYSTORE_B64
           export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$keyfile"
           "$sdk/cmdline-tools/latest/bin/sdkmanager" --install "platform-tools" "build-tools;35.0.1" "platforms;android-35"
           settings="$HOME/.config/godot/editor_settings-4.7.tres"
           mkdir -p "$(dirname "$settings")"
           printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' "$java" "$sdk" > "$settings"
-          /tmp/godot-bin --headless --path . --export-release Android /tmp/cw-dist/ColombWar-v0.2.0-rc10-Android.apk 2>&1 | tee /tmp/cw-export/android.log
-          test -s /tmp/cw-dist/ColombWar-v0.2.0-rc10-Android.apk
+          /tmp/godot-bin --headless --path . --export-release Android /tmp/cw-dist/ColombWar-v0.2.0-rc10.1-Android.apk 2>&1 | tee /tmp/cw-export/android.log
+          test -s /tmp/cw-dist/ColombWar-v0.2.0-rc10.1-Android.apk
           if grep -E 'SCRIPT ERROR|Failed to export|Export failed' /tmp/cw-export/android.log; then exit 1; fi
           signer="$sdk/build-tools/35.0.1/apksigner"
-          new=$("$signer" verify --print-certs /tmp/cw-dist/ColombWar-v0.2.0-rc10-Android.apk | grep 'certificate SHA-256 digest:' | awk '{print $NF}' | tr '[:upper:]' '[:lower:]')
+          new=$("$signer" verify --print-certs /tmp/cw-dist/ColombWar-v0.2.0-rc10.1-Android.apk | grep 'certificate SHA-256 digest:' | awk '{print $NF}' | tr '[:upper:]' '[:lower:]')
           expected=$(keytool -exportcert -keystore "$keyfile" -alias "$GODOT_ANDROID_KEYSTORE_RELEASE_USER" -storepass:env GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD | sha256sum | awk '{print $1}')
           test -n "$new" && test "$expected" = "$new"
-          if [[ "$generated" == false ]]; then
-            curl --fail --location --retry 3 -o /tmp/rc9.apk https://github.com/Camilo082/ColombWar/releases/download/v0.2.0-rc9/ColombWar-v0.2.0-rc9-Android.apk
-            old=$("$signer" verify --print-certs /tmp/rc9.apk | grep 'certificate SHA-256 digest:' | awk '{print $NF}' | tr '[:upper:]' '[:lower:]')
-            test -n "$old" && test "$old" = "$new"
-          fi
+          curl --fail --location --retry 3 -o /tmp/previous.apk https://github.com/Camilo082/ColombWar/releases/download/v0.2.0-rc10/ColombWar-v0.2.0-rc10-Android.apk
+          old=$("$signer" verify --print-certs /tmp/previous.apk | grep 'certificate SHA-256 digest:' | awk '{print $NF}' | tr '[:upper:]' '[:lower:]')
+          test -n "$old" && test "$old" = "$new"
           echo 'signed=true' >> "$GITHUB_OUTPUT"
-          echo "generated=$generated" >> "$GITHUB_OUTPUT"
       - name: Android candidate
         if: steps.android.outputs.signed == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: rc10-android-candidate
-          path: /tmp/cw-dist/ColombWar-v0.2.0-rc10-Android.apk
+          name: rc10.1-android-candidate
+          path: /tmp/cw-dist/ColombWar-v0.2.0-rc10.1-Android.apk
           retention-days: 14
           if-no-files-found: error
-      - name: Publish both verified builds as RC10
+      - name: Publish both verified builds as RC10.1
         if: steps.android.outputs.signed == 'true'
         shell: bash
         run: |
@@ -214,29 +197,22 @@ jobs:
           current=$(git ls-remote origin refs/heads/r23/servidor-publico | cut -f1)
           test "$current" = "$GITHUB_SHA"
           if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo 'RC10 ya existe. No se sobrescriben archivos publicados.'
+            echo 'RC10.1 ya existe. No se sobrescriben archivos publicados.'
             exit 1
           fi
           (cd /tmp/cw-dist && sha256sum *.zip *.apk > SHA256SUMS.txt)
-          if [[ "${{ steps.android.outputs.generated }}" == true ]]; then
-            test -s /tmp/cw-dist/RC10-firma-respaldo-cifrado.cms
-            (cd /tmp/cw-dist && sha256sum RC10-firma-respaldo-cifrado.cms >> SHA256SUMS.txt)
-          fi
-          gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --title "ColombWar RC10 - Edición feria" --notes-file docs/RC10_FERIA.md /tmp/cw-dist/*
+          gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --title "ColombWar RC10.1 - Edición feria" --notes-file docs/RC10_1_FERIA.md /tmp/cw-dist/*.zip /tmp/cw-dist/*.apk /tmp/cw-dist/SHA256SUMS.txt
           gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' > /tmp/cw-export/release-assets.txt
-          for filename in ColombWar-v0.2.0-rc10-Windows-x64.zip ColombWar-v0.2.0-rc10-Android.apk SHA256SUMS.txt; do
+          for filename in ColombWar-v0.2.0-rc10.1-Windows-x64.zip ColombWar-v0.2.0-rc10.1-Android.apk SHA256SUMS.txt; do
             grep -Fx "$filename" /tmp/cw-export/release-assets.txt
           done
-          if [[ "${{ steps.android.outputs.generated }}" == true ]]; then
-            grep -Fx RC10-firma-respaldo-cifrado.cms /tmp/cw-export/release-assets.txt
-          fi
           test "$(git ls-remote origin refs/heads/r23/servidor-publico | cut -f1)" = "$GITHUB_SHA"
           gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false
       - name: Export logs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: rc10-export-logs
+          name: rc10.1-export-logs
           path: /tmp/cw-export/*.log
           retention-days: 7
           if-no-files-found: ignore
