@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ColombWar RC10: cinco protagonistas, siete niveles, acción arcade colombiana, cooperativo, torneos y juego por Internet. Windows y Android con controles táctiles personalizables.">
+<meta name="description" content="ColombWar: cinco protagonistas, siete niveles, acción arcade colombiana, cooperativo, torneos y juego por Internet. Windows y Android con controles táctiles personalizables.">
 <meta name="theme-color" content="#151013">
 <link rel="icon" href="media/multijugador.png">
 <link rel="stylesheet" href="estilos.css">
@@ -16,7 +16,7 @@
   <div class="wrap navigation">
     <a class="brand" href="#inicio"><img src="media/multijugador.png" width="28" height="28" alt="">ColombWar</a>
     <nav aria-label="Secciones">
-      <a href="#protagonistas">Protagonistas</a><a href="#modos">Modos</a><a href="#novedades">RC10</a><a href="#capturas">Capturas</a><a class="nav-cta" href="#descargas">Descargas</a>
+      <a href="#protagonistas">Protagonistas</a><a href="#modos">Modos</a><a href="#novedades">Destacados</a><a href="#capturas">Capturas</a><a class="nav-cta" href="#descargas">Descargas</a>
     </nav>
   </div>
 </header>
@@ -24,7 +24,7 @@
   <section class="hero" id="inicio" aria-labelledby="titulo">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <span class="version" id="hero-version">Edición feria · v0.2.0-rc10</span>
+        <span class="version" id="hero-version">Edición feria</span>
         <h1 id="titulo"><img src="media/logotipo.png" width="1120" height="601" fetchpriority="high" alt="ColombWar"></h1>
         <p>Pólvora, poderes y sátira colombiana. Domina la arena, comparte la partida.</p>
         <div class="actions">
@@ -59,17 +59,15 @@
     </div>
   </section>
   <section class="section wrap" id="novedades">
-    <div class="section-heading"><span class="eyebrow">Edición feria · RC10</span><h2>Tu partida, tus reglas</h2></div>
+    <div class="section-heading"><span class="eyebrow">Edición feria</span><h2>Tu partida, tus reglas</h2></div>
     <div class="modes">
       <article><h3>Controles a tu medida</h3><p>En Android, entra en Opciones → Controles → Personalizar controles táctiles. Mueve el joystick y los botones, ajusta su tamaño y transparencia, oculta acciones secundarias y guarda tu distribución.</p></article>
       <article><h3>Conexión rápida</h3><p>Selecciona Partida por Internet, introduce la contraseña de la sala y pulsa Conectar a ColombWar. Consulta la latencia en la sala. Usa la misma versión en todos los dispositivos.</p></article>
       <article><h3>Combate más pulido</h3><p>Gráficos regionales renovados, animaciones sincronizadas y menú de salida en red con START, Escape, F8 o pausa táctil. Abrir el menú no detiene a los demás jugadores.</p></article>
     </div>
-    <p>Las pruebas automatizadas de los siete niveles, controles táctiles y torneo dedicado se completaron correctamente. Las pruebas físicas finales de RC10 y la conexión entre redes distintas siguen pendientes.</p>
   </section>
   <section class="section wrap" id="capturas">
     <div class="section-heading"><span class="eyebrow">Dentro del juego</span><h2>Capturas reales</h2></div>
-    <p>Capturas de versiones anteriores del mismo juego.</p>
     <div class="gallery">
       <figure><a href="media/disparo-en-el-aire.jpg"><img src="media/disparo-en-el-aire.jpg" alt="Petro dispara en el aire contra Abelardo sobre la fuente de la plaza" width="960" height="540" loading="lazy"></a><figcaption>Disparos en la Plaza del Ocaso</figcaption></figure>
       <figure><a href="media/guardia-del-congreso.jpg"><img src="media/guardia-del-congreso.jpg" alt="Abelardo y Petro se enfrentan a la Guardia del Congreso mientras Petro activa su poder de corazones" width="960" height="540" loading="lazy"></a><figcaption>Dos contra la Guardia del Congreso</figcaption></figure>
@@ -78,7 +76,7 @@
   </section>
   <section class="download-section" id="descargas">
     <div class="wrap section">
-      <div class="section-heading"><span class="eyebrow" id="download-version">Versión actual · v0.2.0-rc10</span><h2>Descarga ColombWar</h2></div>
+      <div class="section-heading"><h2>Descarga ColombWar</h2></div>
       <div class="downloads">
         <article>
           <h3>Windows x64</h3><p class="spec" id="windows-spec">ZIP · 307 MiB · 64 bits</p>
@@ -87,12 +85,12 @@
         </article>
         <article>
           <h3>Android ARM64</h3><p class="spec" id="android-spec">APK firmado · 291 MiB · ARM64</p>
-          <p id="android-instructions">Si tienes RC9, desinstálala antes de instalar RC10 por el cambio de firma (se pueden perder los guardados). Descarga y abre el APK; si Android lo solicita, autoriza la instalación desde la aplicación que abrió el archivo. Personaliza los controles desde Opciones.</p>
+          <p id="android-instructions">Si Android rechaza la actualización por un cambio de firma, respalda tus partidas antes de desinstalar el juego. Descarga y abre el APK; si Android lo solicita, autoriza la instalación desde la aplicación que abrió el archivo. Personaliza los controles desde Opciones.</p>
           <a class="button primary" id="android-download" href="https://github.com/Camilo082/ColombWar/releases/download/v0.2.0-rc10/ColombWar-v0.2.0-rc10-Android.apk">Descargar APK Android</a>
         </article>
       </div>
-      <p id="online-instructions"><strong>Juega por Internet:</strong> todos deben usar la misma versión. En RC10, abre Partida por Internet, introduce la contraseña de la sala y pulsa Conectar a ColombWar. El anfitrión debe mantener abierta su sala y Playit. Si no hay conexión, usa el modo local o LAN.</p>
-      <p><a id="release-notes" href="https://github.com/Camilo082/ColombWar/releases/tag/v0.2.0-rc10">Ver notas en GitHub Releases ↗</a> · <a href="https://github.com/Camilo082/ColombWar/releases">Versiones publicadas</a></p>
+      <p id="online-instructions"><strong>Juega por Internet:</strong> abre Partida por Internet, introduce la contraseña de la sala y pulsa Conectar a ColombWar. El anfitrión debe mantener abierta su sala y Playit. Si no hay conexión, usa el modo local o LAN.</p>
+      <p><a id="release-notes" href="https://github.com/Camilo082/ColombWar/releases/tag/v0.2.0-rc10">Ver notas en GitHub Releases ↗</a> · <a href="https://github.com/Camilo082/ColombWar/releases">Descargas en GitHub</a></p>
     </div>
   </section>
 </main>
