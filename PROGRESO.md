@@ -895,3 +895,7 @@ La caja verde oliva con cartuchos y el botiquín beige con cruz roja sustituyen 
 El balcón de embajadores bajó 14 píxeles. Los cinco protagonistas completaron el salto desde el Descanso de Honor. Los tres frentes de librero del pasadizo permanecen al 45 % de opacidad cuando se revela y recuperan la opacidad al salir el último jugador. Los cinco libreros transitables conservaron sus colisiones. El piloto completó el Congreso con el jefe derrotado y regresó a la entrada. Las pruebas de recogida, dos jugadores, checkpoints, siete transiciones y regresión de R15 pasaron.
 
 Siguen pendientes las sustituciones del personaje, el enemigo morado y la bandera hasta identificar sus referencias aprobadas. Comparaciones y capturas de candidatos en `D:/ColombWar-R15.1`.
+
+## R16 · Habilidades especiales
+
+Las habilidades y definitivas de Abelardo, Petro, Uribe, Duque y Cepeda usan partículas diferenciadas durante la preparación y el impacto, con sonidos existentes para distinguir el golpe de cada definitiva. Se conservan las transformaciones, el daño y los tiempos de recarga. Pasaron las pruebas automatizadas de las habilidades en multijugador, balance, campaña e inicio cooperativo.

@@ -640,7 +640,7 @@ func apply_rival_hit(attacker: int, points: int, allow_counter := true, damage_s
 		last_attacker = attacker
 		if energy_counter_left > 0.0 and allow_counter and is_instance_valid(source) and (source.global_position.x - global_position.x) * facing > 0.0:
 			energy_counter_left = 0.0
-			CombatEffect.burst(get_parent(), source.global_position, Color("#ffdb7c"), 13, 40.0, true)
+			_power_particles(source.global_position, 40.0, true)
 			Sound.play(&"parry")
 			source.apply_rival_hit(player_slot, 1, false, 0.8, 2)
 			return false
@@ -1340,10 +1340,10 @@ func _fire_smg_round(spread: float) -> void:
 	round.time_left = 0.50
 
 
-func _blast(at: Vector2, radius: float, damage: int, tint: Color) -> void:
+func _blast(at: Vector2, radius: float, damage: int, tint: Color, cue: StringName = &"explosion") -> void:
 	CombatArea.damage(get_world_2d().direct_space_state, at, radius, damage, [get_rid()], player_slot if duel else -1, 0.84 if duel else 1.0)
 	CombatEffect.burst(get_parent(), at, tint, 11, radius * 0.65)
-	Sound.play(&"explosion")
+	Sound.play(cue)
 
 
 func _reset_duel_combo() -> void:
@@ -1706,6 +1706,29 @@ func _dispatch_power() -> void:
 		duel_respawn_guard = 0.0
 		duel_powers_used += 1
 
+func _power_particles(center: Vector2, radius: float, impact := false) -> void:
+	var accent: Color = profile.accent
+	var offset := Vector2(0, -12)
+	match profile_index:
+		0:
+			accent = Color("#ffc05c")
+			offset = Vector2(0, 16)
+		1:
+			accent = Color("#ed668e")
+			offset = Vector2(-facing * 17, -10)
+		2:
+			accent = Color("#ffe3af")
+			offset = Vector2(facing * 20, -8)
+		4:
+			accent = Color("#82dcf2")
+			offset = Vector2(0, -22)
+		5:
+			accent = Color("#bd91ff")
+			offset = Vector2(facing * 15, -16)
+	CombatEffect.burst(get_parent(), center, accent, 10, radius, impact)
+	CombatEffect.burst(get_parent(), center + offset, accent.lightened(0.30), 5, radius * 0.54)
+
+
 func _activate_secondary_power() -> void:
 	if ability_left > 0.0 or combat_energy < 0.35 or health <= 0:
 		return
@@ -1715,7 +1738,9 @@ func _activate_secondary_power() -> void:
 	_play_action(&"special")
 	match profile_index:
 		0, 4:
-			_blast(global_position + Vector2(facing * 32, 0), 68, 1, profile.accent)
+			var center := global_position + Vector2(facing * 32, 0)
+			_blast(center, 68, 1, profile.accent, &"impact" if profile_index == 0 else &"guard")
+			_power_particles(center, 38.0, true)
 			for peer in get_tree().get_nodes_in_group(&"crew"):
 				if duel and peer != self and peer.duel_team != duel_team and global_position.distance_to(peer.global_position) <= 84 and peer.dodge_guard_left <= 0:
 					peer.impact_push = signf(peer.global_position.x - global_position.x) * 300
@@ -1725,10 +1750,10 @@ func _activate_secondary_power() -> void:
 			resonance_center = global_position + Vector2(facing * 54, 0)
 		1:
 			CharacterSpecialAdapterScript.wave_from(self)
-			CombatEffect.burst(get_parent(), global_position, profile.accent, 12, 95)
+			_power_particles(global_position, 68.0)
 		2:
 			energy_counter_left = 0.42
-			CombatEffect.burst(get_parent(), global_position + Vector2(18 * facing, -8), Color("#ffdb7c"), 9, 24.0)
+			_power_particles(global_position + Vector2(18 * facing, -8), 27.0, true)
 	Sound.play(ABILITY_CUES.get(profile_index, &"ability"))
 
 func activate_ability() -> void:
@@ -1742,11 +1767,11 @@ func activate_ability() -> void:
 		_show_ability_quote()
 		_play_action(&"special")
 		_update_firmes_visual()
-		CombatEffect.burst(get_parent(), global_position, Color("#ffd16e"), 10, 29.0)
+		_power_particles(global_position, 32.0)
 		Sound.play(&"firmes")
 		return
 	ability_left = profile.cooldown
-	CombatEffect.burst(get_parent(), global_position, profile.accent, 8, 23.0)
+	_power_particles(global_position, 30.0)
 	Sound.play(ABILITY_CUES.get(profile_index, &"ability"))
 	match profile.ability:
 		0:
@@ -1777,7 +1802,7 @@ func activate_ability() -> void:
 		6:
 			echo_center = global_position + Vector2(74.0 * facing, 0.0)
 			echo_left = 0.28
-			CombatEffect.burst(get_parent(), echo_center, profile.accent, 10, 34.0)
+			_power_particles(echo_center, 30.0)
 			_play_action(&"special")
 
 
@@ -1800,7 +1825,7 @@ func _activate_ultimate() -> bool:
 		firmes_left = FIRMES_DURATION
 	ultimate_pulses = 3 if profile_index in [1, 2, 5] else 1
 	ultimate_delay = 0.72 if profile_index == 4 else 0.16
-	CombatEffect.burst(get_parent(), global_position, profile.accent, 12, 42.0)
+	_power_particles(global_position, 45.0, true)
 	if profile_index == 1:
 		bastion_center = global_position
 		CharacterSpecialAdapterScript.wave_at(self, bastion_center, 125.0, 1.25, true)
@@ -1814,8 +1839,8 @@ func _tick_ability(delta: float) -> void:
 	if echo_left > 0.0:
 		echo_left = maxf(0.0, echo_left - delta)
 		if echo_left <= 0.0:
-			_blast(echo_center, 52.0, 1, profile.accent)
-			Sound.play(&"echo_cepeda")
+			_blast(echo_center, 52.0, 1, profile.accent, &"echo_cepeda")
+			_power_particles(echo_center, 41.0, true)
 	energy_counter_left = maxf(0.0, energy_counter_left - delta)
 	if resonance_pulses > 0:
 		resonance_delay -= delta
@@ -1823,7 +1848,7 @@ func _tick_ability(delta: float) -> void:
 			resonance_pulses -= 1
 			resonance_delay = 0.36
 			CharacterSpecialAdapterScript.wave_at(self, resonance_center, 65.0, 0.65)
-			CombatEffect.burst(get_parent(), resonance_center, profile.accent, 10, 52.0)
+			_power_particles(resonance_center, 52.0)
 	if ultimate_pulses > 0:
 		ultimate_delay -= delta
 		if ultimate_delay <= 0:
@@ -1833,7 +1858,9 @@ func _tick_ability(delta: float) -> void:
 			var center := bastion_center if profile_index in [1, 4] else global_position + Vector2(facing * reach, 0)
 			if profile_index == 1:
 				CharacterSpecialAdapterScript.wave_at(self, center, reach + 30.0, 0.8, true)
-			_blast(center, reach, 1 if profile_index in [1, 2, 5] else 2, profile.accent)
+			var impact_cue: StringName = {0: &"explosion", 1: &"petro", 2: &"parry", 4: &"guard", 5: &"echo_cepeda"}.get(profile_index, &"explosion")
+			_blast(center, reach, 1 if profile_index in [1, 2, 5] else 2, profile.accent, impact_cue)
+			_power_particles(center, reach * 0.71, ultimate_pulses == 0)
 	if firmes_left > 0.0:
 		firmes_left = maxf(0.0, firmes_left - delta)
 		if firmes_left == 0.0:
