@@ -1,0 +1,85 @@
+@font-face{font-family:Cinzel;src:url("fonts/cinzel.ttf") format("truetype");font-weight:400 900;font-display:swap}
+@font-face{font-family:Decorative;src:url("fonts/cinzeldecorative.ttf") format("truetype");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--black:#110e10;--canvas:#191317;--panel:#1e161a;--gold:#e8bb77;--gold-light:#f9db9a;--bronze:#745333;--text:#f4e6d6;--muted:#d1bcb1;--heading:Cinzel,Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--text);font:1rem/1.65 system-ui,sans-serif}
+a{color:var(--gold-light);text-underline-offset:.24em}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold-light);outline-offset:4px}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,figure{margin:0}
+h2,h3{font-family:var(--heading);line-height:1.2;color:var(--text)}
+h2{font-size:clamp(1.75rem,4vw,3rem)}
+h3{font-size:1.19rem}
+.wrap{width:min(1120px,calc(100% - 3rem));margin-inline:auto}
+.skip{position:absolute;z-index:4;left:1rem;top:0;transform:translateY(-120%);padding:.5rem;background:#110e10}
+.skip:focus{transform:none}
+.header{background:#130e12;border-bottom:1px solid #634326}
+.navigation,.footer{display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:71px}
+.brand{display:inline-flex;gap:.6rem;align-items:center;font:700 1.12rem var(--heading);color:var(--gold-light);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:clamp(.7rem,3vw,2.2rem);align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-size:.85rem}
+nav a:hover,.footer a:hover{color:var(--gold-light);text-decoration:underline}
+nav .nav-cta{color:var(--gold-light);font-weight:700}
+.hero{border-bottom:1px solid var(--bronze);background:linear-gradient(0deg,#150f14 1%,transparent 48%),linear-gradient(90deg,#12091019,#110d13a8 52%,#180e18b0),url("media/ocaso.jpg") center/cover no-repeat}
+.hero-inner{display:flex;align-items:center;justify-content:flex-end;min-height:clamp(485px,60vw,685px);padding-block:3.4rem 4rem}
+.hero-copy{text-align:center;width:min(100%,760px)}
+.version,.eyebrow{display:inline-block;color:var(--gold-light);font:700 .73rem/1.4 var(--heading);letter-spacing:.13em}
+.version{padding:.35rem .7rem;background:#180b12bd;border:1px solid #916544}
+.hero h1{margin:.15rem auto 0;max-width:645px}
+.hero-copy p{margin:-.2rem 0 1.6rem;color:#fff1de;font:clamp(1.15rem,3vw,1.55rem) Georgia,serif;text-shadow:0 2px 8px #0a0707}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:49px;padding:.7rem 1.03rem;color:#fff0d4;text-align:center;text-decoration:none;font:700 .85rem/1.25 var(--heading);border:1px solid #a77549;box-shadow:inset 0 0 0 2px #160a12,0 7px 17px #0201025c;transition:background-color .16s,border-color .16s}
+.primary{background:#6b202b}
+.primary:hover{background:#892b39;border-color:var(--gold-light)}
+.secondary{background:#21151dde}
+.secondary:hover{background:#38232c;border-color:var(--gold-light)}
+.intro{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem;align-items:center;padding-block:3rem;border-bottom:1px solid #543b2e}
+.intro p,article p,.limits p{color:var(--muted)}
+.eyebrow{margin-bottom:.55rem}
+.section{padding-block:clamp(2.7rem,7vw,5rem)}
+.section-heading{margin-bottom:1.6rem}
+.roster,.modes,.gallery,.downloads{display:grid;gap:1rem}
+.roster{grid-template-columns:repeat(5,minmax(0,1fr))}
+.roster article,.modes article,.downloads article{border:1px solid #664934;background:linear-gradient(145deg,#291a21,var(--panel) 64%);padding:1.1rem}
+.roster article{text-align:center}
+.roster img{object-fit:contain;aspect-ratio:1;margin:0 auto .8rem;filter:drop-shadow(0 7px 7px #0c070b)}
+.roster strong{color:var(--gold-light);font-size:.83rem;display:block;margin:.45rem 0}
+.roster p,.modes p{font-size:.89rem}
+.mode-section,.download-section{background:#191217;border-block:1px solid #3e2b2d}
+.modes,.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+.modes h3{margin:.6rem 0}
+.diamond{display:block;height:42px;color:var(--gold);font-size:1.9rem}
+.gallery a{display:block;border:1px solid var(--bronze)}
+.gallery a:hover{border-color:var(--gold-light)}
+.gallery figcaption{color:var(--muted);margin-top:.55rem;font:600 .88rem var(--heading)}
+.downloads{grid-template-columns:repeat(2,minmax(0,1fr))}
+.downloads article{display:flex;flex-direction:column;align-items:flex-start;gap:.7rem;padding:1.4rem}
+.downloads .button{margin-top:auto}
+.downloads .spec{color:var(--gold-light);font-size:.9rem}
+code{overflow-wrap:anywhere;color:#fae8cf}
+.limits{border-left:2px solid #9d623a;padding:.2rem 0 .2rem 1.05rem;margin-top:1.55rem}
+.limits p{margin:.5rem 0}
+.footer{padding-block:1.25rem;color:var(--muted);font-size:.85rem}
+dialog{width:min(980px,calc(100% - 2rem));color:var(--text);background:var(--canvas);border:1px solid var(--bronze);padding:1rem}
+dialog::backdrop{background:#090509de}
+dialog form{display:flex;justify-content:flex-end;margin-bottom:.5rem}
+dialog button{padding:.45rem .7rem;background:#341a23;color:var(--text);border:1px solid var(--bronze);cursor:pointer}
+dialog p{margin-top:.4rem}
+@media(max-width:900px){.roster{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}.hero-copy{width:min(85%,720px)}}
+@media(max-width:640px){
+.wrap{width:calc(100% - 1.75rem)}
+.navigation{padding:.65rem 0;flex-wrap:wrap;min-height:0}
+nav{gap:.38rem 1rem}
+nav a{font-size:.78rem}
+.hero{background:linear-gradient(0deg,#150f14 1%,#140c16a0 82%),url("media/ocaso-movil.jpg") 58% center/cover no-repeat}
+.hero-inner{min-height:430px;padding-block:2.65rem;justify-content:center}
+.hero-copy{width:100%}
+.hero h1{margin:.55rem 0 0}
+.hero-copy p{margin:.35rem 0 1.3rem}
+.intro,.modes,.gallery,.downloads{grid-template-columns:1fr}
+.intro{gap:.8rem;padding-block:2rem}
+.roster{grid-template-columns:repeat(2,minmax(0,1fr))}
+.roster article{padding:.75rem}
+}
+@media(prefers-reduced-motion:reduce){.button{transition:none}}
+.intro h2{font-family:Decorative,var(--heading);font-weight:700}
