@@ -1,0 +1,24 @@
+[Unit]
+Description=ColombWar R23 dedicated invitation room (experimental)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=colombwar
+Group=colombwar
+WorkingDirectory=/opt/colombwar
+EnvironmentFile=/etc/colombwar/room.env
+Environment=HOME=/var/lib/colombwar
+ExecStart=/opt/colombwar/godot --headless --path /opt/colombwar/game -- --colombwar-server
+Restart=on-failure
+RestartSec=5
+StateDirectory=colombwar
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

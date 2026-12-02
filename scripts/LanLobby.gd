@@ -80,7 +80,9 @@ func _ready() -> void:
 	var connection := HBoxContainer.new()
 	connection_panel.add_child(connection)
 	address = LineEdit.new()
-	address.placeholder_text = "IP o nombre del anfitrión"
+	address.placeholder_text = "Servidor (IP o dominio)" if internet_mode else "IP o nombre del anfitrión"
+	if internet_mode:
+		address.text = str(ProjectSettings.get_setting("network/colombwar/public_host", ""))
 	address.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_URL
 	address.virtual_keyboard_enabled = true
 	address.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -90,7 +92,7 @@ func _ready() -> void:
 	port.custom_minimum_size.x = 100
 	port.min_value = 1024
 	port.max_value = 65535
-	port.value = 24680
+	port.value = clampi(int(ProjectSettings.get_setting("network/colombwar/public_port", 24680)), 1024, 65535) if internet_mode else 24680
 	var advanced := CheckButton.new()
 	advanced.text = "Puerto avanzado"
 	connection_panel.add_child(advanced)
@@ -98,11 +100,11 @@ func _ready() -> void:
 	port.hide()
 	advanced.toggled.connect(func(enabled: bool) -> void: port.visible = enabled)
 	var network_hint := Label.new()
-	network_hint.text = "Usa una red privada compartida como Tailscale. Crea la sala y comparte la IPv4 de esa red y el puerto UDP." if internet_mode else "Conecta ambos dispositivos a la misma red. Si la búsqueda falla, escribe la IPv4 del anfitrión."
+	network_hint.text = "Introduce el servidor público y el código de invitación. También puedes alojar una sala en tu equipo mediante IP accesible o VPN. El servidor público requiere despliegue." if internet_mode else "Conecta ambos dispositivos a la misma red. Si la búsqueda falla, escribe la IPv4 del anfitrión."
 	network_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	connection_panel.add_child(network_hint)
 	room_code = LineEdit.new()
-	room_code.placeholder_text = "Contraseña de sala (opcional)"
+	room_code.placeholder_text = "Código de invitación / contraseña" if internet_mode else "Contraseña de sala (opcional)"
 	room_code.secret = true
 	room_code.max_length = 64
 	_plain_field(room_code)
@@ -110,9 +112,9 @@ func _ready() -> void:
 	var buttons := HBoxContainer.new()
 	buttons.add_theme_constant_override("separation", 10)
 	connection_panel.add_child(buttons)
-	var host_button := _button(buttons, "Crear sala", ArcadeButton.Symbol.MULTIPLAYER,
+	var host_button := _button(buttons, "Alojar en mi equipo" if internet_mode else "Crear sala", ArcadeButton.Symbol.MULTIPLAYER,
 		func() -> void: LanSession.host(int(port.value), room_code.text))
-	_button(buttons, "Unirse por IP", ArcadeButton.Symbol.PLAY, func() -> void: LanSession.join(address.text, int(port.value), room_code.text))
+	_button(buttons, "Conectar" if internet_mode else "Unirse por IP", ArcadeButton.Symbol.PLAY, func() -> void: LanSession.join(address.text, int(port.value), room_code.text))
 	search_button = _button(buttons, "Buscar salas", ArcadeButton.Symbol.MAP, _search)
 	search_button.visible = not internet_mode
 	found_rooms = OptionButton.new()
@@ -157,7 +159,7 @@ func _ready() -> void:
 	versus_button = _button(waiting_panel, "Iniciar combate", ArcadeButton.Symbol.MULTIPLAYER,
 		func() -> void: LanSession.start_versus(arenas.selected))
 	var tournament_panel := VBoxContainer.new()
-	tournament_panel.visible = LanSession.connection_mode == "tournament"
+	tournament_panel.visible = LanSession.connection_mode in ["tournament", "internet"]
 	_button(waiting_panel, "Reglas y cuadro del torneo", ArcadeButton.Symbol.MULTIPLAYER, func() -> void:
 		tournament_panel.visible = not tournament_panel.visible
 		if tournament_panel.visible:
@@ -338,6 +340,8 @@ func _refresh() -> void:
 	endpoint.text = LanSession.host_endpoint
 	if LanSession.is_host() and OS.has_feature("windows"):
 		endpoint.text += "\nEn Windows, ejecuta Permitir-LAN.ps1 como administrador si el firewall bloquea la sala."
+	if LanSession.dedicated_client:
+		endpoint.text += "\nServidor dedicado · " + ("Organizas la sala" if LanSession.room_organizer == multiplayer.get_unique_id() else "Participante")
 	endpoint.visible = not endpoint.text.is_empty()
 	bracket_label.text = LanSession.bracket_text
 	bracket_label.visible = not bracket_label.text.is_empty()
@@ -365,8 +369,9 @@ func _refresh() -> void:
 	if not local.is_empty():
 		choice.select(choice.get_item_index(Roster.playable_id(local[0])))
 		ready_button.set_pressed_no_signal(local[1])
+	play_button.visible = not LanSession.dedicated_client
 	play_button.disabled = not LanSession.can_start()
-	versus_button.disabled = not LanSession.can_start()
+	versus_button.disabled = not LanSession.can_start_versus()
 	map_select.visible = LanSession.is_host()
 	register_button.disabled = local.is_empty() or alias_field.text.strip_edges().is_empty()
 	var rules := _rules()

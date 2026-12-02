@@ -655,6 +655,8 @@ func _finish(winner: int) -> void:
 	if LanSession.versus_playing:
 		if not LanSession.tournament_rules.is_empty():
 			LanSession.tournament_round_finished(winner)
+		elif LanSession.dedicated_server:
+			LanSession.dedicated_match_finished()
 		elif LanSession.is_host():
 			retry = _result_button(panel, "REVANCHA", ArcadeButton.Symbol.RETRY, _restart)
 	elif Campaign.tournament != null:

@@ -59,6 +59,12 @@ var hosting_port := 0
 var host_endpoint := ""
 var announcement := Discovery.new()
 
+# Dedicated-room mode is deliberately separate from the existing LAN host.
+var dedicated_server := false
+var dedicated_client := false
+var room_organizer := 0
+const DEDICATED_IDLE := "res://scenes/DedicatedRoom.tscn"
+
 
 func _ready() -> void:
 	var api := multiplayer as SceneMultiplayer
@@ -70,6 +76,37 @@ func _ready() -> void:
 	multiplayer.connected_to_server.connect(_on_joined)
 	multiplayer.connection_failed.connect(_on_join_failed)
 	multiplayer.server_disconnected.connect(_on_server_lost)
+	if "--colombwar-server" in OS.get_cmdline_user_args():
+		_boot_dedicated.call_deferred()
+
+ 
+func _boot_dedicated() -> void:
+	if DisplayServer.get_name() != "headless":
+		push_error("R23: inicia el servidor con --headless.")
+		get_tree().quit(2)
+		return
+	var raw_port := OS.get_environment("COLOMBWAR_PORT")
+	var port := 24680
+	if not raw_port.is_empty():
+		if not raw_port.is_valid_int():
+			push_error("R23: COLOMBWAR_PORT no es válido.")
+			get_tree().quit(2)
+			return
+		port = raw_port.to_int()
+	var code := OS.get_environment("COLOMBWAR_ROOM_CODE")
+	if code.length() < 16 or code.length() > 64:
+		push_error("R23: configura COLOMBWAR_ROOM_CODE (16–64 caracteres aleatorios).")
+		get_tree().quit(2)
+		return
+	dedicated_server = true
+	connection_mode = "internet"
+	host(port, code)
+	if not active():
+		push_error("R23: no se pudo iniciar el servidor: " + status)
+		get_tree().quit(2)
+		return
+	_back_to_lobby()
+	print("R23_ROOM_READY UDP ", port, " capacity=", TOURNAMENT_LIMIT)
 
 
 func active() -> bool:
@@ -92,13 +129,14 @@ func host(port: int, code := "") -> void:
 		return
 	var peer := ENetMultiplayerPeer.new()
 	peer.set_bind_ip("0.0.0.0")
-	var result := peer.create_server(port, TOURNAMENT_LIMIT - 1)
+	var result := peer.create_server(port, TOURNAMENT_LIMIT if dedicated_server else TOURNAMENT_LIMIT - 1)
 	if result != OK:
 		_status("No se pudo alojar: %s" % error_string(result))
 		return
 	_configure_room(code)
 	multiplayer.multiplayer_peer = peer
-	roster[1] = [0, false]
+	if not dedicated_server:
+		roster[1] = [0, false]
 	var addresses: Array[String] = []
 	var overlay_addresses: Array[String] = []
 	for address in IP.get_local_addresses():
@@ -112,7 +150,7 @@ func host(port: int, code := "") -> void:
 	host_endpoint = "UDP %d · %s" % [port, ", ".join(addresses) if not addresses.is_empty() else "Sin IPv4 local detectada"]
 	if not overlay_addresses.is_empty():
 		host_endpoint += "\nRed privada 100.64/10 · " + ", ".join(overlay_addresses)
-	var discovery_ok := connection_mode == "internet" or announcement.listen() == OK
+	var discovery_ok := dedicated_server or connection_mode == "internet" or announcement.listen() == OK
 	_status("Sala creada." if discovery_ok else "Sala creada. Búsqueda LAN no disponible; comparte la IP y el puerto.")
 
 
@@ -142,6 +180,8 @@ func disconnect_session() -> void:
 	announcement.socket.close()
 	hosting_port = 0
 	host_endpoint = ""
+	dedicated_client = false
+	room_organizer = 0
 	source = PlayerControls.new()
 	online_bracket = null
 	bracket_text = ""
@@ -221,7 +261,17 @@ func set_choice(profile: int, ready: bool) -> void:
 
 
 func can_start() -> bool:
-	return is_host() and not playing and online_bracket == null and roster.size() in range(2, MAX_PEERS + 1) and roster.values().all(func(row: Array) -> bool: return row[1])
+	return is_host() and not dedicated_server and not playing and online_bracket == null and roster.size() in range(2, MAX_PEERS + 1) and roster.values().all(func(row: Array) -> bool: return row[1])
+
+
+func _can_manage_dedicated_room() -> bool:
+	return (dedicated_server and is_host()) or (dedicated_client and active() and room_organizer != 0 and multiplayer.get_unique_id() == room_organizer)
+
+
+func can_start_versus() -> bool:
+	if not dedicated_server and not dedicated_client:
+		return can_start()
+	return _can_manage_dedicated_room() and not playing and online_bracket == null and roster.size() in range(2, MAX_PEERS + 1) and roster.values().all(func(row: Array) -> bool: return row.size() >= 4 and row[1])
 
 
 func register_tournament(alias: String, device: int, profile: int) -> void:
@@ -267,11 +317,15 @@ func _registration_error(message: String) -> void:
 
 
 func can_start_tournament() -> bool:
-	return is_host() and not playing and online_bracket == null and roster.size() >= 2 and roster.values().all(
+	return (is_host() or _can_manage_dedicated_room()) and not playing and online_bracket == null and roster.size() in range(2, TOURNAMENT_LIMIT + 1) and roster.values().all(
 		func(row: Array) -> bool: return row.size() >= 4 and row[1])
 
 
 func start_tournament(arena: int, rounds: int, seconds: int, rules: Array) -> void:
+	if not is_host():
+		if dedicated_client and can_start_tournament():
+			_request_dedicated_tournament.rpc_id(1, arena, rounds, seconds, rules)
+		return
 	if not can_start_tournament() or rules.size() != 3 or not rules.all(func(flag): return flag is bool) or not (rules[0] or rules[1]):
 		return
 	online_bracket = BRACKET.new()
@@ -281,6 +335,18 @@ func start_tournament(arena: int, rounds: int, seconds: int, rules: Array) -> vo
 	tournament_seconds = clampi(seconds, 30, 300)
 	tournament_rules = rules.duplicate()
 	_next_tournament_pair()
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _request_dedicated_tournament(arena: int, rounds: int, seconds: int, rules: Array) -> void:
+	if dedicated_server and is_host() and room_organizer != 0 and multiplayer.get_remote_sender_id() == room_organizer:
+		start_tournament(arena, rounds, seconds, rules)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _request_dedicated_versus(arena: int) -> void:
+	if dedicated_server and is_host() and room_organizer != 0 and multiplayer.get_remote_sender_id() == room_organizer:
+		start_versus(arena)
 
 
 func _next_tournament_pair() -> void:
@@ -352,7 +418,11 @@ func start(level: int = 1) -> void:
 
 
 func start_versus(arena_id: int) -> void:
-	if not can_start():
+	if not is_host():
+		if dedicated_client and can_start_versus():
+			_request_dedicated_versus.rpc_id(1, arena_id)
+		return
+	if not can_start_versus():
 		return
 	var ids: Array[int] = []
 	ids.assign(roster.keys())
@@ -363,6 +433,19 @@ func start_versus(arena_id: int) -> void:
 		fighters.append(int(roster[id][0]))
 		scores.append(0)
 	_start_versus.rpc(clampi(arena_id, 0, 2), ids, fighters, scores, nonce + 1)
+
+
+# A dedicated server cannot press the results-screen buttons.
+func dedicated_match_finished() -> void:
+	if not dedicated_server or not is_host() or online_bracket != null or not versus_playing:
+		return
+	var generation := nonce
+	await get_tree().create_timer(3.0).timeout
+	if not dedicated_server or not is_host() or not versus_playing or generation != nonce or online_bracket != null:
+		return
+	_abort_match.rpc()
+	_status("Combate finalizado. Sala lista para otra partida.")
+	_publish()
 
 
 func repeat_versus(rematch: bool) -> void:
@@ -868,7 +951,8 @@ func _on_join_failed() -> void:
 	var target := join_target
 	join_timeout = 0.0
 	disconnect_session()
-	_status("No se pudo conectar con %s. Comprueba que ambos equipos estén en la misma LAN, que el anfitrión permita UDP y que el firewall no bloquee el puerto." % target)
+	var hint := "Verifica el servidor público, el código y el puerto UDP." if connection_mode == "internet" else "Comprueba la misma LAN y el firewall del anfitrión."
+	_status("No se pudo conectar con %s. %s" % [target, hint])
 
 
 func _on_server_lost() -> void:
@@ -926,7 +1010,7 @@ func _abort_match() -> void:
 
 func _back_to_lobby() -> void:
 	get_tree().paused = false
-	get_tree().change_scene_to_file(LOBBY)
+	get_tree().change_scene_to_file(DEDICATED_IDLE if dedicated_server else LOBBY)
 
 
 @rpc("any_peer", "call_remote", "reliable")
@@ -943,9 +1027,26 @@ func _accept_choice(id: int, profile: int, ready: bool) -> void:
 
 
 func _publish() -> void:
+	if dedicated_server:
+		if not roster.has(room_organizer):
+			room_organizer = 0
+			for id in roster:
+				room_organizer = int(id)
+				break
 	for peer_id in multiplayer.get_peers():
 		if roster.has(peer_id):
 			_receive_lobby.rpc_id(peer_id, roster)
+			if dedicated_server:
+				_receive_dedicated_room.rpc_id(peer_id, room_organizer)
+	lobby_changed.emit()
+
+
+@rpc("authority", "call_remote", "reliable")
+func _receive_dedicated_room(organizer: int) -> void:
+	if is_host():
+		return
+	dedicated_client = true
+	room_organizer = organizer
 	lobby_changed.emit()
 
 
