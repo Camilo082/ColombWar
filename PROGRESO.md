@@ -887,3 +887,11 @@ Se retiró la leyenda «DISEÑO APROBADO». La selección por turnos confirma ca
 La portada usa la referencia aprobada con paisaje, panel lateral, logotipo, iconos y botones separados. El tema compartido aplica marcos, estados y tres familias tipográficas con licencia OFL a los menús y al HUD. La entrada «Multijugador» conserva las modalidades locales y LAN, y el acceso a personajes está en Campaña.
 
 La prueba gráfica pasó en 1280 × 720, 1366 × 768, 1920 × 1080 y 2560 × 1440, incluida navegación con teclado, ratón y un evento de mando simulado. Pasaron las regresiones de los siete niveles, guardados, torneo, versus y LAN entre procesos. El ensayo de salto al balcón de embajadores falla también en R13.1. Comparación y registros en `D:/ColombWar-R14-R15`.
+
+## R15.1 · Suministros y rutas del Congreso
+
+La caja verde oliva con cartuchos y el botiquín beige con cruz roja sustituyen los sprites de campaña y multijugador. Se conservaron el tamaño de referencia, las colisiones, las animaciones y las cantidades. Los suministros de munición y salud de multijugador se dibujan sin marco.
+
+El balcón de embajadores bajó 14 píxeles. Los cinco protagonistas completaron el salto desde el Descanso de Honor. Los tres frentes de librero del pasadizo permanecen al 45 % de opacidad cuando se revela y recuperan la opacidad al salir el último jugador. Los cinco libreros transitables conservaron sus colisiones. El piloto completó el Congreso con el jefe derrotado y regresó a la entrada. Las pruebas de recogida, dos jugadores, checkpoints, siete transiciones y regresión de R15 pasaron.
+
+Siguen pendientes las sustituciones del personaje, el enemigo morado y la bandera hasta identificar sus referencias aprobadas. Comparaciones y capturas de candidatos en `D:/ColombWar-R15.1`.

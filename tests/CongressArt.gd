@@ -64,7 +64,7 @@ func _run() -> void:
 	var cover = stage.get_node("PasoDeDuplicados/Frente")
 	stage.player.global_position = Vector2(4520, 420)
 	await get_tree().create_timer(0.45).timeout
-	_check(cover.modulate.a < 0.15, "La doble estantería descubre el pasadizo inferior")
+	_check(cover.modulate.a >= 0.35 and cover.modulate.a <= 0.55 and cover.position.x < -30.0, "El pasadizo se revela y sus libreros siguen visibles")
 	var sealed = stage.get_node("ExpedienteDuplicado")
 	sealed.take_projectile_hit(2)
 	await get_tree().process_frame
@@ -123,8 +123,11 @@ func _run() -> void:
 	_check(walker.position.x > 5580 and walker.position.y < 355 and walker.is_on_floor(), "Escalera transitable con movimiento normal")
 
 	Input.action_press("move_right")
-	for tick in 12:
+	for tick in 58:
+		if walker.position.x >= 5760:
+			break
 		await get_tree().physics_frame
+	_check(walker.is_on_floor() and walker.position.x >= 5760, "Despegue desde el Descanso de Honor")
 	Input.action_press("jump")
 	for tick in 62:
 		await get_tree().physics_frame
@@ -145,8 +148,10 @@ func _run() -> void:
 	_check(walker.respawn_point == stage.get_node("CheckpointRecinto/SpawnPoint"), "Checkpoint del recinto")
 	walker.velocity = Vector2.ZERO
 	walker.set_physics_process(true)
-	for tick in 6:
+	for tick in 30:
 		await get_tree().physics_frame
+		if walker.is_on_floor() and walker.duel_stun_left <= 0.0:
+			break
 	Input.action_press("move_right")
 	Input.action_press("jump")
 	for tick in 62:

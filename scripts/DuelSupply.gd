@@ -57,6 +57,8 @@ func _collect(body: Node2D) -> void:
 
 
 func _draw() -> void:
+	if kind in [Kind.AMMO, Kind.HEALTH]:
+		return
 	var tint: Color = COLORS[kind]
 	draw_rect(Rect2(-16, -15, 32, 30), Color("#252332"))
 	draw_rect(Rect2(-16, -15, 32, 30), tint.darkened(0.23), false, 2.0)
