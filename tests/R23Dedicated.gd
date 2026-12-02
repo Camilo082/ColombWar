@@ -65,13 +65,18 @@ func run() -> void:
 	if lan.slot_ids.size() != 2 or 1 in lan.slot_ids or not lan.stage.crew[0].tournament_guns_only:
 		fail("remote slots/rules")
 		return
-	if role == "organizer":
-		Input.action_press(&"move_right")
-	var initial: float = lan.stage.crew[lan.slot_ids.find(lan.room_organizer)].position.x
-	if not await wait_for(func(): return absf(lan.stage.crew[lan.slot_ids.find(lan.room_organizer)].position.x - initial) > 12.0):
-		fail("remote movement")
+	var slot: int = lan.slot_ids.find(lan.room_organizer)
+	if not await wait_for(func(): return is_instance_valid(lan.stage) and lan.stage.state == lan.stage.State.FIGHT):
+		fail("arena fight state")
 		return
-	Input.action_release(&"move_right")
+	var initial: float = lan.stage.crew[slot].position.x
+	var direction := &"move_right" if slot == 0 else &"move_left"
+	if role == "organizer":
+		Input.action_press(direction)
+	if not await wait_for(func(): return is_instance_valid(lan.stage) and absf(lan.stage.crew[slot].position.x - initial) > 12.0):
+		fail("remote movement role=%s slot=%d seq=%s" % [role, slot, lan.received_seq])
+		return
+	Input.action_release(direction)
 	if role == "server":
 		lan.stage._finish(lan.slot_ids.find(lan.room_organizer))
 	if not await wait_for(func(): return lan.bracket_text.contains("CAMPEÓN · organizer") and not lan.playing):

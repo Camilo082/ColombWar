@@ -5,6 +5,8 @@ const ATTACK_SECONDS := 0.16
 const RECOIL_SECONDS := 0.22
 const HURT_SECONDS := 0.18
 const ENEMIES := {
+	"Enemy.tscn": "guardia-colonial",
+	"SlowEnemy.tscn": "guardia-nocturno",
 	"FlyingEnemy.tscn": "dron-radicador",
 	"CongressShield.tscn": "escudo-republicano",
 	"FastEnemy.tscn": "soldado-rapido",
@@ -35,6 +37,7 @@ var previous_attack := 0.0
 var previous_health: int
 var previous_position: Vector2
 var defeat_started := false
+var current_frame := 0
 
 
 static func resource_path_for(scene_path: String) -> String:
@@ -97,10 +100,24 @@ func _process(delta: float) -> void:
 		index = floori(elapsed_attack / ATTACK_SECONDS * count)
 	elif frames.get_animation_loop(active_clip):
 		index %= count
-	var pose := frames.get_frame_texture(active_clip, clampi(index, 0, count - 1))
+	current_frame = clampi(index, 0, count - 1)
+	var pose := frames.get_frame_texture(active_clip, current_frame)
 	if texture != pose:
 		texture = pose
 	flip_h = legacy.flip_h if legacy != null else actor.sprite.flip_h
+
+
+func network_visual() -> Array:
+	return [active_clip, current_frame, flip_h]
+
+
+func apply_network_visual(state: Array) -> void:
+	if state.size() != 3 or not frames.has_animation(state[0]):
+		return
+	active_clip = state[0]
+	current_frame = clampi(int(state[1]), 0, frames.get_frame_count(active_clip) - 1)
+	texture = frames.get_frame_texture(active_clip, current_frame)
+	flip_h = bool(state[2])
 
 
 func _clip_for_state(moved: float) -> StringName:

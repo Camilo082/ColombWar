@@ -32,6 +32,12 @@ func sample() -> void:
 	if remote:
 		_sample_remote()
 		return
+	if LanSession.playing and LanSession.network_menu_open:
+		move = 0.0
+		aim = 0.0
+		held.clear()
+		edges.clear()
+		return
 	var devices := Input.get_connected_joypads()
 	var pad_index := maxi(0, slot - 1)
 	var device := devices[pad_index] if (slot > 0 or solo or competitive) and pad_index < devices.size() else -1

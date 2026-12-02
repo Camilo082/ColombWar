@@ -10,6 +10,7 @@ func run() -> void:
 	var panel := CONTROLS.new()
 	add_child(panel)
 	await get_tree().process_frame
+	panel.layout.clear()
 	var movement := InputEventScreenTouch.new()
 	movement.index = 0
 	movement.position = panel._stick_center() + Vector2(40, 0)
@@ -66,12 +67,13 @@ func run() -> void:
 		panel.size = dimensions
 		var bounds := panel._safe_rect()
 		var factor := panel._control_scale(bounds)
+		assert(panel.layout_valid())
 		for index in panel.ACTIONS.size():
+			if not panel.is_visible_control(index):
+				continue
 			var center: Vector2 = panel._button_center(index)
-			assert(bounds.grow(-25.0 * factor).has_point(center))
-			assert(center.distance_to(panel._stick_center()) >= (panel.ZONE + 25.0) * factor)
-			for other in index:
-				assert(center.distance_to(panel._button_center(other)) >= 50.0 * factor)
+			assert(bounds.grow(-panel._radius(index) + 0.01).has_point(center))
+			assert(center.distance_to(panel._stick_center()) >= panel._radius(-1) + panel._radius(index))
 			if index == 8:
 				continue
 			var tap := InputEventScreenTouch.new()

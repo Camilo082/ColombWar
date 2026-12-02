@@ -58,6 +58,8 @@ func _ready() -> void:
 	$Center/Play/History.pressed.connect(_open_section.bind(history_page))
 	$Center/Multiplayer/Coop.pressed.connect(_open_section.bind($Center/CoopSetup))
 	$Center/Controls/Diagnostics.pressed.connect(_open_diagnostics)
+	var touch_editor := _network_menu_button(control_page, "Personalizar controles táctiles", func(): get_tree().change_scene_to_file("res://scenes/TouchLayoutEditor.tscn"))
+	control_page.move_child(touch_editor, control_page.get_node("Back").get_index())
 	_build_multiplayer_pages()
 	$Center/Play/Training.pressed.connect(Campaign.start_training)
 	$Center/DuelSetup/Arena.pressed.connect(Campaign.open_duel_stage_select)

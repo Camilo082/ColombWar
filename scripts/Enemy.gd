@@ -87,6 +87,9 @@ func _ready() -> void:
 			alternate_poses.append(frame)
 		sprite.texture = alternate_poses[0]
 	var art_path := RegionalEnemyVisual.resource_path_for(scene_file_path)
+	# Plain actors instantiated in an inherited scene may not expose a scene path.
+	if art_path.is_empty() and visual_frames == null and visual_sheet == null and get_script() == load("res://scripts/Enemy.gd"):
+		art_path = RegionalEnemyVisual.resource_path_for("FastEnemy.tscn" if charge_attack else "ArmoredEnemy.tscn" if armored_advance else "SlowEnemy.tscn" if patrol_speed < 55.0 else "Enemy.tscn")
 	if not art_path.is_empty() and ResourceLoader.exists(art_path, "SpriteFrames"):
 		var art := load(art_path) as SpriteFrames
 		if art != null:

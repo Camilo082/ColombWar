@@ -63,6 +63,9 @@ var announcement := Discovery.new()
 var dedicated_server := false
 var dedicated_client := false
 var room_organizer := 0
+var network_menu: CanvasLayer
+var network_menu_open := false
+var pause_was_pressed := false
 const DEDICATED_IDLE := "res://scenes/DedicatedRoom.tscn"
 
 
@@ -177,6 +180,7 @@ func join(address: String, port: int, code := "") -> void:
 
 
 func disconnect_session() -> void:
+	close_network_menu()
 	announcement.socket.close()
 	hosting_port = 0
 	host_endpoint = ""
@@ -462,6 +466,7 @@ func repeat_versus(rematch: bool) -> void:
 
 @rpc("authority", "call_local", "reliable")
 func _start_versus(arena_id: int, ids: Array[int], choices: Array[int], scores: Array[int], generation: int, seconds := 90, rounds := 2, rules: Array = []) -> void:
+	close_network_menu()
 	playing = true
 	versus_playing = true
 	nonce = generation
@@ -540,6 +545,7 @@ func _begin_host(level: int, existing: Dictionary) -> void:
 
 @rpc("authority", "call_local", "reliable")
 func _start_level(level: int, ids: Array[int], choices: Array, existing: Dictionary, generation: int) -> void:
+	close_network_menu()
 	playing = true
 	versus_playing = false
 	nonce = generation
@@ -570,7 +576,7 @@ func attach(level: Node) -> void:
 	notice.position = Vector2(24, 148)
 	notice.add_theme_color_override("font_outline_color", Color(0.06, 0.10, 0.16))
 	notice.add_theme_constant_override("outline_size", 5)
-	notice.text = "LAN · %s · F8: salir" % ("Anfitrión" if is_host() else "Invitado")
+	notice.text = "Red · %s · START / Esc / F8: menú" % ("Anfitrión" if is_host() else "Invitado")
 	layer.add_child(notice)
 	if is_host():
 		for index in range(level.crew.size()):
@@ -594,10 +600,45 @@ func attach(level: Node) -> void:
 	level.get_node("LevelGoal").set_deferred("monitoring", false)
 
 
-func _input(event: InputEvent) -> void:
-	if playing and event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_F8:
-		get_viewport().set_input_as_handled()
-		leave()
+func _process(_delta: float) -> void:
+	# Poll physical controls even if a scene consumes its input event.
+	var pressed := Input.is_physical_key_pressed(KEY_F8) or Input.is_physical_key_pressed(KEY_ESCAPE) or Input.is_action_pressed(&"pause")
+	for device in Input.get_connected_joypads():
+		if local_device < 0 or device == local_device:
+			pressed = pressed or Input.is_joy_button_pressed(device, JOY_BUTTON_START)
+	if playing and not dedicated_server and pressed and not pause_was_pressed:
+		toggle_network_menu()
+	pause_was_pressed = pressed
+	if network_menu_open and not playing:
+		close_network_menu()
+
+
+func toggle_network_menu() -> void:
+	if not playing or dedicated_server:
+		return
+	if network_menu_open:
+		close_network_menu()
+		return
+	network_menu_open = true
+	network_menu = load("res://scripts/ui/NetworkPause.gd").new()
+	add_child(network_menu)
+	accumulated_edges = 0
+
+
+func close_network_menu() -> void:
+	network_menu_open = false
+	if is_instance_valid(network_menu):
+		network_menu.queue_free()
+	network_menu = null
+
+
+func return_network_room() -> void:
+	if not is_host() or dedicated_server or online_bracket != null:
+		return
+	close_network_menu()
+	_abort_match.rpc()
+	_status("Partida finalizada por el anfitrión. Sala disponible.")
+	_publish()
 
 
 func _physics_process(delta: float) -> void:
@@ -699,7 +740,8 @@ func _snapshot() -> Array:
 				animated.animation if animated else &"", animated.frame if animated else 0,
 				animated.flip_h if animated else false, text_cue.text if text_cue and text_cue.visible else "",
 				animated.modulate if animated else Color.WHITE,
-				actor.warning_snapshot() if actor.has_method(&"warning_snapshot") else []]
+				actor.warning_snapshot() if actor.has_method(&"warning_snapshot") else [],
+				actor.get_node("RegionalEnemyVisual").network_visual() if actor.has_node("RegionalEnemyVisual") else []]
 	var transients: Dictionary = {}
 	for node in stage.get_children():
 		var kind := DYNAMIC_SCENES.find(node.scene_file_path)
@@ -877,6 +919,8 @@ func _apply_actors(actors: Dictionary, transients: Dictionary) -> void:
 				actor.shot_guide.points = state[12]
 				actor.shot_guide.visible = not state[12].is_empty()
 				actor.shot_guide.default_color = Color(warn.color, 0.34)
+		if state.size() > 19 and actor.has_node("RegionalEnemyVisual"):
+			actor.get_node("RegionalEnemyVisual").apply_network_visual(state[19])
 		var rupture := actor.get_node_or_null("RuptureMark") as Polygon2D
 		if rupture:
 			rupture.visible = state[7]
@@ -1009,6 +1053,7 @@ func _abort_match() -> void:
 
 
 func _back_to_lobby() -> void:
+	close_network_menu()
 	get_tree().paused = false
 	get_tree().change_scene_to_file(DEDICATED_IDLE if dedicated_server else LOBBY)
 

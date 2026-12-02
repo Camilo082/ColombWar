@@ -4,10 +4,17 @@ const ZONE := 69.0
 const DEAD_ZONE := 14.0
 const ACTIONS := [&"shoot", &"melee", &"jump", &"ability", &"dodge", &"slide", &"grenade", &"weapon_cycle", &"pause", &"aim_down", &"ultimate_touch", &"reload_touch"]
 const LABELS := ["DISPARO", "GOLPE", "SALTO", "HAB.", "ESQ.", "DESL.", "GRAN.", "ARMA", "II", "ABAJO", "ULT.", "REC."]
-const OFFSETS := [Vector2(-53, -112), Vector2(-115, -77), Vector2(-49, -43),
-	Vector2(-116, -196), Vector2(-49, -179), Vector2(153, -43),
-	Vector2(208, -67), Vector2(-180, -77), Vector2(-40, 130),
-	Vector2(204, -128), Vector2(-180, -143), Vector2(-116, -135)]
+const OFFSETS := [Vector2(-56, -130), Vector2(-135, -130), Vector2(-56, -52),
+	Vector2(-135, -208), Vector2(-56, -208), Vector2(-135, -52),
+	Vector2(-214, -208), Vector2(-214, -52), Vector2(-48, 52),
+	Vector2(-214, -130), Vector2(-293, -208), Vector2(-293, -130)]
+const CONFIG_PATH := "user://touch_layout.cfg"
+const HIDDEN_DEFAULT := [9, 10, 11]
+var layout: Dictionary = {}
+var editing := false
+var selected_index := -1
+var drag_id := -2
+signal selected_control(index: int)
 var competitive := false
 var competitive_grenades := 0
 var fingers: Dictionary = {}
@@ -35,6 +42,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	resized.connect(queue_redraw)
+	layout = load_layout()
 
 
 func _safe_rect() -> Rect2:
@@ -58,7 +66,7 @@ func _control_scale(bounds: Rect2) -> float:
 func _stick_center() -> Vector2:
 	var bounds := _safe_rect()
 	var factor := _control_scale(bounds)
-	return Vector2(bounds.position.x, bounds.end.y) + Vector2(84, -116) * factor
+	return _position_for(-1, Vector2(bounds.position.x, bounds.end.y) + Vector2(100, -120) * factor)
 
 
 func _button_center(index: int) -> Vector2:
@@ -67,7 +75,130 @@ func _button_center(index: int) -> Vector2:
 	var offset: Vector2 = OFFSETS[index]
 	var x := bounds.position.x if offset.x > 0 else bounds.end.x
 	var y := bounds.position.y if index == 8 else bounds.end.y
-	return Vector2(x, y) + offset * factor
+	return _position_for(index, Vector2(x, y) + offset * factor)
+
+
+static func load_layout() -> Dictionary:
+	var file := ConfigFile.new()
+	if file.load(CONFIG_PATH) != OK:
+		return {}
+	var value: Variant = file.get_value("touch", "layout", {})
+	return value if value is Dictionary else {}
+
+
+func save_layout() -> bool:
+	var file := ConfigFile.new()
+	file.set_value("touch", "layout", layout)
+	return file.save(CONFIG_PATH) == OK
+
+
+func _entry(index: int) -> Dictionary:
+	var value: Variant = layout.get(str(index), {})
+	return value if value is Dictionary else {}
+
+
+func is_visible_control(index: int) -> bool:
+	if index in [-1, 8]:
+		return true
+	return bool(_entry(index).get("visible", index not in HIDDEN_DEFAULT))
+
+
+func _radius(index: int) -> float:
+	var raw: Variant = _entry(index).get("scale", 1.0)
+	var scale_factor := clampf(float(raw), 0.75, 1.65) if raw is float or raw is int else 1.0
+	return (ZONE if index == -1 else 32.0) * scale_factor * _control_scale(_safe_rect())
+
+
+func _position_for(index: int, fallback: Vector2) -> Vector2:
+	var bounds := _safe_rect()
+	var raw: Variant = _entry(index).get("position", null)
+	var center := fallback
+	if raw is Vector2 and raw.is_finite():
+		center = bounds.position + raw.clamp(Vector2.ZERO, Vector2.ONE) * bounds.size
+	var radius := _radius(index)
+	var safe := bounds.grow(-radius)
+	if not safe.has_area():
+		return bounds.get_center()
+	return center.clamp(safe.position, safe.end)
+
+
+func _opacity() -> float:
+	var raw: Variant = layout.get("opacity", 0.78)
+	return clampf(float(raw), 0.25, 1.0) if raw is float or raw is int else 0.78
+
+
+func set_control_value(index: int, key: String, value: Variant) -> void:
+	var entry := _entry(index).duplicate()
+	entry[key] = value
+	layout[str(index)] = entry
+	queue_redraw()
+
+
+func layout_valid() -> bool:
+	var indices: Array[int] = [-1]
+	for index in ACTIONS.size():
+		if is_visible_control(index):
+			indices.append(index)
+	for index in indices:
+		var point := _stick_center() if index == -1 else _button_center(index)
+		for other in indices:
+			if other >= index:
+				continue
+			var other_point := _stick_center() if other == -1 else _button_center(other)
+			if point.distance_to(other_point) < _radius(index) + _radius(other) + 2:
+				return false
+	return true
+
+
+func _edit_input(event: InputEvent) -> void:
+	var at := Vector2.ZERO
+	var id := -2
+	var pressed := false
+	var released := false
+	if event is InputEventScreenTouch:
+		at = event.position
+		id = event.index
+		pressed = event.pressed and not event.canceled
+		released = not pressed
+	elif event is InputEventScreenDrag:
+		at = event.position
+		id = event.index
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		at = event.position
+		id = -1
+		pressed = event.pressed
+		released = not pressed
+	elif event is InputEventMouseMotion and drag_id == -1:
+		at = event.position
+		id = -1
+	else:
+		return
+	at = get_global_transform_with_canvas().affine_inverse() * at
+	if pressed:
+		if not Rect2(Vector2.ZERO, size).has_point(at):
+			return
+		var found := -2
+		for index in ACTIONS.size():
+			if is_visible_control(index) and at.distance_to(_button_center(index)) <= _radius(index):
+				found = index
+				break
+		if found == -2 and at.distance_to(_stick_center()) <= _radius(-1):
+			found = -1
+		if found == -2:
+			return
+		selected_index = found
+		drag_id = id
+		selected_control.emit(found)
+	elif drag_id != id:
+		return
+	elif released:
+		drag_id = -2
+	else:
+		var bounds := _safe_rect()
+		if bounds.has_area():
+			set_control_value(selected_index, "position", ((at - bounds.position) / bounds.size).clamp(Vector2.ZERO, Vector2.ONE))
+	queue_redraw()
+	get_viewport().set_input_as_handled()
 
 
 func _set_competitive_grenades(count: int) -> void:
@@ -77,7 +208,7 @@ func _set_competitive_grenades(count: int) -> void:
 
 func _caption(index: int) -> String:
 	if index == 8 and LanSession.playing:
-		return "SALIR"
+		return "II"
 	if competitive:
 		if index == 0:
 			return "ATAQUE"
@@ -87,7 +218,7 @@ func _caption(index: int) -> String:
 
 
 func _process(_delta: float) -> void:
-	if get_tree().paused and (stick_id >= 0 or held.keys().any(func(action): return action != &"pause")):
+	if not editing and (get_tree().paused or LanSession.network_menu_open) and (stick_id >= 0 or held.keys().any(func(action): return action != &"pause")):
 		for id in fingers.keys():
 			if &"pause" not in fingers[id]:
 				fingers.erase(id)
@@ -100,22 +231,31 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	var font := ThemeDB.fallback_font
 	var factor := _control_scale(_safe_rect())
-	var label_size := maxi(7, roundi(11.0 * factor))
-	draw_circle(_stick_center(), ZONE * 0.85 * factor, Color(0.08, 0.09, 0.13, 0.53))
-	draw_circle(_stick_center(), ZONE * 0.85 * factor, Color("#ad946499"), false, 1.5)
-	draw_circle(_stick_center() + stick_offset.limit_length(37.0 * factor), 23 * factor, Color(0.81, 0.66, 0.44, 0.76))
+	var alpha := _opacity()
+	var stick_radius := _radius(-1)
+	draw_circle(_stick_center(), stick_radius, Color(0.08, 0.09, 0.13, alpha * 0.68))
+	draw_circle(_stick_center(), stick_radius, Color(0.86, 0.71, 0.48, alpha), false, 3.0 if editing and selected_index == -1 else 1.5)
+	draw_circle(_stick_center() + stick_offset.limit_length(stick_radius * 0.55), stick_radius * 0.36, Color(0.81, 0.66, 0.44, alpha))
 	for index in ACTIONS.size():
+		if not is_visible_control(index):
+			continue
 		var point := _button_center(index)
-		var tint := Color("#9d704ad9") if held.has(ACTIONS[index]) else Color(0.12, 0.10, 0.15, 0.58)
-		draw_circle(point, 24 * factor, tint)
-		draw_circle(point, 24 * factor, Color(0.86, 0.71, 0.48, 0.8), false, 2.0)
+		var radius := _radius(index)
+		var tint := Color(0.62, 0.44, 0.29, alpha) if held.has(ACTIONS[index]) else Color(0.12, 0.10, 0.15, alpha)
+		draw_circle(point, radius, tint)
+		draw_circle(point, radius, Color(0.86, 0.71, 0.48, alpha), false, 3.0 if editing and selected_index == index else 2.0)
+		var label_size := maxi(7, roundi(radius * 0.45))
 		var caption := _caption(index)
 		var width := font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, label_size).x
-		draw_string(font, point + Vector2(-width * 0.5, 4), caption, HORIZONTAL_ALIGNMENT_LEFT, -1, label_size, Color("#ffe2b9"))
+		draw_string(font, point + Vector2(-width * 0.5, label_size * 0.32), caption, HORIZONTAL_ALIGNMENT_LEFT, -1, label_size, Color(1.0, 0.89, 0.73, alpha))
 
 
 func _input(event: InputEvent) -> void:
-	var factor := _control_scale(_safe_rect())
+	if editing:
+		_edit_input(event)
+		return
+	if LanSession.network_menu_open:
+		return
 	if event is InputEventScreenTouch:
 		if not event.pressed or event.canceled:
 			if event.index not in fingers:
@@ -126,10 +266,10 @@ func _input(event: InputEvent) -> void:
 				stick_offset = Vector2.ZERO
 		else:
 			for index in ACTIONS.size():
-				if event.position.distance_to(_button_center(index)) <= 25.0 * factor and (not get_tree().paused or index == 8):
+				if is_visible_control(index) and event.position.distance_to(_button_center(index)) <= _radius(index) and (not get_tree().paused or index == 8):
 					fingers[event.index] = [ACTIONS[index]]
 					break
-			if event.index not in fingers and not get_tree().paused and stick_id < 0 and event.position.distance_to(_stick_center()) < ZONE * factor:
+			if event.index not in fingers and not get_tree().paused and stick_id < 0 and event.position.distance_to(_stick_center()) < _radius(-1):
 				stick_id = event.index
 				_move_stick(event.position)
 			if event.index not in fingers:
@@ -146,7 +286,7 @@ func _input(event: InputEvent) -> void:
 func _move_stick(at: Vector2) -> void:
 	stick_offset = at - _stick_center()
 	var actions: Array[StringName] = []
-	var dead_zone := DEAD_ZONE * _control_scale(_safe_rect())
+	var dead_zone := _radius(-1) * DEAD_ZONE / ZONE
 	if stick_offset.length_squared() > dead_zone * dead_zone:
 		var heading := Vector2.from_angle(snappedf(stick_offset.angle(), PI / 4.0))
 		if absf(heading.x) > 0.5:
@@ -174,7 +314,7 @@ func _send(action: StringName, pressed: bool) -> void:
 	if action == &"pause":
 		if LanSession.playing:
 			if pressed:
-				LanSession.leave.call_deferred()
+				LanSession.toggle_network_menu.call_deferred()
 			return
 		var event := InputEventAction.new()
 		event.action = action
