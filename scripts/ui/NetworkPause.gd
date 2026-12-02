@@ -55,7 +55,16 @@ func _confirm(parent: Control) -> void:
 func _input(event: InputEvent) -> void:
 	if not event is InputEventJoypadButton or not event.pressed:
 		return
-	if event.button_index == JOY_BUTTON_B:
+	if LanSession.local_device >= 0 and event.device != LanSession.local_device:
+		return
+	if event.button_index in [JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN]:
+		var current := get_viewport().gui_get_focus_owner() as Control
+		if current and is_ancestor_of(current):
+			var next := current.find_valid_focus_neighbor(SIDE_TOP if event.button_index == JOY_BUTTON_DPAD_UP else SIDE_BOTTOM)
+			if next and is_ancestor_of(next):
+				next.grab_focus()
+			get_viewport().set_input_as_handled()
+	elif event.button_index == JOY_BUTTON_B:
 		get_viewport().set_input_as_handled()
 		LanSession.close_network_menu()
 	elif event.button_index == JOY_BUTTON_A:

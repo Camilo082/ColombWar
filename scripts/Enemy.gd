@@ -60,6 +60,7 @@ var wake_refresh: float = 0.0
 var awake: bool = true
 var alternate_poses: Array[AtlasTexture] = []
 var regional_visual: Sprite2D
+var pose_lookup: Dictionary = {}
 
 @onready var sprite: Sprite2D = $Sprite
 @onready var detection: Area2D = $Detection
@@ -77,6 +78,11 @@ func _ready() -> void:
 		circle.radius = detection_range
 		sensor.shape = circle
 	if visual_frames != null:
+		for clip in visual_frames.get_animation_names():
+			for frame_index in visual_frames.get_frame_count(clip):
+				var pose := visual_frames.get_frame_texture(clip, frame_index)
+				if pose != null:
+					pose_lookup[pose] = [clip, frame_index]
 		sprite.texture = _dedicated_pose(&"patrol", 0)
 	elif visual_sheet != null:
 		for index in range(4):
@@ -164,7 +170,25 @@ func _dedicated_pose(clip: StringName, frame: int) -> Texture2D:
 			var texture := visual_frames.get_frame_texture(clip, mini(frame, count - 1))
 			if texture != null:
 				return texture
-	return POSES.get_frame_texture(clip, frame)
+	# Never fall back to the old generic purple art when dedicated frames exist.
+	for fallback in [&"move", &"idle", &"patrol"]:
+		if visual_frames.has_animation(fallback) and visual_frames.get_frame_count(fallback) > 0:
+			return visual_frames.get_frame_texture(fallback, mini(frame, visual_frames.get_frame_count(fallback) - 1))
+	return sprite.texture
+
+
+func network_sprite_pose() -> Array:
+	if not is_instance_valid(regional_visual) and visual_frames != null and pose_lookup.has(sprite.texture):
+		return pose_lookup[sprite.texture]
+	return []
+
+
+func apply_network_sprite_pose(pose: Array) -> void:
+	if pose.size() != 2 or visual_frames == null or not visual_frames.has_animation(pose[0]):
+		return
+	var count := visual_frames.get_frame_count(pose[0])
+	if count > 0:
+		sprite.texture = visual_frames.get_frame_texture(pose[0], clampi(int(pose[1]), 0, count - 1))
 
 
 func show_attack() -> void:

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="ColombWar"
-config/version="0.2.0-rc9"
+config/version="0.2.0-rc10-dev"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Godot/app_userdata/Videojuego Colombia"
 run/main_scene="res://scenes/MainMenu.tscn"
@@ -126,3 +126,8 @@ renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.09, 0.13, 0.18, 1)
+
+[network]
+
+colombwar/public_host="dismissed-insurance.tun.ply.gg"
+colombwar/public_port=2143

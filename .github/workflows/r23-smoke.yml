@@ -41,7 +41,16 @@ jobs:
           timeout 60s /tmp/godot-bin --headless --path . res://tests/NightTouch.tscn 2>&1 | tee /tmp/cw-logs/touch.log
           grep -F "TACTIL 0" /tmp/cw-logs/touch.log
           if grep -E "SCRIPT ERROR|Assertion failed" /tmp/cw-logs/touch.log; then exit 1; fi
+      - name: Network menu and enemy art regression
+        if: always()
+        shell: bash
+        run: |
+          set -eo pipefail
+          timeout 60s /tmp/godot-bin --headless --path . --script res://tests/R23MenuArt.gd 2>&1 | tee /tmp/cw-logs/menu-art.log
+          grep -F "R23_UI_ART OK" /tmp/cw-logs/menu-art.log
+          if grep -E "SCRIPT ERROR|Assertion failed" /tmp/cw-logs/menu-art.log; then exit 1; fi
       - name: Dedicated tournament with three processes
+        if: always()
         shell: bash
         run: |
           set -euo pipefail

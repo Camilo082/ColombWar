@@ -29,11 +29,18 @@ var endpoint: Label
 var connection_panel: VBoxContainer
 var waiting_panel: VBoxContainer
 var internet_mode := false
+var network_poll := 0.0
+var connection_info: Label
+var public_host := ""
+var public_port := 2143
+var host_port: SpinBox
 
 
 func _ready() -> void:
 	theme = MENU_THEME
 	internet_mode = LanSession.connection_mode == "internet"
+	public_host = str(ProjectSettings.get_setting("network/colombwar/public_host", ""))
+	public_port = clampi(int(ProjectSettings.get_setting("network/colombwar/public_port", 2143)), 1024, 65535)
 	var scenery := TextureRect.new()
 	scenery.texture = preload("res://assets/levels/campaign_art/faroles_panorama.png")
 	scenery.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -75,6 +82,9 @@ func _ready() -> void:
 	endpoint = Label.new()
 	endpoint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel.add_child(endpoint)
+	connection_info = Label.new()
+	connection_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	panel.add_child(connection_info)
 	connection_panel = VBoxContainer.new()
 	panel.add_child(connection_panel)
 	var connection := HBoxContainer.new()
@@ -82,7 +92,7 @@ func _ready() -> void:
 	address = LineEdit.new()
 	address.placeholder_text = "Servidor (IP o dominio)" if internet_mode else "IP o nombre del anfitrión"
 	if internet_mode:
-		address.text = str(ProjectSettings.get_setting("network/colombwar/public_host", ""))
+		address.text = public_host
 	address.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_URL
 	address.virtual_keyboard_enabled = true
 	address.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -92,15 +102,32 @@ func _ready() -> void:
 	port.custom_minimum_size.x = 100
 	port.min_value = 1024
 	port.max_value = 65535
-	port.value = clampi(int(ProjectSettings.get_setting("network/colombwar/public_port", 24680)), 1024, 65535) if internet_mode else 24680
+	port.value = public_port if internet_mode else 24680
 	var advanced := CheckButton.new()
-	advanced.text = "Puerto avanzado"
+	advanced.text = "Conexión avanzada · puertos" if internet_mode else "Puerto avanzado"
 	connection_panel.add_child(advanced)
-	connection_panel.add_child(port)
-	port.hide()
-	advanced.toggled.connect(func(enabled: bool) -> void: port.visible = enabled)
+	var port_row := HBoxContainer.new()
+	connection_panel.add_child(port_row)
+	var remote_label := Label.new()
+	remote_label.text = "Puerto remoto" if internet_mode else "Puerto UDP"
+	port_row.add_child(remote_label)
+	port_row.add_child(port)
+	host_port = SpinBox.new()
+	host_port.min_value = 1024
+	host_port.max_value = 65535
+	host_port.value = 24680
+	if internet_mode:
+		var local_label := Label.new()
+		local_label.text = "Puerto local"
+		port_row.add_child(local_label)
+		port_row.add_child(host_port)
+	else:
+		host_port.hide()
+		port_row.add_child(host_port)
+	port_row.hide()
+	advanced.toggled.connect(func(enabled: bool) -> void: port_row.visible = enabled)
 	var network_hint := Label.new()
-	network_hint.text = "Introduce el servidor público y el código de invitación. También puedes alojar una sala en tu equipo mediante IP accesible o VPN. El servidor público requiere despliegue." if internet_mode else "Conecta ambos dispositivos a la misma red. Si la búsqueda falla, escribe la IPv4 del anfitrión."
+	network_hint.text = "Conexión rápida al túnel de ColombWar: introduce el código del anfitrión. Para otra sala usa la dirección y puerto remoto. Alojar requiere Playit activo (o un endpoint accesible)." if internet_mode else "Conecta ambos dispositivos a la misma red. Si la búsqueda falla, escribe la IPv4 del anfitrión."
 	network_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	connection_panel.add_child(network_hint)
 	room_code = LineEdit.new()
@@ -109,12 +136,14 @@ func _ready() -> void:
 	room_code.max_length = 64
 	_plain_field(room_code)
 	connection_panel.add_child(room_code)
+	if internet_mode and not public_host.is_empty():
+		_button(connection_panel, "Conectar a ColombWar", ArcadeButton.Symbol.PLAY, _quick_connect)
 	var buttons := HBoxContainer.new()
 	buttons.add_theme_constant_override("separation", 10)
 	connection_panel.add_child(buttons)
 	var host_button := _button(buttons, "Alojar en mi equipo" if internet_mode else "Crear sala", ArcadeButton.Symbol.MULTIPLAYER,
-		func() -> void: LanSession.host(int(port.value), room_code.text))
-	_button(buttons, "Conectar" if internet_mode else "Unirse por IP", ArcadeButton.Symbol.PLAY, func() -> void: LanSession.join(address.text, int(port.value), room_code.text))
+		func() -> void: _host_room())
+	_button(buttons, "Conectar manualmente" if internet_mode else "Unirse por IP", ArcadeButton.Symbol.PLAY, func() -> void: LanSession.join(address.text, int(port.value), room_code.text))
 	search_button = _button(buttons, "Buscar salas", ArcadeButton.Symbol.MAP, _search)
 	search_button.visible = not internet_mode
 	found_rooms = OptionButton.new()
@@ -172,6 +201,24 @@ func _ready() -> void:
 	(ready_button if waiting_panel.visible and not ready_button.disabled else host_button if connection_panel.visible else back).grab_focus()
 
 
+func _host_room() -> void:
+	if internet_mode and room_code.text.length() < 8:
+		state.text = "Crea una contraseña de al menos 8 caracteres para alojar por Internet."
+		room_code.grab_focus()
+		return
+	LanSession.host(int(host_port.value) if internet_mode else int(port.value), room_code.text)
+
+
+func _quick_connect() -> void:
+	if room_code.text.is_empty():
+		state.text = "Introduce el código de la sala que te compartió el anfitrión."
+		room_code.grab_focus()
+		return
+	address.text = public_host
+	port.value = public_port
+	LanSession.join(public_host, public_port, room_code.text)
+
+
 func _fit_scroll(scroll: ScrollContainer) -> void:
 	var viewport_size := get_viewport_rect().size
 	scroll.custom_minimum_size = Vector2(minf(620.0, viewport_size.x - 52.0), minf(464.0, viewport_size.y - 52.0))
@@ -206,6 +253,10 @@ func _search() -> void:
 
 
 func _process(delta: float) -> void:
+	network_poll -= delta
+	if network_poll <= 0.0:
+		network_poll = 1.0
+		_refresh_connection_info()
 	if search_left <= 0.0:
 		return
 	for room in discovery.results():
@@ -246,8 +297,9 @@ func _build_tournament(panel: VBoxContainer, arenas: OptionButton) -> void:
 	for device in Input.get_connected_joypads():
 		device_select.add_item("Mando %d" % device)
 		device_select.set_item_metadata(device_select.item_count - 1, device)
+	var preferred_device := -2 if OS.has_feature("android") and LanSession.local_device == -1 else LanSession.local_device
 	for index in device_select.item_count:
-		if device_select.get_item_metadata(index) == LanSession.local_device:
+		if device_select.get_item_metadata(index) == preferred_device:
 			device_select.select(index)
 	waiting_panel.add_child(device_select)
 	waiting_panel.move_child(device_select, 3)
@@ -335,13 +387,26 @@ func _plain_field(field: LineEdit) -> void:
 	field.add_theme_stylebox_override("focus", focus)
 
 
+func _refresh_connection_info() -> void:
+	if not LanSession.active():
+		connection_info.text = "Sin conexión · servidor no comprobado"
+	elif LanSession.is_host():
+		connection_info.text = "Sala abierta · %d participantes" % LanSession.roster.size()
+	else:
+		var ping: int = LanSession.latency_ms()
+		connection_info.text = "Conectado · latencia %d ms" % ping if ping >= 0 else "Conectando / autenticando…"
+
+
 func _refresh() -> void:
+	_refresh_connection_info()
 	state.text = LanSession.status
 	endpoint.text = LanSession.host_endpoint
 	if LanSession.is_host() and OS.has_feature("windows"):
 		endpoint.text += "\nEn Windows, ejecuta Permitir-LAN.ps1 como administrador si el firewall bloquea la sala."
 	if LanSession.dedicated_client:
 		endpoint.text += "\nServidor dedicado · " + ("Organizas la sala" if LanSession.room_organizer == multiplayer.get_unique_id() else "Participante")
+	if internet_mode and LanSession.is_host() and LanSession.hosting_port == 24680 and not public_host.is_empty():
+		endpoint.text += "\nTúnel configurado: %s:%d (mantén Playit abierto)" % [public_host, public_port]
 	endpoint.visible = not endpoint.text.is_empty()
 	bracket_label.text = LanSession.bracket_text
 	bracket_label.visible = not bracket_label.text.is_empty()

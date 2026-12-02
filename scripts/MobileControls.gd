@@ -42,8 +42,16 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if not editing:
 		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	resized.connect(queue_redraw)
+	resized.connect(_on_size_changed)
 	layout = load_layout()
+	_on_size_changed.call_deferred()
+
+
+func _on_size_changed() -> void:
+	# Keep controls usable if orientation or safe-area changes invalidate a saved layout.
+	if not editing and size.x > 0 and size.y > 0 and not layout_valid():
+		layout = {}
+	queue_redraw()
 
 
 func _safe_rect() -> Rect2:

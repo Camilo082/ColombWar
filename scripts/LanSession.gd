@@ -116,6 +116,18 @@ func active() -> bool:
 	return multiplayer.multiplayer_peer is ENetMultiplayerPeer
 
 
+func latency_ms() -> int:
+	if not active() or is_host() or not roster.has(multiplayer.get_unique_id()):
+		return -1
+	var enet := multiplayer.multiplayer_peer as ENetMultiplayerPeer
+	if enet.get_connection_status() != MultiplayerPeer.CONNECTION_CONNECTED:
+		return -1
+	var remote := enet.get_peer(1)
+	if remote == null or not remote.is_active():
+		return -1
+	return roundi(remote.get_statistic(ENetPacketPeer.PEER_ROUND_TRIP_TIME))
+
+
 func is_host() -> bool:
 	return active() and multiplayer.is_server()
 
@@ -741,7 +753,8 @@ func _snapshot() -> Array:
 				animated.flip_h if animated else false, text_cue.text if text_cue and text_cue.visible else "",
 				animated.modulate if animated else Color.WHITE,
 				actor.warning_snapshot() if actor.has_method(&"warning_snapshot") else [],
-				actor.get_node("RegionalEnemyVisual").network_visual() if actor.has_node("RegionalEnemyVisual") else []]
+				actor.get_node("RegionalEnemyVisual").network_visual() if actor.has_node("RegionalEnemyVisual") else [],
+				actor.network_sprite_pose() if actor.has_method("network_sprite_pose") else []]
 	var transients: Dictionary = {}
 	for node in stage.get_children():
 		var kind := DYNAMIC_SCENES.find(node.scene_file_path)
@@ -921,6 +934,8 @@ func _apply_actors(actors: Dictionary, transients: Dictionary) -> void:
 				actor.shot_guide.default_color = Color(warn.color, 0.34)
 		if state.size() > 19 and actor.has_node("RegionalEnemyVisual"):
 			actor.get_node("RegionalEnemyVisual").apply_network_visual(state[19])
+		if state.size() > 20 and actor.has_method("apply_network_sprite_pose"):
+			actor.apply_network_sprite_pose(state[20])
 		var rupture := actor.get_node_or_null("RuptureMark") as Polygon2D
 		if rupture:
 			rupture.visible = state[7]
