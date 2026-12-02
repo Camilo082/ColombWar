@@ -24,6 +24,8 @@ var using_pad: bool = false
 var remote_assist: bool = false
 # Activa el reparto competitivo de mandos sin alterar la campaña.
 var competitive: bool = false
+var device_only := false
+var fixed_device := false
 
 
 func sample() -> void:
@@ -38,8 +40,8 @@ func sample() -> void:
 	if not devices.has(device):
 		device = -1
 	using_pad = device >= 0 and (competitive or Input.is_joy_button_pressed(device, JOY_BUTTON_X))
-	var keyboard := slot == 0
-	var partner_keyboard := slot == 1 and device < 0
+	var keyboard := slot == 0 and not device_only
+	var partner_keyboard := slot == 1 and device < 0 and not device_only
 	move = Input.get_axis(&"move_left", &"move_right") if keyboard else 0.0
 	aim = Input.get_axis(&"aim_up", &"aim_down") if keyboard else 0.0
 	if partner_keyboard:
@@ -118,7 +120,7 @@ static func reconcile_devices(crew: Array[Node]) -> void:
 			competitive = true
 			break
 	for member in crew:
-		if member.controls.remote:
+		if member.controls.remote or member.controls.fixed_device:
 			continue
 		if member.player_slot == 0 and not competitive:
 			continue
@@ -129,14 +131,14 @@ static func reconcile_devices(crew: Array[Node]) -> void:
 		else:
 			member.controls.assigned_joypad = -1
 	for member in crew:
-		if member.controls.remote:
+		if member.controls.remote or member.controls.fixed_device:
 			continue
 		if member.player_slot > 0 and member.controls.assigned_joypad < 0 and not remaining.is_empty():
 			member.controls.assigned_joypad = remaining.pop_front()
 	if competitive:
 		# J2 conserva el primer mando; J1 usa el segundo si existe.
 		for member in crew:
-			if member.controls.remote or member.player_slot != 0:
+			if member.controls.remote or member.controls.fixed_device or member.player_slot != 0:
 				continue
 			if member.controls.assigned_joypad < 0 and not remaining.is_empty():
 				member.controls.assigned_joypad = remaining.pop_front()

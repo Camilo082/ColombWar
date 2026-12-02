@@ -59,11 +59,23 @@ func _run() -> void:
 		+ preview.get_theme_stylebox("normal").get_minimum_size().x <= preview.size.x,
 		"El texto de Ver habilidad cabe completo")
 	_joy(JOY_BUTTON_A)
-	_check(gallery.showcase.animation == &"special" and gallery.showcase.visible and not gallery.master_showcase.visible,
-		"El mando simulado muestra la habilidad jugable real")
-	await get_tree().create_timer(0.55).timeout
+	await get_tree().create_timer(0.4).timeout
+	var demo: Node = gallery.ability_demo.find_child("DemoFighter", true, false) if gallery.ability_demo else null
+	_check(demo != null and demo.ability_left > 0.0 and not gallery.master_showcase.visible,
+		"El mando simulado activa la habilidad de Petro en el jugador real")
+	await get_tree().create_timer(2.9).timeout
 	_check(gallery.showcase.animation == &"idle" and gallery.master_showcase.visible and not gallery.showcase.visible,
 		"La vista vuelve al diseño maestro al terminar la habilidad")
+	for index in gallery.profile_ids.size():
+		gallery._select(index)
+		for ultimate in [false, true]:
+			gallery._preview_ability(ultimate)
+			await get_tree().create_timer(0.4).timeout
+			demo = gallery.ability_demo.find_child("DemoFighter", true, false) if gallery.ability_demo else null
+			_check(demo != null and demo.profile_index == gallery.profile_ids[index]
+				and (demo.ability_left > 0.0 or demo.firmes_left > 0.0),
+				"Demostración %s · %s" % [gallery.profile_ids[index], "definitiva" if ultimate else "especial"])
+	gallery._select(1)
 	for resolution in [Vector2i(960,540), Vector2i(1280,720), Vector2i(1920,1080), Vector2i(2560,1080)]:
 		get_window().size = resolution
 		await get_tree().create_timer(0.15).timeout

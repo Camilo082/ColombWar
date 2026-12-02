@@ -1,5 +1,9 @@
 # Recuperación de la remodelación · 25 de noviembre de 2026
 
+## R21 · Habilidades y torneo · RC8
+
+El selector demuestra especiales y definitivas con el personaje jugable en un panel aislado. El cuadro de eliminación admite 2 a 8 participantes y se comparte entre torneo local y ENet. La sala de red registra alias, personaje y controles por dispositivo, y el anfitrión aplica las reglas y adjudica resultados. Las pruebas del selector, cuadro y torneo entre tres procesos en localhost pasaron. Quedan pendientes las pruebas entre redes y con Android físico.
+
 ## R20 · LAN y controles Android · RC7
 
 La sala ya no propone `127.0.0.1` a los clientes: esa dirección los conectaba al propio dispositivo. Se habilitó teclado URL para IP en Android, panel LAN adaptable, validación del puerto y errores claros ante conexión fallida o sin respuesta. Los botones táctiles se separaron del borde inferior para evitar la zona de gestos. `NightTouch` y `NightLan` host/cliente localhost pasaron; quedó probado el flujo de selección, preparación, inicio y movimiento. El permiso Android de Internet ya estaba habilitado. Pendientes: LAN entre dispositivos físicos y Android; no se localizó el keystore `ColombWar Release` que firma el APK RC6, el almacén disponible es el certificado `androiddebugkey` y no coincide.

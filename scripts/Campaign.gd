@@ -359,11 +359,11 @@ func request_tournament() -> void:
 	request_duel()
 
 
-func begin_tournament(choices: Array[int], seconds: int) -> void:
+func begin_tournament(choices: Array[int], seconds: int, aliases: Array[String] = []) -> void:
 	duel_quick_mode = true
 	tournament_setup = false
 	tournament = preload("res://scripts/LocalTournament.gd").new()
-	tournament.configure(choices, duel_devices)
+	tournament.configure(choices, duel_devices, aliases)
 	duel_time = seconds
 	next_tournament_match()
 

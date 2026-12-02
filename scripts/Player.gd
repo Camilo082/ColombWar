@@ -135,6 +135,8 @@ var burst_delay: float = 0.0
 var stomp_pending: bool = false
 var coop: bool = false
 const CharacterSpecialAdapterScript := preload("res://scripts/CharacterSpecialAdapter.gd")
+var tournament_melee_allowed := true
+var tournament_guns_only := false
 var echo_left := 0.0
 var echo_center := Vector2.ZERO
 var energy_counter_left := 0.0
@@ -299,7 +301,7 @@ func _physics_process(delta: float) -> void:
 	duel_respawn_guard = maxf(0.0, duel_respawn_guard - delta)
 	if hybrid_combat():
 		# Guardar entradas incluso durante la breve pausa de impacto.
-		if controls.just_pressed(&"melee") or (not hybrid.armed() and controls.just_pressed(&"shoot")):
+		if tournament_melee_allowed and (controls.just_pressed(&"melee") or (not hybrid.armed() and controls.just_pressed(&"shoot"))):
 			duel_buffer_kind = (2 if controls.aim < -0.5 else 1) if hybrid.armed() else (2 if controls.just_pressed(&"melee") else 1)
 			duel_buffer_left = 0.28
 		if duel_hit_pause > 0.0:
@@ -1446,7 +1448,10 @@ func _tick_hybrid(delta: float) -> void:
 		return
 	if hybrid.reload_left > 0.0:
 		hybrid.cancel_reload()
-	hybrid.cycle()
+	if tournament_guns_only:
+		hybrid.mode = HybridLoadout.SECONDARY if hybrid.mode == HybridLoadout.PRIMARY else HybridLoadout.PRIMARY
+	else:
+		hybrid.cycle()
 	_reset_duel_combo()
 	duel_buffer_left = 0.0
 	fire_buffer_left = 0.0
@@ -1568,7 +1573,7 @@ func _try_hybrid_fire() -> void:
 
 
 func _start_duel_attack(kind: int) -> void:
-	if not hybrid_combat() or health <= 0 or duel_damage_locked or duel_attack_left > 0.0 or duel_stun_left > 0.0 or guarding:
+	if not tournament_melee_allowed or not hybrid_combat() or health <= 0 or duel_damage_locked or duel_attack_left > 0.0 or duel_stun_left > 0.0 or guarding:
 		return
 	duel_attack_facing = facing
 	duel_attack_aim = controls.aim

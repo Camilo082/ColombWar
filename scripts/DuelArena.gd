@@ -80,6 +80,14 @@ func _ready() -> void:
 		member.duel_grenades_enabled = local_rules and Campaign.duel_grenades_enabled and Campaign.duel_loadout != 1
 		member.duel_abilities_enabled = not local_rules or Campaign.duel_abilities_enabled
 		member.hybrid.melee_only = local_rules and Campaign.duel_loadout == 1
+		if not LanSession.tournament_rules.is_empty():
+			var rules := LanSession.tournament_rules
+			member.hybrid.melee_only = not rules[0]
+			member.tournament_guns_only = rules[0] and not rules[1]
+			member.tournament_melee_allowed = rules[1]
+			member.duel_abilities_enabled = rules[2]
+			if member.tournament_guns_only:
+				member.hybrid.mode = 1
 		stocks.append(Campaign.duel_lives if local_rules else 1)
 		member.duel_lives_left = stocks[slot]
 		DuelMasterArt.enable(member, _round_textures)
@@ -187,7 +195,16 @@ func _ready() -> void:
 	else:
 		_lock_players(true)
 		_announce("CONECTANDO", 48)
-	preload("res://scripts/MobileControls.gd").attach(self)
+	if LanSession.tournament_rules.is_empty() or (multiplayer.get_unique_id() in LanSession.slot_ids and LanSession.local_device == -2):
+		preload("res://scripts/MobileControls.gd").attach(self)
+	if not LanSession.tournament_rules.is_empty():
+		var bracket := Label.new()
+		bracket.position = Vector2(20, 100)
+		bracket.add_theme_font_size_override("font_size", 11)
+		bracket.add_theme_constant_override("outline_size", 5)
+		bracket.text = LanSession.bracket_text
+		overlay.add_child(bracket)
+		get_tree().create_timer(3.0).timeout.connect(bracket.queue_free)
 
 
 func _add_player_marker(member: Node2D, slot: int) -> void:
@@ -534,7 +551,9 @@ func _resolve_round() -> void:
 		_finish(winner)
 	else:
 		state = State.LEAVING
-		if LanSession.versus_playing:
+		if LanSession.versus_playing and winner < 0 and not LanSession.tournament_rules.is_empty():
+			LanSession.tournament_round_finished(-1)
+		elif LanSession.versus_playing:
 			LanSession.repeat_versus(false)
 		else:
 			_reload_local_round(Campaign.next_duel_round)
@@ -634,14 +653,22 @@ func _finish(winner: int) -> void:
 		panel.add_child(statistics)
 	var retry: ArcadeButton
 	if LanSession.versus_playing:
-		if LanSession.is_host():
+		if not LanSession.tournament_rules.is_empty():
+			LanSession.tournament_round_finished(winner)
+		elif LanSession.is_host():
 			retry = _result_button(panel, "REVANCHA", ArcadeButton.Symbol.RETRY, _restart)
 	elif Campaign.tournament != null:
 		var match_heading: String = Campaign.tournament.heading()
 		Campaign.tournament.report(winner)
 		title.text = Campaign.tournament.heading() if Campaign.tournament.champion >= 0 else match_heading
+		var board := Label.new()
+		board.text = Campaign.tournament.bracket.board()
+		board.custom_minimum_size.x = 530
+		board.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		panel.add_child(board)
 		if Campaign.tournament.champion < 0:
 			retry = _result_button(panel, "SIGUIENTE COMBATE", ArcadeButton.Symbol.PLAY, _next_tournament_match)
+			get_tree().create_timer(5.0, false).timeout.connect(_next_tournament_match)
 	else:
 		retry = _result_button(panel, "REVANCHA", ArcadeButton.Symbol.RETRY, _restart)
 		_result_button(panel, "PERSONAJES", ArcadeButton.Symbol.CHARACTERS, _characters)

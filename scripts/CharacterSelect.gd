@@ -34,6 +34,11 @@ var carousel: HBoxContainer
 var confirm_button: ArcadeButton
 var back_button: ArcadeButton
 var preview_button: ArcadeButton
+var ultimate_button: ArcadeButton
+var ability_demo: PanelContainer
+var tournament_alias: LineEdit
+var tournament_names: Array[String] = []
+var tournament_stage: OptionButton
 var heading: Label
 var help: Label
 var stick_directions: Dictionary = {}
@@ -91,7 +96,6 @@ func _ready() -> void:
 	showcase = AnimatedSprite2D.new()
 	showcase.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(showcase)
-	showcase.animation_finished.connect(_finish_preview)
 	master_showcase = _texture(self, null)
 	master_showcase.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	master_showcase.hide()
@@ -100,6 +104,9 @@ func _ready() -> void:
 	preview_button = _action("VER HABILIDAD", ArcadeButton.Symbol.PLAY, _preview_ability)
 	preview_button.confirmation_sound = false
 	preview_button.add_theme_font_size_override("font_size", 13)
+	ultimate_button = _action("VER DEFINITIVA", ArcadeButton.Symbol.PLAY, _preview_ability.bind(true))
+	ultimate_button.confirmation_sound = false
+	ultimate_button.add_theme_font_size_override("font_size", 13)
 	_build_details()
 	if Campaign.duel_requested:
 		round_config = VBoxContainer.new()
@@ -126,8 +133,18 @@ func _ready() -> void:
 		duel_device = OptionButton.new()
 		player_options.add_child(duel_device)
 		if Campaign.tournament_setup:
-			duel_players.editable = false
+			duel_players.max_value = 8
 			duel_mode.disabled = true
+			tournament_alias = LineEdit.new()
+			tournament_alias.placeholder_text = "Alias"
+			tournament_alias.max_length = 22
+			tournament_alias.custom_minimum_size.x = 115
+			player_options.add_child(tournament_alias)
+			tournament_stage = OptionButton.new()
+			for arena_name in preload("res://scripts/DuelStages.gd").TITLES:
+				tournament_stage.add_item(arena_name)
+			tournament_stage.select(Campaign.duel_stage)
+			player_options.add_child(tournament_stage)
 		duel_cpu_level = OptionButton.new()
 		for difficulty in ["CPU suave", "CPU normal", "CPU intensa"]:
 			duel_cpu_level.add_item(difficulty)
@@ -346,6 +363,9 @@ func _layout() -> void:
 	nameplate.add_theme_font_size_override("font_size", clampi(int(size.x / 21), 38, 60))
 	preview_button.size = Vector2(213, 39)
 	preview_button.position = nameplate.position + Vector2(0, 90)
+	ultimate_button.size = preview_button.size
+	ultimate_button.position = preview_button.position + Vector2(0, 43)
+	_layout_demo()
 	_fit_details()
 	carousel.size = carousel.get_combined_minimum_size()
 	carousel.position = Vector2(floorf((size.x - carousel.size.x) / 2), floor_y - 14)
@@ -463,10 +483,13 @@ func _cycle(direction: int) -> void:
 
 
 func _highlight(index: int) -> void:
+	_close_demo()
 	selected = index
 	confirm_button.focus_neighbor_top = confirm_button.get_path_to(cards[index])
 	back_button.focus_neighbor_top = back_button.get_path_to(cards[index])
-	preview_button.focus_neighbor_bottom = preview_button.get_path_to(cards[index])
+	preview_button.focus_neighbor_bottom = preview_button.get_path_to(ultimate_button)
+	ultimate_button.focus_neighbor_top = ultimate_button.get_path_to(preview_button)
+	ultimate_button.focus_neighbor_bottom = ultimate_button.get_path_to(cards[index])
 	if round_time:
 		var time_field := round_time.get_line_edit()
 		time_field.focus_neighbor_bottom = time_field.get_path_to(cards[index])
@@ -521,19 +544,80 @@ func _show_master_art() -> void:
 	art_caption.text = "" if master_showcase.visible else "SPRITE JUGABLE"
 
 
-func _preview_ability() -> void:
-	var animation := &"special" if showcase.sprite_frames.has_animation(&"special") else &"shoot"
-	if showcase.sprite_frames.has_animation(animation):
-		master_showcase.hide()
-		showcase.show()
-		art_caption.text = "ANIMACIÓN MULTIJUGADOR" if Campaign.duel_requested else "ANIMACIÓN DE CAMPAÑA"
-		showcase.stop()
-		showcase.play(animation)
+func _preview_ability(ultimate := false) -> void:
+	_close_demo()
+	master_showcase.hide()
+	showcase.hide()
+	var panel := PanelContainer.new()
+	ability_demo = panel
+	panel.mouse_filter = MOUSE_FILTER_IGNORE
+	panel.add_theme_stylebox_override("panel", preload("res://scripts/ArcadeMenuStyle.gd").window_frame(Color("#241c28")))
+	add_child(panel)
+	var contents := VBoxContainer.new()
+	panel.add_child(contents)
+	var title := Label.new()
+	title.text = "DEFINITIVA" if ultimate else "HABILIDAD ESPECIAL"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	contents.add_child(title)
+	var display := SubViewportContainer.new()
+	display.mouse_filter = MOUSE_FILTER_IGNORE
+	display.texture_filter = TEXTURE_FILTER_NEAREST
+	display.stretch = true
+	display.stretch_shrink = 2
+	display.size_flags_vertical = SIZE_EXPAND_FILL
+	contents.add_child(display)
+	var world := SubViewport.new()
+	world.world_2d = World2D.new()
+	world.transparent_bg = true
+	world.gui_disable_input = true
+	display.add_child(world)
+	_layout_demo()
+	await get_tree().process_frame
+	if not is_instance_valid(panel) or ability_demo != panel:
+		return
+	var ground_y := world.size.y - 24.0
+	var floor_body := StaticBody2D.new()
+	floor_body.collision_layer = 1
+	floor_body.position = Vector2(world.size.x * 0.5, ground_y)
+	var collider := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(world.size.x, 12)
+	collider.shape = shape
+	floor_body.add_child(collider)
+	world.add_child(floor_body)
+	var member := preload("res://scenes/Player.tscn").instantiate()
+	member.name = "DemoFighter"
+	member.position = Vector2(world.size.x * 0.38, ground_y - 30)
+	world.add_child(member)
+	member.set_profile(profile_ids[selected], false)
+	member.controls.remote = true
+	preload("res://scripts/CharacterSpecialAdapter.gd").attach(member)
+	await get_tree().create_timer(0.22).timeout
+	if not is_instance_valid(member) or ability_demo != panel:
+		return
+	if ultimate:
+		member.combat_energy = 1.0
+		member._activate_ultimate()
+	else:
+		member.activate_ability()
+	await get_tree().create_timer(2.8).timeout
+	if is_instance_valid(panel) and ability_demo == panel:
+		_close_demo()
+		_show_master_art()
 
 
-func _finish_preview() -> void:
-	showcase.play(&"idle")
-	_show_master_art()
+func _layout_demo() -> void:
+	if not is_instance_valid(ability_demo):
+		return
+	ability_demo.size = Vector2(clampf(size.x * 0.42, 275, 490), clampf(size.y - 300, 205, 350))
+	ability_demo.position = Vector2(size.x * 0.52 - ability_demo.size.x * 0.5, size.y - 131 - ability_demo.size.y)
+
+
+func _close_demo() -> void:
+	if is_instance_valid(ability_demo):
+		ability_demo.hide()
+		ability_demo.queue_free()
+		ability_demo = null
 
 
 func _setting(parent: Control, caption: String, minimum: int, maximum: int, initial: int) -> SpinBox:
@@ -553,6 +637,7 @@ func _duel_count_changed(value: float) -> void:
 	chosen.clear()
 	selected_teams.clear()
 	selected_devices.clear()
+	tournament_names.clear()
 	_refresh()
 
 
@@ -623,7 +708,7 @@ func _input(event: InputEvent) -> void:
 		return
 	var owner := get_viewport().gui_get_focus_owner()
 	var focused := cards.find(owner) if owner is ArcadeButton else -1
-	if focused < 0 and joy and joy.pressed and joy.button_index == JOY_BUTTON_A and owner in [confirm_button, back_button, preview_button]:
+	if focused < 0 and joy and joy.pressed and joy.button_index == JOY_BUTTON_A and owner in [confirm_button, back_button, preview_button, ultimate_button]:
 		get_viewport().set_input_as_handled()
 		owner.pressed.emit()
 		return
@@ -662,6 +747,14 @@ func _choose(index: int) -> void:
 		return
 	if chosen.size() < campaign_devices.size() and campaign_devices[chosen.size()] >= 0 and not confirming_campaign_pad:
 		return
+	if Campaign.tournament_setup:
+		var alias := tournament_alias.text.strip_edges()
+		if alias.is_empty() or tournament_names.any(func(name_text): return name_text.nocasecmp_to(alias) == 0):
+			help.text = "Introduce un alias distinto para cada participante."
+			tournament_alias.grab_focus()
+			return
+		tournament_names.append(alias)
+		tournament_alias.clear()
 	if Campaign.duel_requested:
 		selected_teams.append(duel_team_choice.selected)
 		selected_devices.append(int(duel_device.get_item_metadata(duel_device.selected)))
@@ -688,7 +781,8 @@ func _choose(index: int) -> void:
 		Campaign.duel_training = false
 		Campaign.duel_quick_mode = false
 		if Campaign.tournament_setup:
-			Campaign.begin_tournament(chosen, int(round_time.value))
+			Campaign.duel_stage = tournament_stage.selected
+			Campaign.begin_tournament(chosen, int(round_time.value), tournament_names)
 		else:
 			Campaign.confirm_duel_roster(chosen, int(round_time.value))
 	elif not Campaign.start_with_roster(Campaign.requested_level, chosen, campaign_devices):

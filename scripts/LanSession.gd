@@ -7,6 +7,8 @@ const LOBBY := "res://scenes/LanLobby.tscn"
 const PlayerControls = preload("res://scripts/PlayerControls.gd")
 const CombatEffect = preload("res://scripts/CombatEffect.gd")
 const MAX_PEERS: int = 4
+const TOURNAMENT_LIMIT := 8
+const BRACKET := preload("res://scripts/OnlineBracket.gd")
 const DYNAMIC_SCENES := [
 	"res://scenes/Projectile.tscn", "res://scenes/EnemyProjectile.tscn",
 	"res://scenes/Grenade.tscn", "res://scenes/Pickup.tscn", "res://scenes/AmmoBox.tscn",
@@ -42,6 +44,15 @@ var sound_cues: Array[StringName] = []
 var notice: Label
 var join_timeout: float = 0.0
 var join_target := ""
+var online_bracket
+var bracket_text := ""
+var tournament_rules: Array = []
+var tournament_pair := Vector2i.ZERO
+var tournament_arena := 0
+var tournament_rounds := 1
+var tournament_seconds := 90
+var local_device := -1
+var tournament_ties := 0
 
 
 func _ready() -> void:
@@ -74,7 +85,7 @@ func host(port: int, code := "") -> void:
 		_status("El puerto UDP debe estar entre 1024 y 65535.")
 		return
 	var peer := ENetMultiplayerPeer.new()
-	var result := peer.create_server(port, MAX_PEERS - 1)
+	var result := peer.create_server(port, TOURNAMENT_LIMIT - 1)
 	if result != OK:
 		_status("No se pudo alojar: %s" % error_string(result))
 		return
@@ -110,6 +121,11 @@ func join(address: String, port: int, code := "") -> void:
 
 
 func disconnect_session() -> void:
+	source = PlayerControls.new()
+	online_bracket = null
+	bracket_text = ""
+	tournament_rules.clear()
+	tournament_pair = Vector2i.ZERO
 	join_timeout = 0.0
 	join_target = ""
 	playing = false
@@ -183,7 +199,129 @@ func set_choice(profile: int, ready: bool) -> void:
 
 
 func can_start() -> bool:
-	return is_host() and not playing and roster.size() >= 2 and roster.values().all(func(row: Array) -> bool: return row[1])
+	return is_host() and not playing and online_bracket == null and roster.size() in range(2, MAX_PEERS + 1) and roster.values().all(func(row: Array) -> bool: return row[1])
+
+
+func register_tournament(alias: String, device: int, profile: int) -> void:
+	local_device = device
+	if is_host():
+		_register_player(1, alias, _device_label(device), profile)
+	elif active():
+		_register_remote.rpc_id(1, alias, _device_label(device), profile)
+
+
+func _device_label(device: int) -> String:
+	if device >= 0:
+		return "Mando %d" % device
+	return "Táctil" if device == -2 else "Teclado"
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _register_remote(alias: String, device: String, profile: int) -> void:
+	if is_host():
+		_register_player(multiplayer.get_remote_sender_id(), alias, device, profile)
+
+
+func _register_player(id: int, alias: String, device: String, profile: int) -> void:
+	var cleaned := alias.strip_edges().replace("\n", " ").replace("\r", " ").left(22)
+	if not roster.has(id) or playing or online_bracket != null or cleaned.is_empty():
+		return
+	if roster.keys().any(func(other): return other != id and roster[other].size() >= 4 and str(roster[other][2]).nocasecmp_to(cleaned) == 0):
+		var message := "El alias %s ya está registrado. Elige otro." % cleaned
+		if id == 1:
+			_status(message)
+		else:
+			_registration_error.rpc_id(id, message)
+		return
+	if not CHARACTER_ROSTER.PROFILES.has(profile):
+		return
+	roster[id] = [profile, true, cleaned, device.strip_edges().left(16)]
+	_publish()
+
+
+@rpc("authority", "call_remote", "reliable")
+func _registration_error(message: String) -> void:
+	_status(message)
+
+
+func can_start_tournament() -> bool:
+	return is_host() and not playing and online_bracket == null and roster.size() >= 2 and roster.values().all(
+		func(row: Array) -> bool: return row.size() >= 4 and row[1])
+
+
+func start_tournament(arena: int, rounds: int, seconds: int, rules: Array) -> void:
+	if not can_start_tournament() or rules.size() != 3 or not rules.all(func(flag): return flag is bool) or not (rules[0] or rules[1]):
+		return
+	online_bracket = BRACKET.new()
+	online_bracket.configure(roster)
+	tournament_arena = clampi(arena, 0, 2)
+	tournament_rounds = clampi(rounds, 1, 5)
+	tournament_seconds = clampi(seconds, 30, 300)
+	tournament_rules = rules.duplicate()
+	_next_tournament_pair()
+
+
+func _next_tournament_pair() -> void:
+	tournament_pair = online_bracket.next_pair()
+	tournament_ties = 0
+	_sync_bracket.rpc(online_bracket.board())
+	if tournament_pair == Vector2i.ZERO:
+		online_bracket = null
+		for id in roster:
+			roster[id][1] = false
+		_finish_tournament.rpc()
+		_publish()
+		return
+	_launch_tournament_round([0, 0])
+
+
+@rpc("authority", "call_local", "reliable")
+func _sync_bracket(board: String) -> void:
+	bracket_text = board
+	lobby_changed.emit()
+
+
+@rpc("authority", "call_local", "reliable")
+func _finish_tournament() -> void:
+	source = PlayerControls.new()
+	playing = false
+	versus_playing = false
+	stage = null
+	tournament_rules.clear()
+	_clear_replicas()
+	if is_host():
+		multiplayer.multiplayer_peer.refuse_new_connections = false
+	_status("Torneo finalizado.")
+	_back_to_lobby()
+
+
+func _launch_tournament_round(scores: Array[int]) -> void:
+	var ids: Array[int] = [tournament_pair.x, tournament_pair.y]
+	var profiles: Array[int] = [roster[ids[0]][0], roster[ids[1]][0]]
+	_start_versus.rpc(tournament_arena, ids, profiles, scores, nonce + 1,
+		tournament_seconds, tournament_rounds, tournament_rules)
+
+
+func tournament_round_finished(winner: int) -> void:
+	if not is_host() or online_bracket == null:
+		return
+	var generation := nonce
+	var duel := stage
+	await get_tree().create_timer(2.5 if winner >= 0 else 1.0).timeout
+	if online_bracket == null or nonce != generation or stage != duel:
+		return
+	if online_bracket.absent.has(tournament_pair.x) or online_bracket.absent.has(tournament_pair.y):
+		return
+	if winner == -1:
+		tournament_ties += 1
+		if tournament_ties < 3:
+			_launch_tournament_round(Campaign.duel_round_wins.duplicate())
+			return
+		var damage_a: float = Campaign.duel_statistics[0].get("out", 0.0)
+		var damage_b: float = Campaign.duel_statistics[1].get("out", 0.0)
+		winner = 0 if damage_a >= damage_b else 1
+	online_bracket.report(tournament_pair, slot_ids[winner])
+	_next_tournament_pair()
 
 
 func start(level: int = 1) -> void:
@@ -208,6 +346,9 @@ func start_versus(arena_id: int) -> void:
 func repeat_versus(rematch: bool) -> void:
 	if not is_host() or not versus_playing:
 		return
+	if online_bracket != null:
+		_launch_tournament_round(Campaign.duel_round_wins.duplicate())
+		return
 	var scores := Campaign.duel_round_wins.duplicate()
 	if rematch:
 		scores.fill(0)
@@ -215,11 +356,12 @@ func repeat_versus(rematch: bool) -> void:
 
 
 @rpc("authority", "call_local", "reliable")
-func _start_versus(arena_id: int, ids: Array[int], choices: Array[int], scores: Array[int], generation: int) -> void:
+func _start_versus(arena_id: int, ids: Array[int], choices: Array[int], scores: Array[int], generation: int, seconds := 90, rounds := 2, rules: Array = []) -> void:
 	playing = true
 	versus_playing = true
 	nonce = generation
 	slot_ids = ids.duplicate()
+	tournament_rules = rules.duplicate()
 	stage = null
 	_clear_replicas()
 	if is_host():
@@ -231,19 +373,42 @@ func _start_versus(arena_id: int, ids: Array[int], choices: Array[int], scores: 
 	Campaign.duel_quick_mode = true
 	Campaign.duel_stage = arena_id
 	Campaign.duel_devices.clear()
-	Campaign.duel_round_target = 2
-	Campaign.start_duel(choices, 90)
+	Campaign.duel_round_target = rounds
+	Campaign.start_duel(choices, seconds)
 	Campaign.duel_round_wins = scores.duplicate()
 
 
 func attach_versus(arena: Node) -> void:
 	stage = arena
+	if not tournament_rules.is_empty():
+		_configure_tournament_inputs(arena)
+		if not is_host():
+			arena.set_physics_process(false)
+			arena.set_process(false)
+		return
 	if is_host():
 		for index in range(1, arena.crew.size()):
 			arena.crew[index].controls.remote = true
 	else:
 		arena.set_physics_process(false)
 		arena.set_process(false)
+
+
+func _configure_tournament_inputs(arena: Node) -> void:
+	source.slot = 0
+	source.locked_slot = true
+	source.assigned_joypad = maxi(-1, local_device)
+	source.device_only = local_device >= 0
+	source.competitive = true
+	if is_host():
+		for index in arena.crew.size():
+			var controls = arena.crew[index].controls
+			controls.remote = slot_ids[index] != 1
+			controls.slot = 0
+			controls.locked_slot = true
+			controls.fixed_device = true
+			controls.assigned_joypad = source.assigned_joypad
+			controls.device_only = source.device_only
 
 
 func leave_versus() -> void:
@@ -347,8 +512,9 @@ func _physics_process(delta: float) -> void:
 	if not playing or not active() or not is_instance_valid(stage):
 		return
 	if not is_host():
-		source.sample()
-		accumulated_edges |= source.mask(source.edges)
+		if tournament_rules.is_empty() or multiplayer.get_unique_id() in slot_ids:
+			source.sample()
+			accumulated_edges |= source.mask(source.edges)
 		_interpolate(delta)
 	net_wait -= delta
 	if net_wait > 0.0:
@@ -358,7 +524,7 @@ func _physics_process(delta: float) -> void:
 		_send_snapshot()
 		effects.clear()
 		sound_cues.clear()
-	else:
+	elif tournament_rules.is_empty() or multiplayer.get_unique_id() in slot_ids:
 		input_seq += 1
 		var flag := PlayerControls.ASSIST_FLAG if source.using_pad and Campaign.aim_assist else 0
 		_submit_input.rpc_id(1, nonce, input_seq, source.move, source.aim, source.mask(source.held) | flag, accumulated_edges)
@@ -380,7 +546,7 @@ func _submit_input(generation: int, sequence: int, x: float, y: float, held: int
 		return
 	var sender := multiplayer.get_remote_sender_id()
 	var slot := slot_ids.find(sender)
-	if slot < 1 or slot >= stage.crew.size() or sequence <= int(received_seq.get(sender, -1)):
+	if slot < 0 or slot >= stage.crew.size() or sequence <= int(received_seq.get(sender, -1)):
 		return
 	var now := Time.get_ticks_msec()
 	if now - int(last_input_ms.get(sender, -100)) < 10 or not is_finite(x) or not is_finite(y):
@@ -653,6 +819,7 @@ func _interpolate(delta: float) -> void:
 
 
 func _clear_replicas() -> void:
+	accumulated_edges = 0
 	static_actors.clear()
 	replicas.clear()
 	positions.clear()
@@ -697,10 +864,30 @@ func _on_disconnected(id: int) -> void:
 	if not is_host():
 		return
 	roster.erase(id)
+	if online_bracket != null:
+		online_bracket.absent[id] = true
+		_sync_bracket.rpc(online_bracket.board())
+		_status("Participante desconectado. Se aplica el pase correspondiente.")
+		_publish()
+		if id in slot_ids:
+			_resolve_forfeit.call_deferred(nonce)
+		return
 	if playing:
 		_abort_match.rpc()
 	_status("Jugador %d desconectado." % id)
 	_publish()
+
+
+func _resolve_forfeit(generation: int) -> void:
+	if online_bracket == null or nonce != generation:
+		return
+	var winner := 0
+	if roster.has(tournament_pair.x):
+		winner = tournament_pair.x
+	elif roster.has(tournament_pair.y):
+		winner = tournament_pair.y
+	online_bracket.report(tournament_pair, winner)
+	_next_tournament_pair()
 
 
 @rpc("authority", "call_local", "reliable")
@@ -731,12 +918,15 @@ func _submit_choice(profile: int, ready: bool) -> void:
 
 func _accept_choice(id: int, profile: int, ready: bool) -> void:
 	if roster.has(id) and not playing and CHARACTER_ROSTER.PROFILES.has(profile):
-		roster[id] = [profile, ready]
+		roster[id][0] = profile
+		roster[id][1] = ready
 		_publish()
 
 
 func _publish() -> void:
-	_receive_lobby.rpc(roster)
+	for peer_id in multiplayer.get_peers():
+		if roster.has(peer_id):
+			_receive_lobby.rpc_id(peer_id, roster)
 	lobby_changed.emit()
 
 
