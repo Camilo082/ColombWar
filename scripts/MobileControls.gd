@@ -40,14 +40,15 @@ static func attach(stage: Node) -> void:
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if not editing:
+		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	resized.connect(queue_redraw)
 	layout = load_layout()
 
 
 func _safe_rect() -> Rect2:
 	var bounds := Rect2(Vector2.ZERO, size)
-	if not OS.has_feature("android"):
+	if editing or not OS.has_feature("android"):
 		return bounds
 	var window := get_window()
 	var safe := DisplayServer.get_display_safe_area()
@@ -218,7 +219,14 @@ func _caption(index: int) -> String:
 
 
 func _process(_delta: float) -> void:
-	if not editing and (get_tree().paused or LanSession.network_menu_open) and (stick_id >= 0 or held.keys().any(func(action): return action != &"pause")):
+	if not editing and LanSession.network_menu_open and not fingers.is_empty():
+		fingers.clear()
+		stick_id = -1
+		stick_offset = Vector2.ZERO
+		_sync_actions()
+		queue_redraw()
+		return
+	if not editing and get_tree().paused and (stick_id >= 0 or held.keys().any(func(action): return action != &"pause")):
 		for id in fingers.keys():
 			if &"pause" not in fingers[id]:
 				fingers.erase(id)
@@ -230,7 +238,6 @@ func _process(_delta: float) -> void:
 
 func _draw() -> void:
 	var font := ThemeDB.fallback_font
-	var factor := _control_scale(_safe_rect())
 	var alpha := _opacity()
 	var stick_radius := _radius(-1)
 	draw_circle(_stick_center(), stick_radius, Color(0.08, 0.09, 0.13, alpha * 0.68))

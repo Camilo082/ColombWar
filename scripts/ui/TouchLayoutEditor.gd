@@ -1,7 +1,7 @@
 extends Control
 
 const TOUCH := preload("res://scripts/MobileControls.gd")
-var preview: Control
+var preview
 var selector: OptionButton
 var scale_slider: HSlider
 var opacity_slider: HSlider

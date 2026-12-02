@@ -11,6 +11,15 @@ func run() -> void:
 	add_child(panel)
 	await get_tree().process_frame
 	panel.layout.clear()
+	for index in [9, 10, 11]:
+		assert(not panel.is_visible_control(index))
+	panel.set_control_value(10, "visible", true)
+	assert(panel.is_visible_control(10))
+	panel.set_control_value(0, "scale", 1.5)
+	assert(is_equal_approx(panel._radius(0), 48.0 * panel._control_scale(panel._safe_rect())))
+	panel.set_control_value(0, "position", Vector2(0.1, 0.25))
+	assert(panel._safe_rect().has_point(panel._button_center(0)))
+	panel.layout.clear()
 	var movement := InputEventScreenTouch.new()
 	movement.index = 0
 	movement.position = panel._stick_center() + Vector2(40, 0)

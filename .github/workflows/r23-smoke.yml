@@ -34,6 +34,13 @@ jobs:
           set -o pipefail
           timeout 12m /tmp/godot-bin --headless --path . --editor --import 2>&1 | tee /tmp/cw-logs/import.log
           if grep -E 'SCRIPT ERROR: Parse Error|Failed to load script' /tmp/cw-logs/import.log; then exit 1; fi
+      - name: Touch layout regression
+        shell: bash
+        run: |
+          set -eo pipefail
+          timeout 60s /tmp/godot-bin --headless --path . res://tests/NightTouch.tscn 2>&1 | tee /tmp/cw-logs/touch.log
+          grep -F "TACTIL 0" /tmp/cw-logs/touch.log
+          if grep -E "SCRIPT ERROR|Assertion failed" /tmp/cw-logs/touch.log; then exit 1; fi
       - name: Dedicated tournament with three processes
         shell: bash
         run: |
