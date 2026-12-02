@@ -8,6 +8,7 @@
 <link rel="icon" href="media/multijugador.png">
 <link rel="stylesheet" href="estilos.css">
 <script src="galeria.js" defer></script>
+<script src="version.js" defer></script>
 <title>ColombWar · Sitio oficial</title>
 </head>
 <body>
@@ -24,7 +25,7 @@
   <section class="hero" id="inicio" aria-labelledby="titulo">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <span class="version">Versión candidata · v0.2.0-rc9</span>
+        <span class="version" id="hero-version">Versión candidata · v0.2.0-rc9</span>
         <h1 id="titulo"><img src="media/logotipo.png" width="1120" height="601" fetchpriority="high" alt="ColombWar"></h1>
         <p>Pólvora, poderes y sátira colombiana.</p>
         <div class="actions">
@@ -68,20 +69,21 @@
   </section>
   <section class="download-section" id="descargas">
     <div class="wrap section">
-      <div class="section-heading"><span class="eyebrow">Versión actual · v0.2.0-rc9</span><h2>Descarga ColombWar</h2></div>
+      <div class="section-heading"><span class="eyebrow" id="download-version">Versión actual · v0.2.0-rc9</span><h2>Descarga ColombWar</h2></div>
       <div class="downloads">
         <article>
-          <h3>Windows x64</h3><p class="spec">ZIP · 309 MiB · 64 bits</p>
+          <h3>Windows x64</h3><p class="spec" id="windows-spec">ZIP · 309 MiB · 64 bits</p>
           <p>Extrae el ZIP completo y abre <code>ColombWar.exe</code>. El archivo <code>ColombWar.pck</code> debe estar en la misma carpeta.</p>
-          <a class="button primary" href="https://github.com/Camilo082/ColombWar/releases/download/v0.2.0-rc9/ColombWar-v0.2.0-rc9-Windows-x64.zip">Descargar ZIP Windows</a>
+          <a class="button primary" id="windows-download" href="https://github.com/Camilo082/ColombWar/releases/download/v0.2.0-rc9/ColombWar-v0.2.0-rc9-Windows-x64.zip">Descargar ZIP Windows</a>
         </article>
         <article>
-          <h3>Android ARM64</h3><p class="spec">APK firmado · 291 MiB · Android 7.0 o posterior</p>
-          <p>Descarga y abre el APK desde el dispositivo. RC9 incorpora una nueva distribución de controles táctiles y botones de definitiva y recarga. Si Android lo solicita, autoriza la instalación desde la aplicación que abrió el archivo.</p>
-          <a class="button primary" href="https://github.com/Camilo082/ColombWar/releases/download/v0.2.0-rc9/ColombWar-v0.2.0-rc9-Android.apk">Descargar APK Android</a>
+          <h3>Android ARM64</h3><p class="spec" id="android-spec">APK firmado · 291 MiB · Android 7.0 o posterior</p>
+          <p id="android-instructions">Descarga y abre el APK desde el dispositivo. RC9 incorpora una nueva distribución de controles táctiles y botones de definitiva y recarga. Si Android lo solicita, autoriza la instalación desde la aplicación que abrió el archivo.</p>
+          <a class="button primary" id="android-download" href="https://github.com/Camilo082/ColombWar/releases/download/v0.2.0-rc9/ColombWar-v0.2.0-rc9-Android.apk">Descargar APK Android</a>
         </article>
       </div>
-      <p><a href="https://github.com/Camilo082/ColombWar/releases/tag/v0.2.0-rc9">Ver notas en GitHub Releases ↗</a></p>
+      <p id="online-instructions"><strong>Juega por Internet:</strong> todos deben usar la misma versión. En RC9, abre Partida por Internet e introduce el dominio y puerto facilitados por el anfitrión, con su contraseña. El anfitrión debe mantener abierta su sala y Playit. Si no hay conexión, usa el modo local o LAN.</p>
+      <p><a id="release-notes" href="https://github.com/Camilo082/ColombWar/releases/tag/v0.2.0-rc9">Ver notas en GitHub Releases ↗</a> · <a href="https://github.com/Camilo082/ColombWar/releases">Versiones publicadas</a></p>
     </div>
   </section>
 </main>
