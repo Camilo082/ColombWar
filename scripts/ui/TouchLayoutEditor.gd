@@ -65,7 +65,7 @@ func _ready() -> void:
 	var actions := HBoxContainer.new()
 	box.add_child(actions)
 	_button(actions, "Guardar", _save)
-	_button(actions, "Restaurar", _reset)
+	_button(actions, "Usar diseño nuevo", _reset)
 	_button(actions, "Cancelar", _back)
 	status = Label.new()
 	status.text = "Arrastra, cambia tamaño u oculta. Guarda al terminar."

@@ -4,13 +4,15 @@ const ZONE := 69.0
 const DEAD_ZONE := 14.0
 const ACTIONS := [&"shoot", &"melee", &"jump", &"ability", &"dodge", &"slide", &"grenade", &"weapon_cycle", &"pause", &"aim_down", &"ultimate_touch", &"reload_touch"]
 const LABELS := ["DISPARO", "GOLPE", "SALTO", "HAB.", "ESQ.", "DESL.", "GRAN.", "ARMA", "II", "ABAJO", "ULT.", "REC."]
-const OFFSETS := [Vector2(-56, -130), Vector2(-135, -130), Vector2(-56, -52),
-	Vector2(-135, -208), Vector2(-56, -208), Vector2(-135, -52),
-	Vector2(-214, -208), Vector2(-214, -52), Vector2(-48, 52),
-	Vector2(-214, -130), Vector2(-293, -208), Vector2(-293, -130)]
+# Thumb arc on the right; movement and evasive actions on the left.
+const OFFSETS := [Vector2(-57, -102), Vector2(-134, -153), Vector2(-140, -61),
+	Vector2(-213, -115), Vector2(202, -99), Vector2(183, -37),
+	Vector2(-201, -202), Vector2(-123, -226), Vector2(-44, 42),
+	Vector2(46, -39), Vector2(-272, -175), Vector2(-48, -190)]
 const CONFIG_PATH := "user://touch_layout.cfg"
-const HIDDEN_DEFAULT := [9, 10, 11]
+const HIDDEN_DEFAULT := [9]
 var layout: Dictionary = {}
+var use_default_positions := false
 var editing := false
 var selected_index := -1
 var drag_id := -2
@@ -49,8 +51,9 @@ func _ready() -> void:
 
 func _on_size_changed() -> void:
 	# Keep controls usable if orientation or safe-area changes invalidate a saved layout.
-	if not editing and size.x > 0 and size.y > 0 and not layout_valid():
-		layout = {}
+	use_default_positions = false
+	if not editing and not layout.is_empty() and size.x > 0 and size.y > 0:
+		use_default_positions = not layout_valid()
 	queue_redraw()
 
 
@@ -75,7 +78,7 @@ func _control_scale(bounds: Rect2) -> float:
 func _stick_center() -> Vector2:
 	var bounds := _safe_rect()
 	var factor := _control_scale(bounds)
-	return _position_for(-1, Vector2(bounds.position.x, bounds.end.y) + Vector2(100, -120) * factor)
+	return _position_for(-1, Vector2(bounds.position.x, bounds.end.y) + Vector2(92, -118) * factor)
 
 
 func _button_center(index: int) -> Vector2:
@@ -113,16 +116,16 @@ func is_visible_control(index: int) -> bool:
 
 
 func _radius(index: int) -> float:
-	var raw: Variant = _entry(index).get("scale", 1.0)
+	var raw: Variant = 1.0 if use_default_positions else _entry(index).get("scale", 1.0)
 	var scale_factor := clampf(float(raw), 0.75, 1.65) if raw is float or raw is int else 1.0
-	return (ZONE if index == -1 else 32.0) * scale_factor * _control_scale(_safe_rect())
+	return (ZONE if index == -1 else (40.0 if index in [0, 2] else 26.0)) * scale_factor * _control_scale(_safe_rect())
 
 
 func _position_for(index: int, fallback: Vector2) -> Vector2:
 	var bounds := _safe_rect()
 	var raw: Variant = _entry(index).get("position", null)
 	var center := fallback
-	if raw is Vector2 and raw.is_finite():
+	if not use_default_positions and raw is Vector2 and raw.is_finite():
 		center = bounds.position + raw.clamp(Vector2.ZERO, Vector2.ONE) * bounds.size
 	var radius := _radius(index)
 	var safe := bounds.grow(-radius)
@@ -132,8 +135,8 @@ func _position_for(index: int, fallback: Vector2) -> Vector2:
 
 
 func _opacity() -> float:
-	var raw: Variant = layout.get("opacity", 0.78)
-	return clampf(float(raw), 0.25, 1.0) if raw is float or raw is int else 0.78
+	var raw: Variant = layout.get("opacity", 0.68)
+	return clampf(float(raw), 0.25, 1.0) if raw is float or raw is int else 0.68
 
 
 func set_control_value(index: int, key: String, value: Variant) -> void:
