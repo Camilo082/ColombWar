@@ -7,4 +7,4 @@
 - Reemplazos de gráficos base y del rondador; sincronización visual en red.
 - Conserva la campaña y el balance de RC9. Usa la misma versión en todos los dispositivos.
 - Playit y el anfitrión deben permanecer abiertos; las pruebas en redes físicas distintas siguen pendientes. Servidor dedicado experimental validado en procesos locales, no desplegado.
-- La publicación exige pruebas automatizadas y APK firmado con el mismo certificado que RC9. No constituye certificación de ausencia de errores ni validación física en cada dispositivo.
+- La publicación exige pruebas automatizadas y APK firmado y verificado. Si no existe la clave original, se genera una nueva clave autorizada y se conserva un respaldo cifrado; en ese caso desinstala RC9 antes de instalar RC10. No constituye certificación de ausencia de errores ni validación física en cada dispositivo.
