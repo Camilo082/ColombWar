@@ -16,6 +16,7 @@ var _round_textures: Dictionary
 var crew: Array[Node] = []
 var cpu_slots: Array[int] = []
 var cpu_tick := 0
+var cpu_jump_until := [0, 0, 0, 0]
 var supply: Area2D
 var supply_left := 0.0
 var supply_count := 0
@@ -25,7 +26,7 @@ enum State { READY, FIGHT, KNOCKOUT, RESULTS, LEAVING }
 
 const PLAYER_SCENE := preload("res://scenes/Player.tscn")
 const EXTRA_SPAWNS := [Vector2(568, 420), Vector2(872, 420)]
-const DUEL_HEALTH := 3
+const DUEL_HEALTH := 4
 const Effects := preload("res://scripts/CombatEffect.gd")
 const Roster := preload("res://scripts/Roster.gd")
 var state := State.READY
@@ -68,12 +69,14 @@ func _ready() -> void:
 	for wins in Campaign.duel_round_wins:
 		supply_count += wins
 	var local_rules := not LanSession.versus_playing and not Campaign.duel_training
+	var team_loadout_slots := [0, 0]
 	for slot in range(crew.size()):
 		var member = crew[slot]
 		var index: int = Campaign.duel_profiles[slot] if Campaign.duel_profiles.size() > slot else Roster.PROFILES.keys()[slot]
 		member.set_profile(index, true)
 		member.controls.competitive = true
 		member.duel = true
+		member.duel_team = Campaign.duel_teams[slot] if Campaign.duel_team_mode else slot
 		member.duel_grenades_enabled = local_rules and Campaign.duel_grenades_enabled and Campaign.duel_loadout != 1
 		member.duel_abilities_enabled = not local_rules or Campaign.duel_abilities_enabled
 		member.hybrid.melee_only = local_rules and Campaign.duel_loadout == 1
@@ -81,15 +84,21 @@ func _ready() -> void:
 		member.duel_lives_left = stocks[slot]
 		DuelMasterArt.enable(member, _round_textures)
 		if local_rules and Campaign.duel_loadout >= 2:
-			member.hybrid.set_principal(Campaign.duel_primary)
-			member.hybrid.set_secondary(Campaign.duel_secondary)
+			var kit_slot := slot
+			if Campaign.duel_team_mode:
+				kit_slot = team_loadout_slots[member.duel_team]
+				team_loadout_slots[member.duel_team] += 1
+			var mixed := Campaign.DUEL_MIXED_PRIMARY
+			var primary: int = Campaign.duel_random_primary[kit_slot] if Campaign.duel_loadout == 3 and Campaign.duel_random_primary.size() > kit_slot else mixed[kit_slot]
+			var secondary: int = Campaign.duel_random_secondary[kit_slot] if Campaign.duel_loadout == 3 and Campaign.duel_random_secondary.size() > kit_slot else [7, 13][kit_slot % 2]
+			member.hybrid.set_principal(primary)
+			member.hybrid.set_secondary(secondary)
 			member.hybrid.mode = 1
 		if Campaign.duel_training and slot == 0:
 			member.hybrid.set_principal(Campaign.equipped_primary_index())
 			member.hybrid.set_secondary(Campaign.equipped_secondary_index())
 			member.hybrid.set_blade(Campaign.equipped_blade)
 			member.hybrid.mode = member.hybrid.slot_for_catalog(Campaign.equipped_primary_index())
-		member.duel_team = Campaign.duel_teams[slot] if Campaign.duel_team_mode else slot
 		member.collision_layer = 3
 		member.max_health = DUEL_HEALTH
 		member.health = DUEL_HEALTH
@@ -190,7 +199,7 @@ func _add_player_marker(member: Node2D, slot: int) -> void:
 	marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	marker.z_index = 7
 	var colors := [Color("#80e4ff"), Color("#ffd294"), Color("#94e79a"), Color("#eeb0ff")]
-	marker.add_theme_color_override("font_color", colors[member.duel_team])
+	marker.add_theme_color_override("font_color", colors[slot])
 	marker.add_theme_color_override("font_outline_color", Color("#211a29"))
 	marker.add_theme_constant_override("outline_size", 6)
 	member.add_child(marker)
@@ -291,11 +300,14 @@ func cpu_input(slot: int) -> void:
 	var member = crew[slot]
 	var nearest: Node2D
 	var distance := INF
+	var best_score := INF
 	for rival in crew:
 		if rival.health <= 0 or rival.duel_team == member.duel_team:
 			continue
 		var gap: float = member.position.distance_to(rival.position)
-		if gap < distance:
+		var score := gap + (34.0 if absf(rival.position.y - member.position.y) > 70.0 else 0.0)
+		if score < best_score:
+			best_score = score
 			distance = gap
 			nearest = rival
 	if nearest == null or member.health <= 0:
@@ -310,16 +322,39 @@ func cpu_input(slot: int) -> void:
 	var tempo := 70 - 12 * difficulty
 	var phase := (cpu_tick + slot * 13) % tempo
 	var armed: bool = member.hybrid.armed()
-	var route_blocked: bool = member.is_on_wall() or offset.y < -47.0
-	var close := absf(offset.x) <= 64.0 and absf(offset.y) < 44.0
-	var incoming: bool = nearest.sprite.animation in [&"r_shoot", &"r_air_shoot", &"p_shoot", &"p_air_rise", &"p_air_fall"] and nearest.facing * offset.x < 0.0
-	if member.is_on_floor() and route_blocked and phase % (16 - difficulty * 4) == 0:
+	var weapon: Dictionary = member.hybrid.spec(member.hybrid.mode) if armed else {}
+	var slot_index: int = member.hybrid.mode
+	var has_rounds: bool = armed and member.hybrid.magazines[slot_index] > 0
+	var reach := float(weapon.get("speed", 0.0)) * float(weapon.get("flight", 0.0))
+	var preferred := clampf(reach * 0.53, 78.0, 220.0)
+	var route_blocked: bool = (member.is_on_wall() and -signf(member.get_wall_normal().x) == target_side) or offset.y < -47.0
+	var dodge_shot: bool = difficulty > 0 and _cpu_incoming_shot(member, nearest, offset)
+	var close := absf(offset.x) <= 57.0 and absf(offset.y) < 41.0
+	if has_rounds and absf(offset.y) < 47.0:
+		if absf(offset.x) < preferred - 27.0:
+			horizontal = -target_side if not member.is_on_wall() else 0.0
+		elif absf(offset.x) < preferred + 19.0:
+			horizontal = target_side if member.facing != target_side else 0.0
+	var tries_high_ground: bool = difficulty > 0 and armed and absf(offset.x) > 90.0 and phase in [5, 32] and _cpu_raised_footing(member)
+	if member.is_on_floor() and (tries_high_ground or route_blocked and phase % (16 - difficulty * 4) == 0):
+		cpu_jump_until[slot] = cpu_tick + 13
+	if member.is_on_floor() and offset.y > 58.0 and absf(offset.x) < preferred and phase % 12 == 6:
 		buttons |= 1
-	elif difficulty > 0 and incoming and distance < 200.0 and phase in [8, 29]:
+		aim = 1.0
+	elif cpu_tick < cpu_jump_until[slot]:
+		buttons |= 1
+		horizontal = target_side if route_blocked else horizontal
+	elif dodge_shot and distance < 235.0 and phase % 7 == 2:
 		buttons |= 128 if difficulty == 2 and member.dodge_left <= 0.0 else 32
-	elif close:
+		if buttons == 32:
+			horizontal = target_side if member.facing != target_side else 0.0
+			aim = 1.0 if member.grenades > 0 and member.duel_grenades_enabled else 0.0
+			if aim > 0.0:
+				buttons = 64
+	elif close and (not has_rounds or phase in [2, 21]):
 		if phase in [2, 21, 40]:
 			buttons |= 16 if armed else 2
+			horizontal = target_side if member.facing != target_side else 0.0
 		elif phase == tempo - 9 and difficulty > 0:
 			buttons |= 16
 			aim = -1.0 if offset.y < -10.0 else 0.0
@@ -327,17 +362,19 @@ func cpu_input(slot: int) -> void:
 			buttons |= 4
 		elif phase >= tempo - 4 and difficulty > 0:
 			buttons |= 32
+	elif difficulty == 2 and distance < 107.0 and phase == tempo - 13 and member.ability_left <= 0.0 and member.combat_energy >= 0.62:
+		buttons |= 4
 	elif armed:
-		var slot_index: int = member.hybrid.mode
-		var spec: Dictionary = member.hybrid.spec(slot_index)
-		if member.hybrid.magazines[slot_index] <= (1 if difficulty > 0 and distance > 190.0 else 0):
+		if member.hybrid.magazines[slot_index] <= (2 if difficulty > 0 and distance > preferred + 65.0 else 0):
 			if phase % 9 == 2:
 				buttons |= 8
 				aim = 1.0 if member.hybrid.reserves[slot_index] > 0 else 0.0
-		elif distance < float(spec.speed) * float(spec.flight) * 0.88:
+		elif distance < reach * 0.89 and not nearest.get_node("Shield").visible:
 			var shot_line := PhysicsRayQueryParameters2D.create(member.global_position - Vector2(0, 18), nearest.global_position - Vector2(0, 18), 1)
 			var heading := Vector2.from_angle(snappedf(offset.angle(), PI / 4.0))
-			if absf(heading.cross(offset)) < 25.0 and phase % (22 - difficulty * 5) == 3 and get_world_2d().direct_space_state.intersect_ray(shot_line).is_empty():
+			for rival in crew:
+				shot_line.exclude += [rival.get_rid()]
+			if absf(heading.cross(offset)) < 32.0 and phase % (24 - difficulty * 5) == 3 and get_world_2d().direct_space_state.intersect_ray(shot_line).is_empty():
 				aim = signf(heading.y) if absf(heading.y) > 0.5 else 0.0
 				horizontal = 0.0 if absf(heading.x) < 0.5 else target_side
 				buttons |= 2
@@ -349,6 +386,20 @@ func cpu_input(slot: int) -> void:
 		buttons = 1 if pickup_offset.y < -30.0 and member.is_on_floor() else 0
 		aim = 0.0
 	member.controls.receive(horizontal, aim, buttons, 0)
+
+
+func _cpu_incoming_shot(member: Node2D, rival: Node2D, offset: Vector2) -> bool:
+	return rival.hybrid_shot_left > 0.08 and rival.shot_direction.dot(-offset.normalized()) > 0.92 and member.maneuver_left <= 0.0
+
+
+func _cpu_raised_footing(member: Node2D) -> bool:
+	for platform in [$Street/Catwalk, $Street/SideWalk]:
+		var shape: CollisionShape2D = platform.get_node("CollisionShape2D")
+		var half_width: float = shape.shape.size.x * 0.5
+		var height := member.global_position.y - shape.global_position.y
+		if height > 26.0 and height < 124.0 and absf(member.global_position.x - shape.global_position.x) < half_width + 12.0:
+			return true
+	return false
 
 
 func _process(delta: float) -> void:
@@ -397,7 +448,7 @@ func _respawn_stock(slot: int) -> void:
 		var member = crew[slot]
 		member.collision_layer = 3
 		member.resume_at_checkpoint(member.max_health)
-		member.shield_left = 0.85
+		member.duel_respawn_guard = 2.0
 		if stocks[slot] == 1:
 			_fight_notice("J%d · ÚLTIMA VIDA" % (slot + 1))
 

@@ -77,10 +77,11 @@ var duel_cpu_level := 1
 var duel_supply_interval := 0.0
 var duel_grenades_enabled := false
 var duel_abilities_enabled := true
-var duel_lives := 1
-var duel_loadout := 0
-var duel_primary := 0
-var duel_secondary := 7
+var duel_lives := 3
+var duel_loadout := 2
+const DUEL_MIXED_PRIMARY := [8, 0, 1, 15]
+var duel_random_primary: Array = []
+var duel_random_secondary: Array = []
 var duel_statistics: Array[Dictionary] = []
 var duel_elapsed := 0.0
 var tournament_setup := false
@@ -341,7 +342,7 @@ func start_fair() -> void:
 	duel_round_target = 1
 	duel_loadout = 2
 	duel_supply_interval = 10.0
-	duel_lives = 1
+	duel_lives = 3
 	duel_grenades_enabled = false
 	duel_abilities_enabled = true
 	duel_devices = [-1, -2]
@@ -395,8 +396,11 @@ func start_duel(choices: Array[int], seconds: int, _legacy_limit: int = 0) -> vo
 		for slot in duel_count:
 			duel_statistics.append({})
 		duel_elapsed = 0.0
-		duel_primary = int([0, 1, 2, 8, 15, 18].pick_random()) if duel_loadout == 3 else 0
-		duel_secondary = int([7, 13].pick_random()) if duel_loadout == 3 else 7
+		if duel_loadout == 3:
+			duel_random_primary = [0, 1, 2, 8, 15, 18]
+			duel_random_primary.shuffle()
+			duel_random_secondary = [7, 13, 7, 13]
+			duel_random_secondary.shuffle()
 		_change_scene("res://scenes/DuelArena.tscn")
 
 

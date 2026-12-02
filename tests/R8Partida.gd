@@ -14,6 +14,7 @@ func tap(actor: Node, mask: int, aim := 0.0) -> void:
 
 func run() -> void:
 	var campaign := root.get_node("Campaign")
+	campaign.duel_loadout = 0
 	var graphical := DisplayServer.get_name() != "headless"
 	for id: int in [0,1,2,4,5]:
 		var ids: Array[int] = [id, 5 if id != 5 else 4]

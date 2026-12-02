@@ -21,6 +21,7 @@ func run() -> void:
 	for count in [2, 3, 4]:
 		var choices: Array[int] = [0, 1, 2, 4]
 		choices.resize(count)
+		Campaign.duel_lives = 1
 		Campaign.start_duel(choices, 60)
 		if Campaign.duel_profiles.size() != count:
 			print("FAIL roster ", count)
@@ -54,18 +55,20 @@ func run() -> void:
 	var rival = match_arena.crew[1]
 	var partner = match_arena.crew[2]
 	partner.apply_rival_hit(0, 2)
-	assert(partner.health == 3)
+	assert(partner.health == 4)
 	player.facing = 1.0
 	player.guarding = true
 	player.guard_left = 0.12
 	player.apply_rival_hit(1, 1)
-	assert(player.health == 3 and rival.health == 2)
+	assert(player.health == 4 and rival.health == 3)
 	rival.damage_cooldown = 0.0
 	rival.apply_rival_hit(0, 2)
+	rival.damage_cooldown = 0.0
+	rival.apply_rival_hit(0, 1)
 	assert(rival.health == 0 and match_arena.state == match_arena.State.FIGHT)
 	match_arena.crew[3].apply_rival_hit(0, 2)
 	match_arena.crew[3].damage_cooldown = 0.0
-	match_arena.crew[3].apply_rival_hit(0, 1)
+	match_arena.crew[3].apply_rival_hit(0, 2)
 	await tree.process_frame
 	assert(Campaign.duel_round_wins == [1, 0])
 	print("PASS guard, counter, teams and knockout")

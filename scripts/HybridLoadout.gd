@@ -69,13 +69,14 @@ const CAMPAIGN_AMMO := {
 const CAMPAIGN_IMPACT := {0: 1.35, 1: 1.26, 2: 1.32, 7: 1.35, 8: 1.34, 13: 1.38, 15: 1.19}
 const ACTIVE_TITLES := {0: "FUSIL DE ASALTO", 13: "REVÓLVER", 15: "RIFLE DE PRECISIÓN", 18: "LANZADOR"}
 const VERSUS_BALANCE := {
-	0: {"damage": 0.57, "cadence": 0.35},
-	1: {"damage": 0.42, "flight": 0.31, "falloff_start": 86.0, "recovery": 0.38},
-	2: {"damage": 0.34, "recovery": 0.20, "mobility": 0.84},
-	8: {"damage": 0.29, "cadence": 0.14, "flight": 0.29, "automatic": true},
-	13: {"damage": 0.83, "recovery": 0.30},
-	15: {"damage": 1.30, "recovery": 0.43},
-	18: {"recovery": 0.46},
+	0: {"capacity": 18, "reserve": 54, "damage": 0.57, "cadence": 0.35},
+	1: {"capacity": 6, "reserve": 24, "damage": 0.42, "flight": 0.31, "falloff_start": 86.0, "recovery": 0.38},
+	2: {"capacity": 36, "reserve": 108, "damage": 0.34, "recovery": 0.20, "mobility": 0.84},
+	7: {"capacity": 12, "reserve": 36},
+	8: {"capacity": 24, "reserve": 72, "damage": 0.29, "cadence": 0.14, "flight": 0.29, "automatic": true},
+	13: {"capacity": 5, "reserve": 24, "damage": 0.83, "recovery": 0.30},
+	15: {"capacity": 4, "reserve": 16, "damage": 1.30, "recovery": 0.43},
+	18: {"capacity": 2, "reserve": 8, "recovery": 0.46},
 }
 static var campaign_specs: Dictionary = {}
 static var versus_specs: Dictionary = {}
@@ -85,10 +86,13 @@ var blade := KNIFE
 var principal := 0
 var secondary := 7
 var mode: int = HANDS
-var magazines: Array[int] = [0, 6, 8]
-var reserves: Array[int] = [0, 18, 24]
+var magazines: Array[int] = [0, 0, 0]
+var reserves: Array[int] = [0, 0, 0]
 var reload_left := 0.0
 var cooldown := 0.0
+
+func _init() -> void:
+	reset_after_respawn(true)
 
 static func slot_for_catalog(index: int) -> int:
 	if EXTRA.has(index):

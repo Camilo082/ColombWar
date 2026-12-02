@@ -183,6 +183,7 @@ var duel_damage_received := 0.0
 var duel_eliminations := 0
 var duel_powers_used := 0
 var duel_lives_left := 1
+var duel_respawn_guard := 0.0
 var guard_left := 0.0
 var guarding := false
 var combat_energy := 1.0
@@ -295,6 +296,7 @@ func _physics_process(delta: float) -> void:
 		return
 
 	controls.sample()
+	duel_respawn_guard = maxf(0.0, duel_respawn_guard - delta)
 	if hybrid_combat():
 		# Guardar entradas incluso durante la breve pausa de impacto.
 		if controls.just_pressed(&"melee") or (not hybrid.armed() and controls.just_pressed(&"shoot")):
@@ -313,7 +315,7 @@ func _physics_process(delta: float) -> void:
 	_tick_ability(delta)
 	shield_left = maxf(0.0, shield_left - delta)
 	melee_left = maxf(0.0, melee_left - delta)
-	$Shield.visible = shield_left > 0.0 or (duel and guarding)
+	$Shield.visible = shield_left > 0.0 or duel_respawn_guard > 0.0 or (duel and guarding)
 	$Shadow.modulate.a = (0.56 if is_on_floor() else 0.21) * DisplayPreferences.detail("shadows") / 3.0
 	if not hybrid_combat():
 		combat_energy = minf(1.0, combat_energy + delta * 0.25)
@@ -460,6 +462,8 @@ func _move_player(delta: float) -> void:
 	if facing_input != 0.0 and (not duel or duel_attack_left <= 0.0):
 		facing = signf(facing_input)
 		sprite.flip_h = facing < 0.0
+	if duel and maneuver_left <= 0.0:
+		velocity.x += _duel_separation()
 
 	var impact_speed := velocity.y
 	move_and_slide()
@@ -485,6 +489,18 @@ func _move_player(delta: float) -> void:
 			Sound.play(&"step")
 	else:
 		step_time = 0.0
+
+
+func _duel_separation() -> float:
+	var push := 0.0
+	for peer in get_parent().crew:
+		if peer == self or peer.health <= 0:
+			continue
+		var gap: Vector2 = global_position - peer.global_position
+		if absf(gap.y) < 30.0 and absf(gap.x) < 37.0:
+			var side := signf(gap.x) if absf(gap.x) > 0.01 else (-1.0 if player_slot < peer.player_slot else 1.0)
+			push += side * (37.0 - absf(gap.x)) * 4.6
+	return clampf(push, -165.0, 165.0)
 
 
 func _start_maneuver(ground_slide: bool) -> void:
@@ -611,7 +627,7 @@ func take_contact_damage(source: Node = null) -> void:
 
 
 func apply_rival_hit(attacker: int, points: int, allow_counter := true, damage_scale: float = 1.0, strike_kind: int = 0) -> bool:
-	if duel and not duel_damage_locked and attacker >= 0 and attacker != player_slot and damage_cooldown <= 0.0 and shield_left <= 0.0 and health > 0:
+	if duel and not duel_damage_locked and attacker >= 0 and attacker != player_slot and damage_cooldown <= 0.0 and shield_left <= 0.0 and duel_respawn_guard <= 0.0 and health > 0:
 		var source: Node2D
 		for peer in get_tree().get_nodes_in_group(&"crew"):
 			if peer.player_slot == attacker:
@@ -667,7 +683,7 @@ func apply_rival_slow(seconds: float, from_x: float, pull := false, impulse := t
 
 
 func _receive_damage(points: int, source: Node = null, allow_counter := true, damage_scale: float = 1.0, strike_kind: int = 0) -> void:
-	if duel_damage_locked or damage_cooldown > 0.0 or health <= 0 or shield_left > 0.0 or dodge_guard_left > 0.0:
+	if duel_damage_locked or damage_cooldown > 0.0 or health <= 0 or shield_left > 0.0 or duel_respawn_guard > 0.0 or dodge_guard_left > 0.0:
 		return
 
 	if campaign_hybrid and guarding and is_instance_valid(source) and source is Node2D and signf(source.global_position.x - global_position.x) == facing and combat_energy >= 0.27:
@@ -702,6 +718,8 @@ func _receive_damage(points: int, source: Node = null, allow_counter := true, da
 	var mitigation: float = skill_adapter.damage_multiplier(source, allow_counter) if is_instance_valid(skill_adapter) else 1.0
 	if braced:
 		mitigation *= 0.8
+	if duel and strike_kind > 0:
+		mitigation *= 0.85
 	var damage_fifths := points * (4 if firmes_left > 0.0 else 5) * mitigation * damage_scale + partial_damage_fifths
 	partial_damage_fifths = fposmod(damage_fifths, 5.0)
 	if damage_fifths >= 5.0 and is_instance_valid(source) and source is Node2D:
@@ -714,7 +732,7 @@ func _receive_damage(points: int, source: Node = null, allow_counter := true, da
 		var direction := signf(global_position.x - source.global_position.x)
 		if direction == 0.0:
 			direction = source.facing
-		impact_push = direction * (48.0 if strike_kind == 1 else 170.0)
+		impact_push = direction * (85.0 if strike_kind == 1 else 210.0)
 		maneuver_left = 0.0
 		if strike_kind == 4:
 			velocity.y = minf(velocity.y, -300.0)
@@ -857,6 +875,7 @@ func grant_grenades(count: int) -> int:
 
 
 func _throw_grenade() -> void:
+	duel_respawn_guard = 0.0
 	var grenade = GRENADE_SCENE.instantiate()
 	grenade.owner_slot = player_slot if duel else -1
 	if duel:
@@ -1322,7 +1341,7 @@ func _fire_smg_round(spread: float) -> void:
 
 
 func _blast(at: Vector2, radius: float, damage: int, tint: Color) -> void:
-	CombatArea.damage(get_world_2d().direct_space_state, at, radius, damage, [get_rid()], player_slot if duel else -1)
+	CombatArea.damage(get_world_2d().direct_space_state, at, radius, damage, [get_rid()], player_slot if duel else -1, 0.84 if duel else 1.0)
 	CombatEffect.burst(get_parent(), at, tint, 11, radius * 0.65)
 	Sound.play(&"explosion")
 
@@ -1485,6 +1504,7 @@ func _try_hybrid_fire() -> void:
 		return
 	if not hybrid.spend():
 		return
+	duel_respawn_guard = 0.0
 	var direction := _shot_vector()
 	shot_direction = direction
 	var data: Dictionary = hybrid.spec(hybrid.mode)
@@ -1569,6 +1589,7 @@ func _start_duel_attack(kind: int) -> void:
 		_reset_duel_combo()
 	elif duel_attack_step == 3:
 		duel_attack_kind = 5 # remate de cadena, no consume energía
+	duel_respawn_guard = 0.0
 	var light := duel_attack_kind == 1
 	duel_strike_left = 0.075 if light else 0.14 if duel_attack_kind == 2 else 0.10
 	duel_attack_left = 0.25 if light else 0.44 if duel_attack_kind == 2 else 0.37
@@ -1682,6 +1703,7 @@ func _dispatch_power() -> void:
 	else:
 		activate_ability()
 	if duel and ready and ability_left > 0.0:
+		duel_respawn_guard = 0.0
 		duel_powers_used += 1
 
 func _activate_secondary_power() -> void:

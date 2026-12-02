@@ -3,7 +3,8 @@ extends Area2D
 enum Kind { AMMO, HEALTH, ENERGY, GRENADES, WEAPON }
 
 const COLORS := [Color("#ffd478"), Color("#fa777c"), Color("#8feade"), Color("#b9cf7b"), Color("#c4a1f8")]
-const LABELS := ["MUN", "VIDA", "ENERGÍA", "GRAN", "ARMA"]
+const PickupArt := preload("res://scripts/MissionPickupArt.gd")
+const Kit := preload("res://scripts/HybridLoadout.gd")
 var kind: Kind
 var spent := false
 
@@ -17,6 +18,14 @@ func _ready() -> void:
 	var shape := CollisionShape2D.new()
 	shape.shape = circle
 	add_child(shape)
+	if kind in [Kind.AMMO, Kind.HEALTH, Kind.GRENADES]:
+		PickupArt.mount(self, {Kind.AMMO: 3, Kind.HEALTH: 1, Kind.GRENADES: 2}[kind], 1.25)
+	elif kind == Kind.WEAPON:
+		var icon := Sprite2D.new()
+		icon.texture = Kit.ICONS[8]
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		icon.scale = Vector2.ONE * (28.0 / icon.texture.get_width())
+		add_child(icon)
 	body_entered.connect(_collect)
 	get_tree().create_timer(14.0, false).timeout.connect(queue_free)
 
@@ -49,9 +58,7 @@ func _collect(body: Node2D) -> void:
 
 func _draw() -> void:
 	var tint: Color = COLORS[kind]
-	draw_circle(Vector2.ZERO, 16.0, Color("#252332"))
-	draw_arc(Vector2.ZERO, 15.0, 0.0, TAU, 16, tint, 2.0)
-	var font := ThemeDB.fallback_font
-	var label: String = LABELS[kind]
-	var width := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x
-	draw_string(font, Vector2(-width / 2, 3), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, tint)
+	draw_rect(Rect2(-16, -15, 32, 30), Color("#252332"))
+	draw_rect(Rect2(-16, -15, 32, 30), tint.darkened(0.23), false, 2.0)
+	if kind == Kind.ENERGY:
+		draw_colored_polygon(PackedVector2Array([Vector2(1, -12), Vector2(-9, 2), Vector2(-1, 2), Vector2(-4, 12), Vector2(10, -3), Vector2(2, -3), Vector2(7, -12)]), tint)

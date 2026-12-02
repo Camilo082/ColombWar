@@ -16,6 +16,8 @@ func _check(condition: bool, caption: String) -> void:
 
 func _run() -> void:
 	var tree := get_tree()
+	Campaign.duel_lives = 1
+	Campaign.duel_loadout = 0
 	get_window().size = Vector2i(960, 540)
 	Campaign.duel_profiles = [1, 2]
 	Campaign.duel_stage = 0
@@ -31,8 +33,8 @@ func _run() -> void:
 	var petro = arena.crew[0]
 	var uribe = arena.crew[1]
 	_check(petro.profile.title == "Petro" and uribe.profile.title == "Uribe", "Reparto Petro contra Uribe")
-	_check(petro.max_health == 3 and uribe.max_health == 3 and petro.health == 3 and uribe.health == 3,
-		"Salud competitiva nivelada a tres corazones")
+	_check(petro.max_health == 4 and uribe.max_health == 4 and petro.health == 4 and uribe.health == 4,
+		"Salud competitiva nivelada a cuatro corazones")
 	_check(petro.base_weapon == WeaponCatalog.PISTOL and uribe.base_weapon == WeaponCatalog.PISTOL,
 		"Carga competitiva fija con pistola")
 	_check(petro.special_ammo == 0 and uribe.special_ammo == 0 and petro.grenades == 0 and uribe.grenades == 0,
@@ -133,7 +135,7 @@ func _run() -> void:
 	await tree.scene_changed
 	arena = tree.current_scene
 	await tree.create_timer(1.45).timeout
-	_check(Campaign.duel_round_wins == [0, 0] and arena.crew[0].max_health == 3,
+	_check(Campaign.duel_round_wins == [0, 0] and arena.crew[0].max_health == 4,
 		"La revancha reinicia el marcador y la salud")
 
 	Campaign.duel_profiles = [0, 2]
@@ -153,7 +155,7 @@ func _run() -> void:
 	arena = tree.current_scene
 	await tree.create_timer(1.45).timeout
 	_check(arena.crew[0].profile.title == "Abelardo" and arena.crew[1].profile.title == "Petro"
-		and arena.crew[0].max_health == 3 and arena.crew[1].max_health == 3,
+		and arena.crew[0].max_health == 4 and arena.crew[1].max_health == 4,
 		"Abelardo contra Petro cierra las tres combinaciones")
 
 	tree.current_scene.queue_free()

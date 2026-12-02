@@ -39,9 +39,10 @@ func run() -> void:
 		player.apply_rival_hit(rival.player_slot, 2, false)
 		await create_timer(0.8).timeout
 		failures += int(player.health != player.max_health or arena.stocks[0] != 1 or arena.state != arena.State.FIGHT)
-		player.borrow_duel_weapon(8)
+		var original: int = player.hybrid.principal
+		player.borrow_duel_weapon(15)
 		player._tick_hybrid(10.0)
-		failures += int(player.hybrid.principal != 0)
+		failures += int(player.hybrid.principal != original)
 	campaign.duel_loadout = 1
 	campaign.duel_lives = 1
 	campaign.start_duel(picks, 90)

@@ -871,3 +871,9 @@ Plaza y Estación conserva el punto de control al cargar partidas antiguas. Los 
 La etiqueta local `R12-APROBADA` conserva `cfb1573`. R13 separa munición de campaña y balance de versus. El catálogo activo usa ocho armas de fuego sin quitar las compras anteriores. Terminaron los siete recorridos de campaña con el nuevo balance.
 
 Versus local añade vidas con reaparición, ajustes de arsenal y habilidades, suministros en las tres arenas, mejoras de CPU y estadísticas de resultados. LAN conserva sus reglas clásicas. La entrega y las evidencias están en `D:/ColombWar-v0.2.0-rc4`.
+
+## R13.1 · ColombWar v0.2.0-rc5
+
+Versus local comienza con cuatro corazones, tres vidas configurables y armas mixtas. El fusil de asalto usa 18 balas y 54 de reserva. La protección de reaparición dura hasta dos segundos y cede al atacar. La CPU comprueba la línea de tiro, se separa, esquiva, usa plataformas y busca suministros. Los suministros llevan iconos y cada jugador tiene un color propio.
+
+Las rondas automatizadas por K.O. con dos, tres y cuatro participantes duraron 29.8, 37.7 y 44.6 segundos en la arena Café. El perfil gráfico con cuatro participantes registró 56.9 FPS de promedio en combate. R13 queda recuperable en la etiqueta local `R13-rc4`. Compilaciones y evidencias en `D:/ColombWar-v0.2.0-rc5`.

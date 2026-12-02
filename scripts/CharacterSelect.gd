@@ -131,7 +131,7 @@ func _ready() -> void:
 		var match_rules := _settings_row()
 		duel_stocks = _setting(match_rules, "Vidas", 1, 4, Campaign.duel_lives)
 		duel_kit = OptionButton.new()
-		for title in ["Clásico", "Puños y cuchillo", "Inicio armado", "Armas al azar"]:
+		for title in ["Clásico", "Puños y cuchillo", "Armas mixtas", "Armas al azar"]:
 			duel_kit.add_item(title)
 		duel_kit.select(Campaign.duel_loadout)
 		match_rules.add_child(duel_kit)
