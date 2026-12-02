@@ -61,7 +61,8 @@ func _button_center(index: int) -> Vector2:
 	var factor := _control_scale(bounds)
 	if index == 8:
 		return Vector2(bounds.end.x, bounds.position.y) + Vector2(-34, 105) * factor
-	return bounds.end + Vector2(-48 - (index % 4) * 59, -44 - floorf(index / 4.0) * 57) * factor
+	# Deja margen para la zona de gestos inferior y separa las dos filas táctiles.
+	return bounds.end + Vector2(-48 - (index % 4) * 59, -64 - floorf(index / 4.0) * 58) * factor
 
 
 func _set_competitive_grenades(count: int) -> void:

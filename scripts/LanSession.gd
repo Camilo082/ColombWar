@@ -40,6 +40,8 @@ var positions: Dictionary = {}
 var effects: Array = []
 var sound_cues: Array[StringName] = []
 var notice: Label
+var join_timeout: float = 0.0
+var join_target := ""
 
 
 func _ready() -> void:
@@ -68,6 +70,9 @@ func open_lobby() -> void:
 
 func host(port: int, code := "") -> void:
 	disconnect_session()
+	if port < 1024 or port > 65535:
+		_status("El puerto UDP debe estar entre 1024 y 65535.")
+		return
 	var peer := ENetMultiplayerPeer.new()
 	var result := peer.create_server(port, MAX_PEERS - 1)
 	if result != OK:
@@ -85,17 +90,28 @@ func host(port: int, code := "") -> void:
 
 func join(address: String, port: int, code := "") -> void:
 	disconnect_session()
+	var target := address.strip_edges()
+	if target.is_empty():
+		_status("Escribe la IP del anfitrión. En el mismo equipo puedes usar 127.0.0.1.")
+		return
+	if port < 1024 or port > 65535:
+		_status("El puerto UDP debe estar entre 1024 y 65535.")
+		return
 	var peer := ENetMultiplayerPeer.new()
-	var result := peer.create_client(address.strip_edges(), port)
+	var result := peer.create_client(target, port)
 	if result != OK:
-		_status("No se pudo iniciar la conexión: %s" % error_string(result))
+		_status("No se pudo iniciar la conexión con %s:%d: %s" % [target, port, error_string(result)])
 		return
 	_configure_room(code)
 	multiplayer.multiplayer_peer = peer
-	_status("Conectando a %s:%d…" % [address, port])
+	join_target = "%s:%d" % [target, port]
+	join_timeout = 12.0
+	_status("Conectando a %s por UDP…" % join_target)
 
 
 func disconnect_session() -> void:
+	join_timeout = 0.0
+	join_target = ""
 	playing = false
 	versus_playing = false
 	stage = null
@@ -320,6 +336,14 @@ func _input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if join_timeout > 0.0:
+		var peer := multiplayer.multiplayer_peer
+		if peer is ENetMultiplayerPeer and peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTING:
+			join_timeout -= delta
+			if join_timeout <= 0.0:
+				var target := join_target
+				disconnect_session()
+				_status("No hubo respuesta de %s. Verifica la IP, el puerto UDP, el firewall y que la red permita conexiones entre dispositivos." % target)
 	if not playing or not active() or not is_instance_valid(stage):
 		return
 	if not is_host():
@@ -649,13 +673,16 @@ func _on_connected(id: int) -> void:
 
 
 func _on_joined() -> void:
+	join_timeout = 0.0
 	if not is_host():
 		_status("Conectado · Elige personaje y confirma")
 
 
 func _on_join_failed() -> void:
+	var target := join_target
+	join_timeout = 0.0
 	disconnect_session()
-	_status("No se pudo conectar. Revisa IP, puerto y red local.")
+	_status("No se pudo conectar con %s. Comprueba que ambos equipos estén en la misma LAN, que el anfitrión permita UDP y que el firewall no bloquee el puerto." % target)
 
 
 func _on_server_lost() -> void:

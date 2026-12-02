@@ -1,5 +1,9 @@
 # Recuperación de la remodelación · 25 de noviembre de 2026
 
+## R20 · LAN y controles Android · RC7
+
+La sala ya no propone `127.0.0.1` a los clientes: esa dirección los conectaba al propio dispositivo. Se habilitó teclado URL para IP en Android, panel LAN adaptable, validación del puerto y errores claros ante conexión fallida o sin respuesta. Los botones táctiles se separaron del borde inferior para evitar la zona de gestos. `NightTouch` y `NightLan` host/cliente localhost pasaron; quedó probado el flujo de selección, preparación, inicio y movimiento. El permiso Android de Internet ya estaba habilitado. Pendientes: LAN entre dispositivos físicos y Android; no se localizó el keystore `ColombWar Release` que firma el APK RC6, el almacén disponible es el certificado `androiddebugkey` y no coincide.
+
 ## Renovación 10.0 · Duelo 1 vs. 1 · jugabilidad competitiva · 26 de noviembre de 2026
 
 Se eliminó la frenada por proximidad que el modo cooperativo aplicaba también en el duelo. El 1 vs. 1 usa una carga fija de pistola, sin munición especial, granadas ni mejoras de campaña, y bloquea el cambio de arma que permitía obtener el lanzador. La salud competitiva se nivela a tres corazones. Petro aplica su onda al rival (ralentización de 3 s con línea de visión), Uribe reduce el escudo a 3 s y su contra a un corazón, y Abelardo conserva Firmes. J2 mantiene el primer mando y J1 puede usar un segundo mando cuando hay dos conectados. Los ajustes se activan solo con `duel`/`competitive` y no alteran la campaña.

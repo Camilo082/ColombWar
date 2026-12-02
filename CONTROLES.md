@@ -32,6 +32,6 @@
 ## Partidas locales y LAN
 
 - En **Jugar**, elige campaña o versus. Configura los participantes antes de escoger personajes. En versus también puedes elegir entrenamiento, la modalidad contra CPU o el torneo.
-- En LAN, crea la sala en un equipo y usa su dirección IP y puerto para entrar desde el otro. Cada participante elige personaje y marca que está listo. El anfitrión inicia la partida.
+- En LAN, el anfitrión comparte la IP local y el puerto UDP mostrados en la sala. En el otro equipo escribe esa IP (no `127.0.0.1`, salvo que ambos jugadores estén en el mismo equipo). Ambos dispositivos deben estar en la misma red y el firewall del anfitrión debe permitir el puerto UDP elegido. Cada participante elige personaje y marca que está listo; luego el anfitrión inicia la partida.
 - Las reglas avanzadas de R13 y sus suministros corresponden a partidas locales. La sala LAN usa las reglas clásicas.
 - Las reglas avanzadas de R13 y sus suministros corresponden a partidas locales. La sala LAN usa las reglas clásicas.

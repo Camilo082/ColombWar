@@ -118,6 +118,8 @@ func _run() -> void:
 	var lobby := LAN_LOBBY.instantiate()
 	add_child(lobby)
 	await get_tree().process_frame
+	_check(lobby.address.text.is_empty() and lobby.address.virtual_keyboard_type == LineEdit.KEYBOARD_TYPE_URL,
+		"La IP LAN se ingresa manualmente con teclado móvil y no apunta al propio dispositivo")
 	_check(lobby.theme == THEME and lobby.choice.get_theme_stylebox("normal") == THEME.get_stylebox("normal", "OptionButton")
 		and lobby.ready_button.get_theme_stylebox("focus") == THEME.get_stylebox("focus", "CheckButton"), "Tema compartido en la sala y los controles de LAN")
 	_check_button(lobby.play_button, "Inicio de misión LAN")

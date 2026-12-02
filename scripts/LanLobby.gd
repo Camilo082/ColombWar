@@ -34,7 +34,7 @@ func _ready() -> void:
 	frame.add_theme_stylebox_override("panel", ArcadeStyle.window_frame(Color("#241c28")))
 	center.add_child(frame)
 	var panel := VBoxContainer.new()
-	panel.custom_minimum_size.x = 490
+	panel.custom_minimum_size.x = minf(490.0, maxf(260.0, get_viewport_rect().size.x - 32.0))
 	panel.add_theme_constant_override("separation", 9)
 	frame.add_child(panel)
 	var title := Label.new()
@@ -46,7 +46,8 @@ func _ready() -> void:
 	panel.add_child(connection)
 	address = LineEdit.new()
 	address.placeholder_text = "IP o nombre del anfitrión"
-	address.text = "127.0.0.1"
+	address.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_URL
+	address.virtual_keyboard_enabled = true
 	address.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	connection.add_child(address)
 	port = SpinBox.new()
@@ -55,6 +56,10 @@ func _ready() -> void:
 	port.max_value = 65535
 	port.value = 24680
 	connection.add_child(port)
+	var network_hint := Label.new()
+	network_hint.text = "El anfitrión comparte la IP y el puerto UDP indicados en esta sala. 127.0.0.1 solo sirve en el mismo equipo."
+	network_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	panel.add_child(network_hint)
 	room_code = LineEdit.new()
 	room_code.placeholder_text = "Código de sala privado (opcional)"
 	room_code.secret = true
